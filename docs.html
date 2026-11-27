@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Deep searchable documentation for tasecode: installation, providers, Auto-model, Binary mode, Crew and Voyage builds, persistent bots, secret vault, offline voice, Codemode, local API, and privacy.">
+  <meta name="theme-color" content="#101013">
+  <title>Documentation — tasecode</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
+  <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
+  <script src="scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-article">Skip to documentation</a>
+
+  <header class="site-header header-wide">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="24" height="24">
+        <span>tasecode</span>
+        <span class="brand-tag">Docs</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html#features">Features</a>
+        <a class="nav-link" href="index.html#download">Download</a>
+        <a class="nav-link" href="docs.html" aria-current="page">Docs</a>
+        <a class="nav-link" href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search docs</span>
+          <kbd class="kbd mono">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <!-- Left Sidebar Navigation & Instant Search -->
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation topics">
+      <div class="docs-filter-wrap">
+        <label class="sr-only" for="docs-filter">Search documentation</label>
+        <input id="docs-filter" class="docs-filter-input" type="search" placeholder="Filter or search docs..." autocomplete="off">
+        <button id="docs-filter-clear" type="button" class="docs-filter-clear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <nav id="docs-nav" aria-label="Guides"></nav>
+    </aside>
+
+    <!-- Main Documentation Article -->
+    <main class="docs-main">
+      <div class="docs-mobile-bar">
+        <button id="docs-mobile-toggle" type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="docs-sidebar">Topics</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-open-search>Quick search (Ctrl K)</button>
+      </div>
+
+      <article id="docs-article" class="docs-article">
+        <noscript>
+          <h1>tasecode documentation</h1>
+          <p>Enable JavaScript to browse and search the interactive documentation hub, or read the Markdown guides directly in the <a href="https://github.com/taserob/tasecode">tasecode repository</a>.</p>
+        </noscript>
+      </article>
+    </main>
+
+    <!-- Right On-Page Table of Contents -->
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="docs-toc-title">On this page</p>
+      <ul id="docs-toc-list" class="docs-toc-list"></ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="flex-row-md">
+        <img src="assets/icons/tasecode-flat.svg" alt="" width="20" height="20">
+        <span>tasecode documentation</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#download">Download</a>
+        <a href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/docs-data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>

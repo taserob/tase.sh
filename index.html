@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="tasecode is a local-first Rust coding-agent workbench with a native desktop app, terminal UI, CLI, multi-provider routing, Crew autonomous builds, persistent bots, and offline voice.">
+  <meta name="theme-color" content="#101013">
+  <title>tasecode — Local coding-agent workbench</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
+  <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
+  <script src="scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="24" height="24">
+        <span>tasecode</span>
+        <span class="brand-tag mono tnum">v0.1</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#download">Download</a>
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search docs</span>
+          <kbd class="kbd mono">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1>Your local coding-agent workbench.</h1>
+
+          <p class="hero-lead">
+            Run Claude Code, Codex, OpenCode, Grok, API providers, and local models from one native desktop app, terminal UI, and CLI.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Download</a>
+            <a class="btn btn-secondary" href="docs.html">Documentation</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Linux &middot; macOS &middot; Windows</span>
+            <span>MIT License</span>
+            <span>No app telemetry</span>
+          </div>
+        </div>
+
+        <!-- Surface Switcher: Desktop App (tase app) vs Terminal UI (tase) -->
+        <div class="showcase-switch-wrap">
+          <div class="segmented" role="tablist" aria-label="Interface preview" data-tab-group="surface">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-tab="desktop">Desktop &middot; <span class="mono">tase app</span></button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="tui">Terminal UI &middot; <span class="mono">tase</span></button>
+          </div>
+        </div>
+
+        <!-- Authentic Desktop App Preview (matches apps/gui + crates/desktop/*) -->
+        <div class="showcase-frame is-active" data-tab-panel="surface" data-panel-key="desktop" aria-label="tasecode desktop app preview">
+          <div class="tapp-shell">
+            <!-- Full-height Left Sidebar (brand, Solo|Crew, actions, Inbox -> Bots -> Sessions, footer) -->
+            <aside class="tapp-sidebar" aria-label="App sidebar">
+              <div class="tapp-brand-row">
+                <img src="assets/icons/tasecode-flat.svg" alt="" width="18" height="18">
+                <span>tasecode</span>
+              </div>
+
+              <div class="tapp-mode-switch" role="tablist" aria-label="Work mode">
+                <button type="button" class="tapp-mode-btn is-active" data-app-mode="solo" aria-selected="true">Solo</button>
+                <button type="button" class="tapp-mode-btn" data-app-mode="crew" aria-selected="false">Crew</button>
+              </div>
+
+              <div class="tapp-actions">
+                <div class="tapp-action-split">
+                  <div class="tapp-action-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+                    <span>New chat</span>
+                    <span class="tapp-action-key">Ctrl N</span>
+                  </div>
+                  <span class="tapp-action-vdiv" aria-hidden="true"></span>
+                  <span class="tapp-action-pill">Isolated</span>
+                </div>
+                <div class="tapp-action-row is-muted">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Open folder&hellip;</span>
+                  <span class="tapp-action-key">Ctrl O</span>
+                </div>
+                <div class="tapp-action-row is-muted">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span>Search conversations</span>
+                </div>
+              </div>
+
+              <div class="tapp-side-scroll">
+                <!-- 1. Inbox -->
+                <div>
+                  <div class="tapp-sec-head">
+                    <span class="tapp-sec-head-left">
+                      <span>Inbox</span>
+                      <span class="tapp-count-pill tnum">1</span>
+                    </span>
+                  </div>
+                  <button type="button" class="tapp-row" data-app-view="bot">
+                    <span class="status-slot"><span class="dot dot-warn" aria-hidden="true"></span></span>
+                    <span class="tapp-row-body">
+                      <span class="tapp-row-title">Release Bot</span>
+                      <span class="tapp-row-meta">Approval needed</span>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- 2. Bots -->
+                <div>
+                  <div class="tapp-sec-head">
+                    <span>Bots</span>
+                    <span>+</span>
+                  </div>
+                  <button type="button" class="tapp-row" data-app-view="bot">
+                    <span class="tapp-bot-avatar is-auditor" aria-hidden="true">SA</span>
+                    <span class="tapp-row-body">
+                      <span class="tapp-row-title">Security Auditor</span>
+                    </span>
+                    <span class="status-slot"><span class="ring-working" aria-hidden="true"></span></span>
+                  </button>
+                  <button type="button" class="tapp-row" data-app-view="bot">
+                    <span class="tapp-bot-avatar is-release" aria-hidden="true">RB</span>
+                    <span class="tapp-row-body">
+                      <span class="tapp-row-title">Release Bot</span>
+                    </span>
+                    <span class="status-slot"><span class="dot dot-warn" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+
+                <!-- 3. Sessions -->
+                <div>
+                  <div class="tapp-sec-head">
+                    <span>Sessions</span>
+                    <span>+</span>
+                  </div>
+                  <div class="tapp-proj-label">
+                    <span>api-gateway</span>
+                    <span class="tapp-proj-branch mono">main</span>
+                  </div>
+                  <button type="button" class="tapp-row is-active" data-app-view="solo">
+                    <span class="tapp-row-body">
+                      <span class="tapp-row-title">Cache hit % in the usage popover l&hellip;</span>
+                      <span class="tapp-row-meta">Auto &middot; now</span>
+                    </span>
+                  </button>
+                  <button type="button" class="tapp-row" data-app-view="binary">
+                    <span class="tapp-row-body">
+                      <span class="tapp-row-title">Sort tool specs by name</span>
+                      <span class="tapp-row-meta">Binary &middot; 3h</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tapp-side-footer">
+                <span>tasecode 0.1.0</span>
+              </div>
+            </aside>
+
+            <!-- Right Main Area -->
+            <div class="tapp-main">
+              <!-- Title Bar (matches crates/desktop/header/src/header.rs) -->
+              <div class="tapp-header">
+                <div class="tapp-header-left">
+                  <span class="tapp-header-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+                  </span>
+                  <span id="tapp-header-title" class="tapp-header-title">Cache hit % in the usage popover looks too l&hellip;</span>
+                  <span class="tapp-folder-chip mono">api-gateway &middot; main</span>
+                </div>
+
+                <div class="tapp-header-right tnum">
+                  <button type="button" class="tapp-review-btn" data-toggle-review aria-pressed="false">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
+                    <span class="tapp-review-badge">2</span>
+                  </button>
+
+                  <span class="tapp-meter" title="5-hour usage window">
+                    <span class="tapp-meter-track"><span class="tapp-meter-fill"></span></span>
+                    <span>5h 31%</span>
+                  </span>
+
+                  <span class="tapp-header-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                  </span>
+                  <span class="tapp-header-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                  </span>
+
+                  <span class="tapp-win-ctrls" aria-hidden="true">
+                    <span>&minus;</span><span>&#9633;</span><span>&times;</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Split Workspace (Conversation + toggleable Review diff pane) -->
+              <div id="tapp-workspace" class="tapp-workspace">
+                <div class="tapp-chat-col">
+                  <!-- View 1: Solo Conversation (matches conv-dark.png) -->
+                  <div class="tapp-view is-active" data-app-panel="solo">
+                    <div class="tapp-tool-row">
+                      <span class="tapp-tool-left">
+                        <span class="text-live" aria-hidden="true">&#10003;</span>
+                        <span class="tapp-tool-name">shell</span>
+                        <span class="tapp-tool-arg">Shell git status --short</span>
+                      </span>
+                      <span class="tapp-tool-allow">allowed &rsaquo;</span>
+                    </div>
+
+                    <p class="tapp-prose">Fixed. <code class="mono">usage()</code> now subtracts the cached tokens before it fills <code class="mono">Usage::input</code>:</p>
+
+                    <div class="tapp-code-card">
+                      <pre><code><span class="syn-kw">let</span> cached = n(<span class="syn-str">"cached_input_tokens"</span>);
+<span class="syn-ty">Usage</span> {
+    input: n(<span class="syn-str">"input_tokens"</span>).saturating_sub(cached),
+    cache_read: cached,
+    <span class="syn-cm">// ...</span>
+}</code></pre>
+                    </div>
+
+                    <ul class="tapp-bullets">
+                      <li>The ratio in <code class="mono">Usage::cache_hit</code> was already right; cached tokens were landing in its denominator twice.</li>
+                      <li><code class="mono">tests/codex_usage.rs</code> replays a recorded <code class="mono">turn.completed</code> event and checks the split.</li>
+                    </ul>
+
+                    <div class="tapp-changes-card">
+                      <div class="tapp-changes-head">
+                        <span class="tapp-changes-left tnum">
+                          <span>2 files changed</span>
+                          <span class="text-live">+20</span>
+                          <span class="text-danger">-2</span>
+                        </span>
+                        <span class="tapp-changes-actions">
+                          <button type="button" class="tapp-mini-btn" data-toggle-review>Review</button>
+                          <button type="button" class="tapp-mini-btn" data-demo-action="reject">Reject all</button>
+                          <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
+                        </span>
+                      </div>
+                      <div class="tapp-change-row tnum">
+                        <span><span class="tapp-flag-m">M</span>src/codex.rs</span>
+                        <span><span class="text-live">+8</span> <span class="text-danger">-2</span></span>
+                      </div>
+                      <div class="tapp-change-row tnum">
+                        <span><span class="tapp-flag-a">A</span>tests/codex_usage.rs</span>
+                        <span class="text-live">+12</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View 2: Binary Mode (Core + Satellite, matches phasepair-auto-dark.png) -->
+                  <div class="tapp-view" data-app-panel="binary">
+                    <div class="tapp-tool-row">
+                      <span class="tapp-tool-left">
+                        <span class="text-live" aria-hidden="true">&#10003;</span>
+                        <span class="tapp-tool-name">read</span>
+                        <span class="tapp-tool-arg">Read src/tools/registry.rs</span>
+                      </span>
+                      <span class="tapp-tool-allow">allowed &rsaquo;</span>
+                    </div>
+
+                    <p class="tapp-prose">Tool specs are emitted in HashMap iteration order. Delegating the deterministic sort and snapshot test to the satellite.</p>
+
+                    <div class="tapp-sat-card">
+                      <div class="tapp-sat-head">
+                        <span class="tapp-tool-left">
+                          <span class="text-live" aria-hidden="true">&#10003;</span>
+                          <span class="tapp-tool-name">Satellite</span>
+                          <span class="tapp-tool-arg">Sort tool specs by name</span>
+                        </span>
+                        <span class="mono tnum">1 file <span class="text-live">+24</span> <span class="text-danger">-7</span> &middot; $0.03</span>
+                      </div>
+                      <div class="tapp-sat-body mono">
+                        <div><span class="text-live">&#10003;</span> Read src/tools/registry.rs</div>
+                        <div><span class="text-live">&#10003;</span> Edit src/tools/registry.rs</div>
+                        <div><span class="text-live">&#10003;</span> Shell cargo test -p tasecode-tools registry</div>
+                        <div class="text-muted-sm">Verified: cargo test, 4 passed &middot; 3 calls &middot; 14s</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View 3: Crew Overview (matches project-overview.png) -->
+                  <div class="tapp-view" data-app-panel="crew">
+                    <div class="tapp-crew-strip">
+                      <span class="tapp-crew-tab is-active">Overview</span>
+                      <span class="tapp-crew-tab"><span class="dot dot-warn" aria-hidden="true"></span> Captain <span class="mono">Auto &middot; $0.09</span></span>
+                      <span class="tapp-crew-tab"><span class="dot dot-live" aria-hidden="true"></span> Programmer 1</span>
+                    </div>
+
+                    <div class="flex-row">
+                      <span class="tapp-review-badge">Requirements</span>
+                      <span class="text-muted-sm">Approve the plan &middot; 2 calls &middot; $0.09</span>
+                    </div>
+
+                    <div class="tapp-req-card">
+                      <div class="tapp-req-head">
+                        <span><strong>Requirements</strong> <span class="text-muted-sm">0 of 3 done</span></span>
+                        <span class="tapp-changes-actions">
+                          <span class="tapp-mini-btn">Edit</span>
+                          <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve</button>
+                        </span>
+                      </div>
+                      <div class="tapp-req-row">
+                        <span class="tapp-req-id">R1</span>
+                        <div>
+                          <div>OAuth token refresh with backoff</div>
+                          <span class="tapp-req-sub mono">cargo test -p api-gateway auth_refresh</span>
+                        </div>
+                        <span class="tag-pill">todo</span>
+                      </div>
+                      <div class="tapp-req-row">
+                        <span class="tapp-req-id">R2</span>
+                        <div>
+                          <div>Per-route rate limit headers</div>
+                          <span class="tapp-req-sub mono">cargo test -p api-gateway rate_limit</span>
+                        </div>
+                        <span class="tag-pill">todo</span>
+                      </div>
+                      <div class="tapp-req-row">
+                        <span class="tapp-req-id">R3</span>
+                        <div>
+                          <div>Audit &amp; end-to-end check</div>
+                          <span class="tapp-req-sub">Isolated worktree verification before merge</span>
+                        </div>
+                        <span class="tag-pill">todo</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View 4: Bot Conversation -->
+                  <div class="tapp-view" data-app-panel="bot">
+                    <p class="tapp-prose">Tag <code class="mono">v0.1.0</code> passed checksum verification. Ready to publish release notes via <code class="mono">api.github.com</code>.</p>
+
+                    <div class="tapp-changes-card">
+                      <div class="tapp-changes-head">
+                        <span class="tapp-changes-left">
+                          <span class="dot dot-warn" aria-hidden="true"></span>
+                          <span>Approval needed</span>
+                        </span>
+                        <span class="tapp-changes-actions">
+                          <span class="tapp-mini-btn">Deny</span>
+                          <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve</button>
+                        </span>
+                      </div>
+                      <div class="tapp-sat-body">
+                        <div class="mono">POST https://api.github.com/repos/taserob/tasecode/releases</div>
+                        <div class="text-muted-sm">Secret <code class="mono">github_api</code> injected by loopback egress proxy; hidden from model context.</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Authentic Bottom Composer (matches conv-dark.png) -->
+                  <div class="tapp-composer">
+                    <div class="tapp-composer-placeholder">Ask Default, or describe a task&hellip;</div>
+                    <div class="tapp-composer-foot">
+                      <span class="tapp-composer-left">
+                        <span id="tapp-composer-mode">Solo &middot; Auto</span>
+                        <span class="mono tnum">Context ~12.4k / 200k</span>
+                      </span>
+                      <span class="tapp-composer-right">
+                        <span>Shift Enter for a new line</span>
+                        <span class="tapp-send-circle" aria-hidden="true">&uarr;</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Authentic Right-Hand Review Panel (matches review-dark.png) -->
+                <aside class="tapp-review-pane" aria-label="Diff review panel">
+                  <div class="tapp-review-head">
+                    <span class="tnum"><strong>Review</strong> <span class="text-muted-sm">2 files</span> <span class="text-live">+20</span> <span class="text-danger">-2</span></span>
+                    <span class="tapp-changes-actions">
+                      <span class="tapp-mini-btn">Unified</span>
+                      <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
+                      <button type="button" class="tapp-mini-btn" data-toggle-review aria-label="Close review">&times;</button>
+                    </span>
+                  </div>
+
+                  <div class="tapp-review-body">
+                    <div class="tapp-diff-file tnum">
+                      <span><span class="tapp-flag-m">M</span>src/codex.rs <span class="text-live">+8</span> <span class="text-danger">-2</span></span>
+                      <span class="text-muted-sm">Accept</span>
+                    </div>
+                    <div class="tapp-diff-hunk">@@ -12,10 +18,12 @@ pub fn usage(v: &amp;Value) -&gt; Usage</div>
+                    <div class="tapp-diff-line"><span class="ln">14</span><span class="ln">19</span><span class="sg"> </span><span>    let n = |k: &amp;str| v[k].as_u64().unwrap_or(0);</span></div>
+                    <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">20</span><span class="sg">+</span><span>    let cached = n("cached_input_tokens");</span></div>
+                    <div class="tapp-diff-line"><span class="ln">15</span><span class="ln">21</span><span class="sg"> </span><span>    Usage {</span></div>
+                    <div class="tapp-diff-line del"><span class="ln">16</span><span class="ln"></span><span class="sg">-</span><span>        input: n("input_tokens"),</span></div>
+                    <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">22</span><span class="sg">+</span><span>        input: n("input_tokens").saturating_sub(cached),</span></div>
+                    <div class="tapp-diff-line"><span class="ln">17</span><span class="ln">23</span><span class="sg"> </span><span>        output: n("output_tokens"),</span></div>
+                    <div class="tapp-diff-line del"><span class="ln">18</span><span class="ln"></span><span class="sg">-</span><span>        cache_read: n("cached_input_tokens"),</span></div>
+                    <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">24</span><span class="sg">+</span><span>        cache_read: cached,</span></div>
+                    <div class="tapp-diff-line"><span class="ln">19</span><span class="ln">25</span><span class="sg"> </span><span>        cache_write: 0,</span></div>
+                  </div>
+
+                  <div class="tapp-review-foot mono">
+                    <span>J K move</span>
+                    <span>Y accept</span>
+                    <span>N reject</span>
+                    <span>Esc close</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authentic Terminal UI Preview (matches apps/tui/src/ui/mod.rs) -->
+        <div class="showcase-frame" data-tab-panel="surface" data-panel-key="tui" aria-label="tase terminal UI preview">
+          <div class="tui-shell">
+            <div class="tui-status-top tnum">
+              <span class="tui-top-left">
+                <span class="tui-brand">tasecode</span>
+                <span class="tui-sep">&middot;</span>
+                <span id="tui-mode-label">Solo</span>
+                <span class="tui-sep">&middot;</span>
+                <span>Cache hit % in the usage popover&hellip;</span>
+                <span class="tui-sep">&middot;</span>
+                <span class="text-muted-sm">api-gateway main *2</span>
+              </span>
+              <span class="tui-top-right">
+                <span>Sonnet 5.5</span>
+                <span class="tui-sep">&middot;</span>
+                <span>Claude Code</span>
+                <span class="tui-sep">&middot;</span>
+                <span>$0.04</span>
+                <span class="tui-sep">&middot;</span>
+                <span class="syn-kw">5h 31%</span>
+              </span>
+            </div>
+
+            <div class="tui-modebar" role="tablist" aria-label="TUI views" data-tab-group="tui-view">
+              <button type="button" class="tui-tab-btn is-active" role="tab" aria-selected="true" data-tab="tui-solo">Solo</button>
+              <button type="button" class="tui-tab-btn" role="tab" aria-selected="false" data-tab="tui-crew">Crew</button>
+              <button type="button" class="tui-tab-btn" role="tab" aria-selected="false" data-tab="tui-review">Review (Ctrl+R)</button>
+            </div>
+
+            <div class="tui-body">
+              <!-- TUI Solo -->
+              <div class="tui-view is-active" data-tab-panel="tui-view" data-panel-key="tui-solo">
+                <div class="tui-prompt-line"><span class="tui-prompt-glyph">&rsaquo;</span>Cache hit % in the usage popover looks too low. Check how cached tokens are counted.</div>
+                <div class="tui-tool-line"><span class="text-live">&#10003;</span> read src/codex.rs</div>
+                <div class="tui-tool-line"><span class="text-live">&#10003;</span> edit src/codex.rs (<span class="text-live">+8</span> <span class="text-danger">-2</span>)</div>
+                <div class="tui-tool-line"><span class="text-live">&#10003;</span> shell cargo test -p tasecode-usage codex (0.6s)</div>
+
+                <div>Fixed. <span class="syn-ty">usage()</span> now subtracts cached tokens before filling <span class="syn-ty">Usage::input</span>:</div>
+
+                <div class="tui-code-box">
+                  <pre><code><span class="syn-kw">let</span> cached = n(<span class="syn-str">"cached_input_tokens"</span>);
+<span class="syn-ty">Usage</span> {
+    input: n(<span class="syn-str">"input_tokens"</span>).saturating_sub(cached),
+    cache_read: cached,
+}</code></pre>
+                </div>
+
+                <div class="text-muted-sm">2 files changed (<span class="text-live">+20</span> <span class="text-danger">-2</span>) &middot; press Ctrl+R to review</div>
+              </div>
+
+              <!-- TUI Crew -->
+              <div class="tui-view" data-tab-panel="tui-view" data-panel-key="tui-crew">
+                <div class="tui-tool-line"><span class="syn-kw">[Overview]</span>  <span class="text-warn">&bull;</span> Captain opus $0.09  <span class="text-live">&#10003;</span> Programmer 1  &middot; Tester</div>
+                <div>Stage 2/3 &middot; Building in isolated worktrees (Approve the plan)</div>
+                <div class="tui-tool-line"><span class="text-live">&#10003;</span> Stage 1  Runnable skeleton &amp; test harness  (merged to main)</div>
+                <div class="tui-tool-line"><span class="syn-kw">&#10265;</span> Stage 2  OAuth refresh + backoff  <span class="text-muted-sm">worktree crew-p1</span></div>
+                <div class="tui-tool-line">&middot; Stage 3  Auditor + Tester verification  <span class="text-muted-sm">queued</span></div>
+              </div>
+
+              <!-- TUI Review -->
+              <div class="tui-view" data-tab-panel="tui-view" data-panel-key="tui-review">
+                <div>src/codex.rs  <span class="text-live">+8</span> <span class="text-danger">-2</span>  (1/2 files)</div>
+                <div class="tapp-diff-hunk">@@ -14,6 +19,8 @@ pub fn usage(v: &amp;Value) -&gt; Usage</div>
+                <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">20</span><span class="sg">+</span><span>    let cached = n("cached_input_tokens");</span></div>
+                <div class="tapp-diff-line del"><span class="ln">16</span><span class="ln"></span><span class="sg">-</span><span>        input: n("input_tokens"),</span></div>
+                <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">22</span><span class="sg">+</span><span>        input: n("input_tokens").saturating_sub(cached),</span></div>
+                <div class="tapp-diff-line del"><span class="ln">18</span><span class="ln"></span><span class="sg">-</span><span>        cache_read: n("cached_input_tokens"),</span></div>
+                <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">24</span><span class="sg">+</span><span>        cache_read: cached,</span></div>
+                <div class="text-muted-sm">j/k move &middot; y accept &middot; n reject &middot; Esc close</div>
+              </div>
+            </div>
+
+            <div class="tui-composer-wrap">
+              <div class="tui-composer-box">
+                <span>Ask Auto, or describe a task&hellip;<span class="tui-cursor" aria-hidden="true"></span></span>
+                <span class="text-muted-sm">Enter send</span>
+              </div>
+            </div>
+
+            <div class="tui-hints-bar">
+              <span><strong>Ctrl+K</strong> commands &middot; <strong>Ctrl+M</strong> model &middot; <strong>Ctrl+R</strong> review &middot; <strong>Ctrl+S</strong> sessions &middot; <strong>/crew</strong> &middot; <strong>/binary</strong></span>
+              <span>Solo &middot; Auto</span>
+            </div>
+          </div>
+        </div>
+        <!-- Attached 3-Surface Strip (tightly coupled to the interactive showcase) -->
+        <div class="surface-bar">
+          <div class="surface-item">
+            <span class="surface-cmd">tase app</span>
+            <span class="surface-desc">Native Rust desktop app with diff review, terminal, Crew tabs, and offline voice.</span>
+          </div>
+          <div class="surface-item">
+            <span class="surface-cmd">tase</span>
+            <span class="surface-desc">Keyboard-first terminal UI sharing sessions, models, and the local daemon.</span>
+          </div>
+          <div class="surface-item">
+            <span class="surface-cmd">tase ask &middot; call &middot; mcp</span>
+            <span class="surface-desc">Scriptable CLI, local JSON-RPC API, MCP bridges, and durable bot host.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movement 2: Unified Architectural Bento -->
+    <section id="features" class="section-block" data-reveal>
+      <div class="container">
+        <div class="bento-grid">
+          <!-- Row 1 Left (span 4): Providers -->
+          <a class="bento-cell bento-span-4" href="docs.html#providers">
+            <div class="bento-top">
+              <h3>Any provider, one daemon</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Use your existing CLI logins alongside 50+ OpenAI-compatible APIs and local servers with owner-only credential storage.</p>
+            <div class="bento-visual provider-pills mono">
+              <span>Claude Code</span>
+              <span>Codex</span>
+              <span>OpenCode</span>
+              <span>Grok</span>
+              <span>ACP</span>
+              <span>Ollama</span>
+              <span>llama.cpp</span>
+              <span class="is-accent">+50 APIs</span>
+            </div>
+          </a>
+
+          <!-- Row 1 Right (span 2): Auto & Binary -->
+          <a class="bento-cell bento-span-2" href="docs.html#auto-model">
+            <div class="bento-top">
+              <h3>Auto &amp; Binary</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Zero-token routing across seven roles, or pair a Core model with a Satellite.</p>
+            <div class="bento-visual route-pair mono">
+              <span class="route-node is-core">Core &middot; Opus</span>
+              <span class="route-link" aria-hidden="true">&harr;</span>
+              <span class="route-node">Satellite &middot; Sonnet</span>
+            </div>
+          </a>
+
+          <!-- Row 2 Left (span 2): Crew & Voyage -->
+          <a class="bento-cell bento-span-2" href="docs.html#crew">
+            <div class="bento-top">
+              <h3>Crew &amp; Voyage</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Captain-led builds with each agent isolated in its own Git worktree.</p>
+            <div class="bento-visual lane-stack mono">
+              <div class="lane-row"><span class="dot dot-live" aria-hidden="true"></span><span>main</span><span class="lane-meta">merged</span></div>
+              <div class="lane-row"><span class="ring-working" aria-hidden="true"></span><span>crew-p1</span><span class="lane-meta">building</span></div>
+              <div class="lane-row"><span class="dot dot-idle" aria-hidden="true"></span><span>crew-p2</span><span class="lane-meta">verify</span></div>
+            </div>
+          </a>
+
+          <!-- Row 2 Right (span 4): Persistent Bots -->
+          <a class="bento-cell bento-span-4" href="docs.html#bots">
+            <div class="bento-top">
+              <h3>Persistent bots, rooms &amp; secret vault</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Named bots stay alive in <code class="mono">tase host</code> across restarts with owner-only group rooms, SQLite FTS5 memory, and a per-bot loopback egress proxy.</p>
+            <div class="bento-visual bot-host-list mono tnum">
+              <div class="lane-row">
+                <span class="dot dot-live" aria-hidden="true"></span>
+                <span>Security Auditor</span>
+                <span class="lane-tag">room #ops</span>
+                <span class="lane-meta">memory.sqlite &middot; FTS5</span>
+              </div>
+              <div class="lane-row">
+                <span class="dot dot-warn" aria-hidden="true"></span>
+                <span>Release Bot</span>
+                <span class="lane-tag">egress 127.0.0.1</span>
+                <span class="lane-meta">0 raw keys in env</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Row 3 (3 equal cells) -->
+          <a class="bento-cell bento-span-2" href="docs.html#codemode">
+            <div class="bento-top">
+              <h3>Built-in tools</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Rust Codemode scripts, fenced Computer Use (<code class="mono">Ctrl+Alt+Esc</code>), and isolated Chromium/Firefox sessions.</p>
+          </a>
+
+          <a class="bento-cell bento-span-2" href="docs.html#voice">
+            <div class="bento-top">
+              <h3>Offline voice</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>On-device Parakeet 110M dictation and Piper speech synthesis with zero network sockets.</p>
+          </a>
+
+          <a class="bento-cell bento-span-2" href="docs.html#privacy-security">
+            <div class="bento-top">
+              <h3>Privacy &amp; Bubblewrap</h3>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <p>Bubblewrap Git isolation on Linux, <code class="mono">0600</code> local storage, and no app telemetry.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movement 3: Unified Install & Docs Panel -->
+    <section id="download" class="section-block section-last" data-reveal>
+      <div class="container">
+        <div class="install-panel">
+          <!-- Left: OS Installer -->
+          <div class="install-panel-main">
+            <div class="install-panel-head">
+              <div class="flex-row-md">
+                <h2>Download</h2>
+                <span class="repo-pill" title="github.com/taserob/tasecode is currently private and opening publicly soon">
+                  <span class="dot dot-warn" aria-hidden="true"></span>
+                  <span>Repo opening soon</span>
+                </span>
+              </div>
+
+              <div class="segmented" role="tablist" aria-label="Operating system" data-tab-group="install">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-tab="linux">Linux</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="macos">macOS</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="windows">Windows</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="source">Source</button>
+              </div>
+            </div>
+
+            <!-- Linux -->
+            <div class="install-pane is-active" data-tab-panel="install" data-panel-key="linux">
+              <div class="code-well">
+                <div class="code-well-head">
+                  <span class="mono">sh &middot; Linux (x86-64 / ARM64)</span>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-linux">Copy</button>
+                </div>
+                <pre><code id="cmd-linux">./install.sh --from tasecode-linux-x86_64.tar
+tase app .</code></pre>
+              </div>
+              <p class="install-note">
+                Installs <code class="mono">tase</code> into <code class="mono">~/.local/bin</code> and starts <code class="mono">tasedaemon</code>. Pass <code class="mono">--no-voice</code> to skip the offline speech model.
+              </p>
+            </div>
+
+            <!-- macOS -->
+            <div class="install-pane" data-tab-panel="install" data-panel-key="macos">
+              <div class="code-well">
+                <div class="code-well-head">
+                  <span class="mono">sh &middot; macOS (Apple Silicon)</span>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-macos">Copy</button>
+                </div>
+                <pre><code id="cmd-macos">./install.sh --from tasecode-macos-aarch64.tar
+tase app .</code></pre>
+              </div>
+              <p class="install-note">
+                Adds <code class="mono">tase</code> to your <code class="mono">PATH</code> and creates <code class="mono">~/Applications/Tasecode.app</code>.
+              </p>
+            </div>
+
+            <!-- Windows -->
+            <div class="install-pane" data-tab-panel="install" data-panel-key="windows">
+              <div class="code-well">
+                <div class="code-well-head">
+                  <span class="mono">powershell &middot; Windows 11</span>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-windows">Copy</button>
+                </div>
+                <pre><code id="cmd-windows">.\install.ps1 -From .\tasecode-windows-x86_64.zip
+tase app .</code></pre>
+              </div>
+              <p class="install-note">
+                Installs to <code class="mono">%LOCALAPPDATA%\Programs\Tasecode</code> and creates a Start menu shortcut.
+              </p>
+            </div>
+
+            <!-- Build from source -->
+            <div class="install-pane" data-tab-panel="install" data-panel-key="source">
+              <div class="code-well">
+                <div class="code-well-head">
+                  <span class="mono">sh &middot; Rust 1.98.0</span>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-source">Copy</button>
+                </div>
+                <pre><code id="cmd-source">git clone https://github.com/taserob/tasecode.git
+cd tasecode
+cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
+./install.sh</code></pre>
+              </div>
+              <p class="install-note">
+                See <a href="docs.html#installation/build-from-source">platform build prerequisites</a>.
+              </p>
+            </div>
+
+            <div class="install-foot mono">
+              <span>Run <code class="mono">tase</code> over SSH for the TUI, or <code class="mono">tase doctor</code> to verify setup.</span>
+            </div>
+          </div>
+
+          <!-- Right: GitHub & Deep Docs Links -->
+          <div class="install-panel-side">
+            <a class="dock-row" href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="row-title">GitHub repository</span>
+                <span class="row-hint mono">github.com/taserob/tasecode</span>
+              </div>
+              <span class="row-trail">&#8599;</span>
+            </a>
+            <a class="dock-row" href="https://github.com/taserob/tasecode/releases" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="row-title">Release archives</span>
+                <span class="row-hint">Linux, macOS &amp; Windows packages</span>
+              </div>
+              <span class="row-trail">&#8599;</span>
+            </a>
+            <a class="dock-row" href="docs.html#getting-started">
+              <div>
+                <span class="row-title">Getting started</span>
+                <span class="row-hint">Install, daemon layout &amp; setup</span>
+              </div>
+              <span class="row-trail">&rarr;</span>
+            </a>
+            <a class="dock-row" href="docs.html#cli-reference">
+              <div>
+                <span class="row-title">CLI &amp; API reference</span>
+                <span class="row-hint">Commands, shortcuts, JSON-RPC &amp; MCP</span>
+              </div>
+              <span class="row-trail">&rarr;</span>
+            </a>
+            <button type="button" class="dock-row dock-search-row" data-open-search>
+              <div>
+                <span class="row-title">Search all 14 guides</span>
+                <span class="row-hint">Full-text offline documentation index</span>
+              </div>
+              <kbd class="kbd mono">Ctrl K</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="flex-row-md">
+        <img src="assets/icons/tasecode-flat.svg" alt="" width="20" height="20">
+        <span>tasecode &middot; MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="docs.html#privacy-security">Privacy</a>
+        <a href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://github.com/taserob/tasecode/releases" target="_blank" rel="noopener noreferrer">Releases &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/docs-data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>

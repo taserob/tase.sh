@@ -1,0 +1,6 @@
+# Keep internal design reference files local only (not published to GitHub Pages)
+DESIGN-PHILOSOPHY.md
+tokens/
+
+.DS_Store
+Thumbs.db

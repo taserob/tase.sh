@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>Page not found — tasecode</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
+  <script src="scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="24" height="24">
+        <span>tasecode</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
+          <span class="search-label">Search docs</span>
+          <kbd class="kbd mono">Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-center">
+    <div class="card error-card">
+      <span class="tag-pill mono">404</span>
+      <h1>That page is not here.</h1>
+      <p>The link may have moved, or you can search the documentation directly with Ctrl K.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html">Go home</a>
+        <a class="btn btn-secondary" href="docs.html">Browse documentation</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/docs-data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
