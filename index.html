@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="tasecode is a local-first Rust coding-agent workbench uniting a native GPUI desktop app, keyboard-first terminal UI, and encrypted Android &amp; iOS mobile companion on your own machines.">
-  <meta property="og:title" content="tasecode — Local coding agents, built like a native tool.">
-  <meta property="og:description" content="A native Rust desktop workbench, terminal UI, durable bot host, and encrypted mobile companion running on hardware you own.">
+  <meta name="description" content="Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.">
+  <meta property="og:title" content="tasecode — Local coding agents, built native.">
+  <meta property="og:description" content="Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tase.sh/">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0a0a0b">
-  <title>tasecode — Local coding-agent workbench</title>
+  <title>tasecode — Local coding agents, built native.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
   <script src="scripts/theme-init.js"></script>
@@ -30,9 +30,8 @@
       </a>
 
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="#desktop">Workflow</a>
+        <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#mobile">Mobile</a>
-        <a class="nav-link" href="#features">Architecture</a>
         <a class="nav-link" href="#download">Install</a>
         <a class="nav-link" href="docs.html">Docs</a>
         <a class="nav-link" href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
@@ -59,18 +58,18 @@
 
   <main id="main">
     <!-- ============================================================
-         HERO — SWISS EDITORIAL MASTHEAD + SINGLE DESKTOP WORKBENCH
+         HERO — ULTRA-TIGHT MASTHEAD + 3D SCROLL-DRIVEN DESKTOP UNFOLD
          ============================================================ -->
     <section class="hero">
       <div class="container">
         <div class="hero-masthead">
           <div class="hero-headline-col">
-            <h1 class="hero-title">Local coding agents, built like a native tool.</h1>
+            <h1 class="hero-title">Local coding agents, built native.</h1>
           </div>
 
           <div class="hero-copy-col">
             <p class="hero-lead">
-              A native Rust desktop workbench, keyboard-first terminal UI, and encrypted mobile companion. Run your coding CLIs, persistent bots, and multi-agent voyages on machines you own.
+              Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#download">Download</a>
@@ -80,271 +79,302 @@
           </div>
         </div>
 
-        <div class="desktop-stage">
+        <div id="desktop" class="desktop-stage">
           <div class="underline-bar">
             <div class="underline-tabs" role="tablist" aria-label="Desktop workbench views" data-hero-stage>
-              <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-stage-mode="binary">Binary mode</button>
-              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="voyage">Long voyages</button>
-              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="comms">Comms &amp; fleet</button>
+              <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-stage-mode="binary">Binary</button>
+              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="voyage">Voyages</button>
+              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="diffs">Diffs</button>
+              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="terminal">Terminal</button>
             </div>
             <span class="underline-meta mono">tase app &middot; native GPUI</span>
           </div>
 
-          <div class="hw-desktop" aria-label="tasecode desktop app preview">
-            <div class="tapp-shell">
-              <aside class="tapp-sidebar" aria-label="Desktop workspace sidebar">
-                <div class="tapp-brand-row">
-                  <span class="hw-traffic" aria-hidden="true">
-                    <span class="hw-tl"></span>
-                    <span class="hw-tl"></span>
-                    <span class="hw-tl"></span>
-                  </span>
-                  <img src="assets/icons/tasecode-flat.svg" alt="" width="15" height="15">
-                  <span>tasecode</span>
-                </div>
+          <div class="stage-3d-desktop">
+            <div class="hw-desktop" data-scroll-desktop aria-label="tasecode desktop app preview">
+              <div class="hw-desktop-edge" aria-hidden="true"></div>
+              <div class="hw-sheen" aria-hidden="true"></div>
 
-                <div class="tapp-mode-switch" role="presentation">
-                  <span id="hero-side-solo" class="tapp-mode-chip is-active">Solo</span>
-                  <span id="hero-side-crew" class="tapp-mode-chip">Voyage</span>
-                </div>
-
-                <div class="tapp-side-scroll">
-                  <div>
-                    <div class="tapp-sec-head">
-                      <span class="tapp-sec-head-left">
-                        <span>Inbox</span>
-                        <span class="tapp-count mono tnum">1</span>
-                      </span>
-                    </div>
-                    <button type="button" class="tapp-row" data-stage-jump="comms">
-                      <span class="status-slot"><span class="dot dot-warn" aria-hidden="true"></span></span>
-                      <span class="tapp-row-body">
-                        <span class="tapp-row-title">Release Bot</span>
-                        <span class="tapp-row-meta">Approval waiting</span>
-                      </span>
-                    </button>
+              <div class="tapp-shell">
+                <aside class="tapp-sidebar" aria-label="Desktop workspace sidebar">
+                  <div class="tapp-brand-row">
+                    <span class="hw-traffic" aria-hidden="true">
+                      <span class="hw-tl"></span>
+                      <span class="hw-tl"></span>
+                      <span class="hw-tl"></span>
+                    </span>
+                    <img src="assets/icons/tasecode-flat.svg" alt="" width="15" height="15">
+                    <span>tasecode</span>
                   </div>
 
-                  <div>
-                    <div class="tapp-sec-head">
-                      <span>Workspaces</span>
-                    </div>
-                    <div class="tapp-proj-label">
-                      <span>api-gateway</span>
-                      <span class="tapp-proj-branch mono">main</span>
-                    </div>
-                    <button type="button" class="tapp-row is-active" data-stage-jump="binary">
-                      <span class="status-slot"><span class="ring-working" aria-hidden="true"></span></span>
-                      <span class="tapp-row-body">
-                        <span class="tapp-row-title">Deterministic tool registry</span>
-                        <span class="tapp-row-meta">Binary &middot; Core &harr; Satellite</span>
-                      </span>
-                    </button>
-                    <button type="button" class="tapp-row" data-stage-jump="voyage">
-                      <span class="status-slot"><span class="dot dot-live" aria-hidden="true"></span></span>
-                      <span class="tapp-row-body">
-                        <span class="tapp-row-title">OAuth refresh voyage</span>
-                        <span class="tapp-row-meta">Captain &middot; Stage 2 of 3</span>
-                      </span>
-                    </button>
-                    <button type="button" class="tapp-row" data-stage-jump="binary">
-                      <span class="status-slot"><span class="dot dot-idle" aria-hidden="true"></span></span>
-                      <span class="tapp-row-body">
-                        <span class="tapp-row-title">Retry backoff patch</span>
-                        <span class="tapp-row-meta">Solo &middot; Checkpoint #4</span>
-                      </span>
-                    </button>
+                  <div class="tapp-mode-switch" role="presentation">
+                    <span id="hero-side-solo" class="tapp-mode-chip is-active">Solo</span>
+                    <span id="hero-side-crew" class="tapp-mode-chip">Voyage</span>
                   </div>
 
-                  <div>
-                    <div class="tapp-sec-head">
-                      <span>Comms</span>
+                  <div class="tapp-side-scroll">
+                    <div>
+                      <div class="tapp-sec-head">
+                        <span>Workspaces</span>
+                      </div>
+                      <div class="tapp-proj-label">
+                        <span>api-gateway</span>
+                        <span class="tapp-proj-branch mono">main</span>
+                      </div>
+                      <button type="button" class="tapp-row is-active" data-stage-jump="binary">
+                        <span class="status-slot"><span class="ring-working" aria-hidden="true"></span></span>
+                        <span class="tapp-row-body">
+                          <span class="tapp-row-title">Deterministic tool registry</span>
+                          <span class="tapp-row-meta">Binary &middot; wt-01</span>
+                        </span>
+                      </button>
+                      <button type="button" class="tapp-row" data-stage-jump="voyage">
+                        <span class="status-slot"><span class="dot dot-live" aria-hidden="true"></span></span>
+                        <span class="tapp-row-body">
+                          <span class="tapp-row-title">OAuth refresh voyage</span>
+                          <span class="tapp-row-meta">Captain &middot; Stage 2/3</span>
+                        </span>
+                      </button>
+                      <button type="button" class="tapp-row" data-stage-jump="diffs">
+                        <span class="status-slot"><span class="dot dot-warn" aria-hidden="true"></span></span>
+                        <span class="tapp-row-body">
+                          <span class="tapp-row-title">Usage token diff review</span>
+                          <span class="tapp-row-meta">Checkpoint #3 &middot; +8 -2</span>
+                        </span>
+                      </button>
+                      <button type="button" class="tapp-row" data-stage-jump="terminal">
+                        <span class="status-slot"><span class="dot dot-idle" aria-hidden="true"></span></span>
+                        <span class="tapp-row-body">
+                          <span class="tapp-row-title">SSH terminal session</span>
+                          <span class="tapp-row-meta">tase &middot; attached</span>
+                        </span>
+                      </button>
                     </div>
-                    <button type="button" class="tapp-row" data-stage-jump="comms">
-                      <span class="tapp-channel-glyph mono" aria-hidden="true">#</span>
-                      <span class="tapp-row-body">
-                        <span class="tapp-row-title">release-ops</span>
-                        <span class="tapp-row-meta">2 bots &middot; encrypted</span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
 
-                <div class="tapp-side-footer mono">
-                  <span class="tapp-fleet-status">
-                    <span class="dot dot-live" aria-hidden="true"></span>
-                    <span>tasedaemon &middot; direct LAN</span>
-                  </span>
-                </div>
-              </aside>
-
-              <div class="tapp-main">
-                <div class="tapp-header">
-                  <div class="tapp-header-left">
-                    <span id="hero-desk-title" class="tapp-header-title">Deterministic tool registry</span>
-                    <span id="hero-desk-chip" class="tapp-folder-chip mono">api-gateway &middot; wt-01</span>
+                    <div>
+                      <div class="tapp-sec-head">
+                        <span>Comms</span>
+                      </div>
+                      <div class="tapp-static-row">
+                        <span class="tapp-channel-glyph mono" aria-hidden="true">#</span>
+                        <span class="tapp-row-body">
+                          <span class="tapp-row-title">release-ops</span>
+                          <span class="tapp-row-meta">2 local bots &middot; E2E</span>
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="tapp-header-right tnum">
-                    <span id="hero-desk-badge" class="tapp-status-label">Binary &middot; Orchestrate only</span>
-                    <span class="tapp-meter" title="Session usage window">
-                      <span class="tapp-meter-track"><span class="tapp-meter-fill"></span></span>
-                      <span class="mono">5h 28%</span>
+
+                  <div class="tapp-side-footer mono">
+                    <span class="tapp-fleet-status">
+                      <span class="dot dot-live" aria-hidden="true"></span>
+                      <span>tasedaemon &middot; direct LAN</span>
                     </span>
                   </div>
-                </div>
+                </aside>
 
-                <div class="tapp-stage-body">
-                  <!-- Scene 1: Binary mode -->
-                  <div class="stage-view is-active" data-stage-panel="desktop" data-stage-key="binary">
-                    <div class="tapp-tool-row">
-                      <span class="tapp-tool-left">
-                        <span class="text-live" aria-hidden="true">&#10003;</span>
-                        <span class="tapp-tool-name">Core &middot; Planner</span>
-                        <span class="tapp-tool-arg">Read crates/tools/src/registry.rs &mdash; scoped plan</span>
+                <div class="tapp-main">
+                  <div class="tapp-header">
+                    <div class="tapp-header-left">
+                      <span id="hero-desk-title" class="tapp-header-title">Deterministic tool registry</span>
+                      <span id="hero-desk-chip" class="tapp-folder-chip mono">api-gateway &middot; wt-01</span>
+                    </div>
+                    <div class="tapp-header-right tnum">
+                      <span id="hero-desk-badge" class="tapp-status-label">Binary &middot; Core &harr; Satellite</span>
+                      <span class="tapp-meter" title="Session usage window">
+                        <span class="tapp-meter-track"><span class="tapp-meter-fill"></span></span>
+                        <span class="mono">5h 28%</span>
                       </span>
-                      <span class="tapp-tool-tag mono">orchestrate</span>
-                    </div>
-
-                    <p class="tapp-prose">Tool specs iterate a <code class="mono">HashMap</code>, producing unstable diffs. Delegating the <code class="mono">BTreeMap</code> ordering and snapshot test to the Satellite inside an isolated Git worktree.</p>
-
-                    <div class="tapp-block">
-                      <div class="tapp-block-head">
-                        <span class="tapp-tool-left">
-                          <span class="ring-working" aria-hidden="true"></span>
-                          <span class="tapp-tool-name">Satellite &middot; Worker</span>
-                          <span class="tapp-tool-arg">wt-01 &middot; executing</span>
-                        </span>
-                        <span class="mono tnum">2 files <span class="text-live">+28</span> <span class="text-danger">-6</span></span>
-                      </div>
-                      <div class="tapp-block-body mono">
-                        <div><span class="text-live">&#10003;</span> Edit crates/tools/src/registry.rs</div>
-                        <div><span class="text-live">&#10003;</span> Add tests/registry_order.rs</div>
-                        <div><span class="text-live">&#10003;</span> Shell cargo test -p tasecode-tools registry (14 passed &middot; 0.8s)</div>
-                      </div>
-                    </div>
-
-                    <div class="tapp-block">
-                      <div class="tapp-block-head">
-                        <span class="tapp-changes-left tnum">
-                          <span>Checkpoint #6</span>
-                          <span class="mono text-live">+28</span>
-                          <span class="mono text-danger">-6</span>
-                        </span>
-                        <span class="tapp-changes-actions">
-                          <button type="button" class="tapp-mini-btn" data-demo-action="reject">Restore</button>
-                          <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
-                        </span>
-                      </div>
-                      <div class="tapp-change-row tnum">
-                        <span><span class="tapp-flag-m">M</span>crates/tools/src/registry.rs</span>
-                        <span><span class="text-live">+10</span> <span class="text-danger">-6</span></span>
-                      </div>
-                      <div class="tapp-change-row tnum">
-                        <span><span class="tapp-flag-a">A</span>tests/registry_order.rs</span>
-                        <span class="text-live">+18</span>
-                      </div>
                     </div>
                   </div>
 
-                  <!-- Scene 2: Long voyages -->
-                  <div class="stage-view" data-stage-panel="desktop" data-stage-key="voyage">
-                    <div class="tapp-crew-strip">
-                      <span class="tapp-crew-tab is-active">Overview</span>
-                      <span class="tapp-crew-tab"><span class="dot dot-live" aria-hidden="true"></span> Captain</span>
-                      <span class="tapp-crew-tab"><span class="ring-working" aria-hidden="true"></span> Programmer 1</span>
-                      <span class="tapp-crew-tab"><span class="dot dot-idle" aria-hidden="true"></span> Auditor</span>
+                  <div class="tapp-stage-body">
+                    <!-- Scene 1: Binary -->
+                    <div class="stage-view is-active" data-stage-panel="desktop" data-stage-key="binary">
+                      <div class="tapp-tool-row">
+                        <span class="tapp-tool-left">
+                          <span class="text-live" aria-hidden="true">&#10003;</span>
+                          <span class="tapp-tool-name">Core &middot; Planner</span>
+                          <span class="tapp-tool-arg">Read crates/tools/src/registry.rs &mdash; BTreeMap sort plan</span>
+                        </span>
+                        <span class="tapp-tool-tag mono">orchestrate</span>
+                      </div>
+
+                      <div class="tapp-block">
+                        <div class="tapp-block-head">
+                          <span class="tapp-tool-left">
+                            <span class="ring-working" aria-hidden="true"></span>
+                            <span class="tapp-tool-name">Satellite &middot; Worker</span>
+                            <span class="tapp-tool-arg">wt-01 &middot; isolated worktree</span>
+                          </span>
+                          <span class="mono tnum">2 files <span class="text-live">+28</span> <span class="text-danger">-6</span></span>
+                        </div>
+                        <div class="tapp-block-body mono">
+                          <div><span class="text-live">&#10003;</span> Edit crates/tools/src/registry.rs</div>
+                          <div><span class="text-live">&#10003;</span> Add tests/registry_order.rs</div>
+                          <div><span class="text-live">&#10003;</span> Shell cargo test -p tasecode-tools registry (14 passed &middot; 0.8s)</div>
+                        </div>
+                      </div>
+
+                      <div class="tapp-block">
+                        <div class="tapp-block-head">
+                          <span class="tapp-changes-left tnum">
+                            <span>Checkpoint #6</span>
+                            <span class="mono text-live">+28</span>
+                            <span class="mono text-danger">-6</span>
+                          </span>
+                          <span class="tapp-changes-actions">
+                            <button type="button" class="tapp-mini-btn" data-demo-action="reject">Restore</button>
+                            <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
+                          </span>
+                        </div>
+                        <div class="tapp-change-row tnum">
+                          <span><span class="tapp-flag-m">M</span>crates/tools/src/registry.rs</span>
+                          <span><span class="text-live">+10</span> <span class="text-danger">-6</span></span>
+                        </div>
+                        <div class="tapp-change-row tnum">
+                          <span><span class="tapp-flag-a">A</span>tests/registry_order.rs</span>
+                          <span class="text-live">+18</span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div class="tapp-block">
-                      <div class="tapp-block-prose">
-                        <div class="tapp-tool-row">
+                    <!-- Scene 2: Voyages -->
+                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="voyage">
+                      <div class="stage-pipeline mono" aria-label="Voyage stage progress">
+                        <span class="pipe-step is-done"><span class="text-live" aria-hidden="true">&#10003;</span> Plan</span>
+                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
+                        <span class="pipe-step is-current"><span class="ring-working" aria-hidden="true"></span> Build</span>
+                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
+                        <span class="pipe-step">Verify</span>
+                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
+                        <span class="pipe-step">Ship</span>
+                      </div>
+
+                      <div class="tapp-block">
+                        <div class="tapp-block-head">
                           <span class="tapp-tool-left">
                             <span class="dot dot-live" aria-hidden="true"></span>
                             <span class="tapp-tool-name">Captain update</span>
                           </span>
-                          <span class="tapp-tool-tag mono tnum">Resumable &middot; Stage 2/3</span>
+                          <span class="tapp-tool-tag mono tnum">Stage 2/3 &middot; Resumable</span>
                         </div>
-                        <p class="tapp-prose">Stage 1 merged cleanly to <code class="mono">main</code>. Programmer 1 implemented exponential jitter on <code class="mono">crew-p1</code>; Tester is verifying retry bounds before handoff to Auditor.</p>
+                        <div class="tapp-block-body">
+                          <div>Stage 1 merged to <code class="mono">main</code>. Parallel worktrees running exponential backoff and retry suite before Auditor sign-off.</div>
+                        </div>
+                      </div>
+
+                      <div class="tapp-block">
+                        <div class="tapp-block-head">
+                          <span><strong>Parallel Worktrees</strong> <span class="text-muted-sm tnum">2 active lanes</span></span>
+                          <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve stage</button>
+                        </div>
+                        <div class="tapp-req-row">
+                          <span class="tapp-req-id">wt-1</span>
+                          <div>
+                            <div>Token refresh state machine</div>
+                            <span class="tapp-req-sub mono">cargo test -p api-gateway refresh_state</span>
+                          </div>
+                          <span class="status-label is-live">merged</span>
+                        </div>
+                        <div class="tapp-req-row">
+                          <span class="tapp-req-id">wt-2</span>
+                          <div>
+                            <div>Backoff jitter &amp; rate-limit headers</div>
+                            <span class="tapp-req-sub mono">crew-p1 &middot; 11/12 checks passed</span>
+                          </div>
+                          <span class="status-label is-active">building</span>
+                        </div>
+                        <div class="tapp-req-row">
+                          <span class="tapp-req-id">wt-3</span>
+                          <div>
+                            <div>Security audit &amp; clean merge</div>
+                            <span class="tapp-req-sub mono">auditor &middot; waiting on stage gate</span>
+                          </div>
+                          <span class="status-label">queued</span>
+                        </div>
                       </div>
                     </div>
 
-                    <div class="tapp-block">
-                      <div class="tapp-block-head">
-                        <span><strong>Voyage Plan</strong> <span class="text-muted-sm tnum">1 of 3 verified</span></span>
-                        <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve stage</button>
-                      </div>
-                      <div class="tapp-req-row">
-                        <span class="tapp-req-id">S1</span>
-                        <div>
-                          <div>Token refresh state machine</div>
-                          <span class="tapp-req-sub mono">cargo test -p api-gateway refresh_state</span>
+                    <!-- Scene 3: Diffs -->
+                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="diffs">
+                      <div class="tapp-block">
+                        <div class="tapp-block-head tnum">
+                          <span class="tapp-changes-left">
+                            <span class="mono">src/usage.rs</span>
+                            <span class="mono text-live">+8</span>
+                            <span class="mono text-danger">-2</span>
+                            <span class="status-label">Checkpoint #3</span>
+                          </span>
+                          <span class="tapp-changes-actions">
+                            <button type="button" class="tapp-mini-btn" data-demo-action="reject">Restore</button>
+                            <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
+                          </span>
                         </div>
-                        <span class="status-label is-live">merged</span>
-                      </div>
-                      <div class="tapp-req-row">
-                        <span class="tapp-req-id">S2</span>
-                        <div>
-                          <div>Backoff jitter &amp; rate-limit headers</div>
-                          <span class="tapp-req-sub mono">worktree crew-p1 &middot; 11/12 checks</span>
+                        <div class="review-body mono">
+                          <div class="tapp-diff-hunk">@@ -14,6 +19,9 @@ pub fn usage(v: &amp;Value) -&gt; Usage</div>
+                          <div class="tapp-diff-line"><span class="ln">14</span><span class="ln">19</span><span class="sg"> </span><span>    let n = |k: &amp;str| v[k].as_u64().unwrap_or(0);</span></div>
+                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">20</span><span class="sg">+</span><span>    let cached = n("cached_input_tokens");</span></div>
+                          <div class="tapp-diff-line del"><span class="ln">16</span><span class="ln"></span><span class="sg">-</span><span>    input: n("input_tokens"),</span></div>
+                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">22</span><span class="sg">+</span><span>    input: n("input_tokens").saturating_sub(cached),</span></div>
+                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">23</span><span class="sg">+</span><span>    output: n("output_tokens"),</span></div>
+                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">24</span><span class="sg">+</span><span>    cache_read: cached,</span></div>
                         </div>
-                        <span class="status-label is-active">working</span>
-                      </div>
-                      <div class="tapp-req-row">
-                        <span class="tapp-req-id">S3</span>
-                        <div>
-                          <div>Security audit &amp; clean merge</div>
-                          <span class="tapp-req-sub">Isolated worktree sign-off across restarts</span>
+                        <div class="review-foot mono">
+                          <span>J K move</span>
+                          <span>Y accept</span>
+                          <span>N reject</span>
+                          <span>Esc close</span>
                         </div>
-                        <span class="status-label">queued</span>
+                      </div>
+                    </div>
+
+                    <!-- Scene 4: Terminal -->
+                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="terminal">
+                      <div class="tapp-block tui-panel">
+                        <div class="tui-top tnum">
+                          <span class="tui-top-group">
+                            <span class="tui-brand">tase</span>
+                            <span class="tui-sep">&middot;</span>
+                            <span>attached to tasedaemon</span>
+                            <span class="tui-sep">&middot;</span>
+                            <span class="text-muted-sm">api-gateway main</span>
+                          </span>
+                          <span class="tui-top-group">
+                            <span class="dot dot-live" aria-hidden="true"></span>
+                            <span>SSH &middot; Auto</span>
+                          </span>
+                        </div>
+                        <div class="tui-body">
+                          <div class="tui-prompt-line"><span class="tui-prompt-glyph">&rsaquo;</span>Fix cached token double-counting in usage()</div>
+                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> read crates/usage/src/lib.rs</div>
+                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> edit crates/usage/src/lib.rs (<span class="text-live">+8</span> <span class="text-danger">-2</span>)</div>
+                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> shell cargo test -p tasecode-usage --locked --offline (18 passed &middot; 0.5s)</div>
+                          <div class="tui-composer-box">
+                            <span>Ask Auto, or run /binary, /voyage&hellip;<span class="tui-caret" aria-hidden="true"></span></span>
+                            <span class="text-muted-sm">Enter</span>
+                          </div>
+                        </div>
+                        <div class="tui-hints">
+                          <span><strong>Ctrl+K</strong> commands &middot; <strong>Ctrl+M</strong> model &middot; <strong>Ctrl+R</strong> review &middot; <strong>/binary</strong></span>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Scene 3: Comms & fleet -->
-                  <div class="stage-view" data-stage-panel="desktop" data-stage-key="comms">
-                    <div class="tapp-block">
-                      <div class="tapp-block-head">
-                        <span class="tapp-changes-left">
-                          <span class="dot dot-warn" aria-hidden="true"></span>
-                          <span>Release Bot &middot; #release-ops</span>
+                  <div class="tapp-composer-bar">
+                    <div class="tapp-composer">
+                      <div id="hero-desk-placeholder" class="tapp-composer-placeholder">Describe a task, or press Ctrl+M to pair models&hellip;</div>
+                      <div class="tapp-composer-foot">
+                        <span class="tapp-composer-left">
+                          <span id="hero-desk-composer-mode" class="tapp-composer-mode">Binary &middot; Core &harr; Satellite</span>
+                          <span class="mono tnum">wt-01</span>
                         </span>
-                        <span class="tapp-changes-actions">
-                          <button type="button" class="tapp-mini-btn" data-demo-action="reject">Deny</button>
-                          <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve</button>
+                        <span class="tapp-composer-right">
+                          <span>On-device voice</span>
+                          <span class="tapp-send-btn" aria-hidden="true">&uarr;</span>
                         </span>
                       </div>
-                      <div class="tapp-block-body">
-                        <div class="mono">POST api.github.com/repos/taserob/tasecode/releases</div>
-                        <div>Secret vault injects <code class="mono">release_token</code> on loopback egress; zero raw credentials enter model context.</div>
-                      </div>
-                    </div>
-
-                    <div class="tapp-block">
-                      <div class="tapp-block-head mono">
-                        <span>Terminal &middot; api-gateway</span>
-                        <span class="text-live">exit 0 &middot; 0.7s</span>
-                      </div>
-                      <div class="tapp-terminal-body mono">
-                        <div><span class="text-muted-sm">$</span> cargo test -p api-gateway --locked --offline</div>
-                        <div><span class="text-live">test result: ok.</span> 18 passed; 0 failed; 0 ignored</div>
-                        <div class="text-muted-sm">tasedaemon &middot; Direct LAN (192.168.1.14) &middot; mobile paired (E2E)</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tapp-composer-bar">
-                  <div class="tapp-composer">
-                    <div id="hero-desk-placeholder" class="tapp-composer-placeholder">Describe a task, or press Ctrl+M to pair models&hellip;</div>
-                    <div class="tapp-composer-foot">
-                      <span class="tapp-composer-left">
-                        <span id="hero-desk-composer-mode" class="tapp-composer-mode">Binary &middot; Core &harr; Satellite</span>
-                        <span class="mono tnum">wt-01</span>
-                      </span>
-                      <span class="tapp-composer-right">
-                        <span>On-device voice</span>
-                        <span class="tapp-send-btn" aria-hidden="true">&uarr;</span>
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -353,419 +383,348 @@
           </div>
 
           <p id="hero-stage-caption" class="stage-caption">
-            Core plans and verifies while Satellite executes inside an isolated Git worktree, saving a restorable checkpoint on every turn.
+            Planner scopes the work while Satellite executes inside an isolated worktree.
           </p>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         BAND 1 — SURFACES STRIP (PURE ARCHITECTURAL HAIRLINE GRID)
-         ============================================================ -->
-    <section class="surfaces-band" aria-label="Core surfaces">
-      <div class="container">
-        <div class="surfaces-grid">
-          <div class="surface-col">
-            <span class="surface-cmd mono">tase app</span>
-            <h2>Native GPUI desktop</h2>
-            <p>GPU-rendered conversations, side-by-side diffs, per-turn checkpoints, built-in terminal, and offline voice with zero Electron overhead.</p>
-          </div>
-          <div class="surface-col">
-            <span class="surface-cmd mono">tase</span>
-            <h2>Keyboard-first TUI</h2>
-            <p>The matching terminal workbench for local shells and SSH sessions, attached to the same live daemon, sessions, and model routes.</p>
-          </div>
-          <div class="surface-col">
-            <span class="surface-cmd mono">tase host</span>
-            <h2>Durable bots &amp; CLI</h2>
-            <p>Persistent local bots that stay alive across restarts, shared Comms channels, headless CLI runs, local JSON-RPC API, and MCP bridges.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         BAND 2 — DESKTOP & WORKFLOW CHAPTER
-         ============================================================ -->
-    <section id="desktop" class="chapter">
-      <div class="container">
-        <div class="chapter-head">
-          <span class="chapter-index mono">01 / Workflow</span>
-          <h2>Native speed. Multi-agent clarity.</h2>
-          <p>Pair models cleanly, hand off multi-hour goals with verification gates, and inspect every hunk in <code class="mono">tase app</code> or <code class="mono">tase</code>.</p>
-        </div>
-
-        <div class="underline-bar">
-          <div class="underline-tabs" role="tablist" aria-label="Desktop workflow modes" data-tab-group="desktop-focus">
-            <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-tab="desk-binary">Binary orchestration</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-tab="desk-voyage">Long-running voyages</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-tab="desk-review">Diffs, voice &amp; TUI</button>
-          </div>
-        </div>
-
-        <!-- Panel 1: Binary orchestration -->
-        <div class="workflow-pane is-active" data-tab-panel="desktop-focus" data-panel-key="desk-binary">
-          <div class="workflow-grid">
-            <div class="workflow-copy">
-              <span class="feature-kicker mono">Binary &middot; Core + Satellite</span>
-              <h3>Pair any two models across routes.</h3>
-              <p>Combine your strongest planning route with a fast executor across any connected coding CLI, ACP agent, local server, or API. The Core plans and verifies while the Satellite executes inside an isolated Git worktree.</p>
-              <ul class="clean-list">
-                <li>Zero copy-paste handoffs between models or terminal windows</li>
-                <li>Automatic worktree isolation keeps your main checkout clean</li>
-                <li>Every Satellite turn returns verified checks and a concise diff</li>
-              </ul>
-              <a class="inline-link" href="docs.html#binary">Explore Binary mode &rarr;</a>
-            </div>
-
-            <div class="arch-panel arch-panel-pad">
-              <div class="binary-flow">
-                <div class="binary-node is-core">
-                  <div class="binary-node-head">
-                    <span class="binary-role">Core &middot; Plan &amp; review</span>
-                    <span class="quiet-tag mono">Planner route</span>
-                  </div>
-                  <div class="binary-node-body">Scoping deterministic sort order and snapshot invariants across <code class="mono">tasecode-tools</code>.</div>
-                </div>
-
-                <div class="binary-connector mono" aria-hidden="true">
-                  <span class="binary-line"></span>
-                  <span>Scoped task &harr; Verified diff</span>
-                  <span class="binary-line"></span>
-                </div>
-
-                <div class="binary-node">
-                  <div class="binary-node-head">
-                    <span class="binary-role">Satellite &middot; Isolated execution</span>
-                    <span class="quiet-tag mono">Worker route &middot; wt-01</span>
-                  </div>
-                  <div class="binary-checks mono tnum">
-                    <div><span class="text-live">&#10003;</span> Edit crates/tools/src/registry.rs (<span class="text-live">+10</span> <span class="text-danger">-6</span>)</div>
-                    <div><span class="text-live">&#10003;</span> cargo test -p tasecode-tools (14 passed &middot; 0.8s)</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 2: Long-running voyages -->
-        <div class="workflow-pane" data-tab-panel="desktop-focus" data-panel-key="desk-voyage">
-          <div class="workflow-grid">
-            <div class="workflow-copy">
-              <span class="feature-kicker mono">Crew &amp; Voyages</span>
-              <h3>Hand off multi-hour goals to a Captain.</h3>
-              <p>Turn a large milestone into a structured, verifiable Voyage. The Captain coordinates programmers, testers, and auditors across dedicated worktrees, streams live updates, and resumes cleanly after restarts.</p>
-              <ul class="clean-list">
-                <li>Structured requirements with explicit verification commands</li>
-                <li>Stage gates let you approve plans before wide edits land</li>
-                <li>Durable state survives sleep, reboots, and reconnects</li>
-              </ul>
-              <a class="inline-link" href="docs.html#crew">Read the Crew &amp; Voyage guide &rarr;</a>
-            </div>
-
-            <div class="arch-panel arch-panel-pad">
-              <div class="voyage-board">
-                <div class="voyage-board-head">
-                  <span class="tapp-tool-left">
-                    <span class="dot dot-live" aria-hidden="true"></span>
-                    <strong>Captain Log</strong>
-                  </span>
-                  <span class="mono tnum text-muted-sm">3 lanes &middot; resumable</span>
-                </div>
-
-                <div class="voyage-lanes mono">
-                  <div class="voyage-lane">
-                    <span class="dot dot-live" aria-hidden="true"></span>
-                    <span class="voyage-lane-name">main</span>
-                    <span class="voyage-lane-desc">Stage 1 merged</span>
-                    <span class="status-label is-live">verified</span>
-                  </div>
-                  <div class="voyage-lane">
-                    <span class="ring-working" aria-hidden="true"></span>
-                    <span class="voyage-lane-name">crew-p1</span>
-                    <span class="voyage-lane-desc">OAuth jitter &amp; backoff</span>
-                    <span class="status-label is-active">testing</span>
-                  </div>
-                  <div class="voyage-lane">
-                    <span class="dot dot-warn" aria-hidden="true"></span>
-                    <span class="voyage-lane-name">auditor</span>
-                    <span class="voyage-lane-desc">Awaiting Stage 2 diff</span>
-                    <span class="status-label">staged</span>
-                  </div>
-                </div>
-
-                <div class="voyage-note">
-                  <span>Next checkpoint</span>
-                  <span class="mono">cargo test -p api-gateway --locked</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: Diffs, voice & TUI -->
-        <div class="workflow-pane" data-tab-panel="desktop-focus" data-panel-key="desk-review">
-          <div class="workflow-grid">
-            <div class="workflow-copy">
-              <span class="feature-kicker mono">Review &middot; Voice &middot; TUI</span>
-              <h3>Crisp diffs, checkpoints, and a real terminal UI.</h3>
-              <p>Inspect every hunk with per-turn checkpoints, open the built-in terminal, or dictate locally using offline on-device speech-to-text and read aloud. Working over SSH? Launch <code class="mono">tase</code> for the matching keyboard-first TUI.</p>
-
-              <div class="sub-tabs" role="tablist" aria-label="Review or terminal preview" data-tab-group="desk-subview">
-                <button type="button" class="sub-tab is-active" role="tab" aria-selected="true" data-tab="sub-diff">Diff review</button>
-                <button type="button" class="sub-tab" role="tab" aria-selected="false" data-tab="sub-tui">Terminal UI (<span class="mono">tase</span>)</button>
-              </div>
-
-              <a class="inline-link" href="docs.html#cli-reference">View CLI &amp; shortcuts &rarr;</a>
-            </div>
-
-            <div>
-              <div class="arch-panel sub-pane is-active" data-tab-panel="desk-subview" data-panel-key="sub-diff">
-                <div class="review-head tnum">
-                  <span><strong>Review</strong> <span class="mono text-muted-sm">src/usage.rs</span> <span class="mono text-live">+8</span> <span class="mono text-danger">-2</span></span>
-                  <span class="quiet-tag mono">Checkpoint #3</span>
-                </div>
-                <div class="review-body mono">
-                  <div class="tapp-diff-hunk">@@ -14,6 +19,8 @@ pub fn usage(v: &amp;Value) -&gt; Usage</div>
-                  <div class="tapp-diff-line"><span class="ln">14</span><span class="ln">19</span><span class="sg"> </span><span>    let n = |k: &amp;str| v[k].as_u64().unwrap_or(0);</span></div>
-                  <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">20</span><span class="sg">+</span><span>    let cached = n("cached_input_tokens");</span></div>
-                  <div class="tapp-diff-line del"><span class="ln">16</span><span class="ln"></span><span class="sg">-</span><span>    input: n("input_tokens"),</span></div>
-                  <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">22</span><span class="sg">+</span><span>    input: n("input_tokens").saturating_sub(cached),</span></div>
-                  <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">24</span><span class="sg">+</span><span>    cache_read: cached,</span></div>
-                </div>
-                <div class="review-foot mono">
-                  <span>J K move</span>
-                  <span>Y accept</span>
-                  <span>N reject</span>
-                  <span>Esc close</span>
-                </div>
-              </div>
-
-              <div class="arch-panel tui-panel sub-pane" data-tab-panel="desk-subview" data-panel-key="sub-tui">
-                <div class="tui-top tnum">
-                  <span class="tui-top-group">
-                    <span class="tui-brand">tasecode</span>
-                    <span class="tui-sep">&middot;</span>
-                    <span>Solo</span>
-                    <span class="tui-sep">&middot;</span>
-                    <span class="text-muted-sm">api-gateway main *2</span>
-                  </span>
-                  <span class="tui-top-group">
-                    <span>Auto</span>
-                    <span class="tui-sep">&middot;</span>
-                    <span>5h 28%</span>
-                  </span>
-                </div>
-                <div class="tui-body">
-                  <div class="tui-prompt-line"><span class="tui-prompt-glyph">&rsaquo;</span>Fix cached token double-counting in usage()</div>
-                  <div class="tui-tool-line"><span class="text-live">&#10003;</span> read src/usage.rs</div>
-                  <div class="tui-tool-line"><span class="text-live">&#10003;</span> edit src/usage.rs (<span class="text-live">+8</span> <span class="text-danger">-2</span>)</div>
-                  <div class="tui-tool-line"><span class="text-live">&#10003;</span> shell cargo test -p tasecode-usage (0.5s)</div>
-                  <div class="tui-composer-box">
-                    <span>Ask Auto, or run /binary, /crew&hellip;<span class="tui-caret" aria-hidden="true"></span></span>
-                    <span class="text-muted-sm">Enter</span>
-                  </div>
-                </div>
-                <div class="tui-hints">
-                  <span><strong>Ctrl+K</strong> commands &middot; <strong>Ctrl+M</strong> model &middot; <strong>Ctrl+R</strong> review &middot; <strong>/binary</strong></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         BAND 3 — MOBILE COMPANION CHAPTER (SINGLE PHONE ON PAGE)
-         ============================================================ -->
-    <section id="mobile" class="mobile-chapter chapter-rule">
-      <div class="container">
-        <div class="mobile-layout">
-          <div class="mobile-story">
-            <span class="chapter-index mono">02 / Mobile Companion</span>
-            <h2>Built for the thumb.</h2>
-            <p class="mobile-lead">
-              Full-screen sessions for Android and iOS paired to your encrypted daemon &mdash; a single-row header, slide-over navigation drawer, and voice-first composer with zero bottom-bar clutter.
-            </p>
-
-            <!-- Desktop: 4 clean editorial hairline rows (zero boxes, zero pill tags) -->
-            <div class="mobile-rows" role="tablist" aria-label="Mobile companion screens" data-mobile-showcase>
-              <button type="button" class="mobile-row is-active" role="tab" aria-selected="true" data-mobile-mode="projects">
-                <span class="mobile-row-num mono">01</span>
-                <span class="mobile-row-body">
-                  <span class="mobile-row-title">Projects</span>
-                  <span class="mobile-row-desc">Single-row header, hairline project list, attention summary, and instant All &middot; Solo &middot; Voyages filtering across paired computers.</span>
-                </span>
-              </button>
-
-              <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="drawer">
-                <span class="mobile-row-num mono">02</span>
-                <span class="mobile-row-body">
-                  <span class="mobile-row-title">Navigation</span>
-                  <span class="mobile-row-desc">No bottom tab bar stealing conversation space. Swipe or tap top-left for live machine status, Projects, Bots, Files, Schedules, Comms, and Settings.</span>
-                </span>
-              </button>
-
-              <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="chat">
-                <span class="mobile-row-num mono">03</span>
-                <span class="mobile-row-body">
-                  <span class="mobile-row-title">Voice composer</span>
-                  <span class="mobile-row-desc">Full-height chat with verified tool output, inline questions, and a thumb-zone composer with on-device Speak dictation, Attach, and audio Clip.</span>
-                </span>
-              </button>
-
-              <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="comms">
-                <span class="mobile-row-num mono">04</span>
-                <span class="mobile-row-body">
-                  <span class="mobile-row-title">Comms</span>
-                  <span class="mobile-row-desc">Message persistent local bots and shared channels hosted on your own machines over end-to-end encrypted routes.</span>
-                </span>
-              </button>
-            </div>
-
-            <!-- Mobile-only compact underline switcher (hidden on desktop) -->
-            <div class="mobile-compact-nav">
-              <div class="underline-bar">
-                <div class="underline-tabs" role="tablist" aria-label="Mobile companion screens" data-mobile-compact>
-                  <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-mobile-pill="projects">01 Projects</button>
-                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="drawer">02 Drawer</button>
-                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="chat">03 Voice</button>
-                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="comms">04 Comms</button>
-                </div>
-              </div>
-              <p id="mobile-compact-desc" class="mobile-compact-desc">
-                Single-row header, hairline project list, attention summary, and instant All &middot; Solo &middot; Voyages filtering across paired computers.
-              </p>
-            </div>
-          </div>
-
-          <div class="mobile-phone-col">
-            <div class="hw-phone" aria-label="tasecode mobile companion preview">
-              <span class="hw-phone-btn-power" aria-hidden="true"></span>
-              <span class="hw-phone-btn-vol" aria-hidden="true"></span>
-              <div class="hw-phone-bezel">
-                <div class="hw-phone-screen">
-                  <div class="phone-statusbar tnum" aria-hidden="true">
-                    <span>9:41</span>
-                    <span class="phone-camera-dot"></span>
-                    <span class="phone-status-icons">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                      <svg width="14" height="11" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="2" width="18" height="10" rx="2.5"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M22 5.5v3" stroke-linecap="round"/></svg>
-                    </span>
-                  </div>
-
-                  <div class="phone-shot-stage">
-                    <div class="phone-shot-frame is-active" data-mobile-panel="projects">
-                      <img class="phone-shot shot-dark" src="assets/screens/mobile-projects-dark.webp" alt="tasecode mobile Projects home view in dark theme" width="640" height="1421" decoding="async">
-                      <img class="phone-shot shot-light" src="assets/screens/mobile-projects-light.webp" alt="tasecode mobile Projects home view in light theme" width="640" height="1421" decoding="async">
-                    </div>
-
-                    <div class="phone-shot-frame" data-mobile-panel="drawer">
-                      <img class="phone-shot shot-dark" src="assets/screens/mobile-drawer-dark.webp" alt="tasecode mobile slide-over navigation drawer in dark theme" width="640" height="1421" decoding="async">
-                      <img class="phone-shot shot-light" src="assets/screens/mobile-drawer-light.webp" alt="tasecode mobile slide-over navigation drawer in light theme" width="640" height="1421" decoding="async">
-                    </div>
-
-                    <div class="phone-shot-frame" data-mobile-panel="chat">
-                      <img class="phone-shot shot-dark" src="assets/screens/mobile-chat-dark.webp" alt="tasecode mobile voice-first chat and unified composer in dark theme" width="640" height="1421" decoding="async">
-                      <img class="phone-shot shot-light" src="assets/screens/mobile-chat-light.webp" alt="tasecode mobile voice-first chat and unified composer in light theme" width="640" height="1421" decoding="async">
-                    </div>
-
-                    <div class="phone-shot-frame" data-mobile-panel="comms">
-                      <img class="phone-shot shot-dark" src="assets/screens/mobile-comms-dark.webp" alt="tasecode mobile persistent bots and Comms channels in dark theme" width="640" height="1421" decoding="async">
-                      <img class="phone-shot shot-light" src="assets/screens/mobile-comms-light.webp" alt="tasecode mobile persistent bots and Comms channels in light theme" width="640" height="1421" decoding="async">
-                    </div>
-                  </div>
-
-                  <div class="phone-home-bar-wrap" aria-hidden="true">
-                    <span class="phone-home-bar"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         BAND 4 — ARCHITECTURE & TRUST SPECIFICATION GRID
+         01 / FEATURES — VISUAL FEATURE GALLERY (2x2 ARCHITECTURAL)
          ============================================================ -->
     <section id="features" class="chapter chapter-rule">
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-index mono">03 / Architecture &amp; Trust</span>
-          <h2>Local-first power. Built to stay yours.</h2>
-          <p>Your repositories, transcripts, and memory live on your own hardware. Pair desktop and mobile through <code class="mono">tasedaemon</code> with zero cloud lock-in.</p>
+          <span class="chapter-index mono">01 / Features</span>
+          <h2>Every surface. Zero clutter.</h2>
+          <p>Desktop, terminal, local bots, and encrypted sync on one shared daemon.</p>
         </div>
 
-        <div class="arch-grid">
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>01</span>
-              <span>tasedaemon</span>
-            </div>
-            <h3>Encrypted fleet</h3>
-            <p>Pair desktop and mobile via QR code or invitation; routes over LAN or direct private networks and falls back to an end-to-end encrypted relay.</p>
-            <a class="arch-cell-link" href="docs.html#api-mcp">Read guide &rarr;</a>
+        <div class="vf-grid" data-stagger-grid>
+          <!-- Card 1: Live Binary Split Visual -->
+          <div class="vf-card-wrap" data-stagger-index="0">
+            <article class="vf-card" data-tilt-card>
+              <div class="vf-stage">
+                <div class="vf-binary-stack">
+                  <div class="vf-node vf-node-elevated">
+                    <div class="vf-node-head">
+                      <span class="vf-node-title"><span class="dot dot-live" aria-hidden="true"></span>Core &middot; Planner</span>
+                      <span class="vf-tag mono">orchestrate</span>
+                    </div>
+                    <div class="vf-node-line mono">Scope BTreeMap sort + snapshot invariant</div>
+                  </div>
+
+                  <div class="vf-connector mono" aria-hidden="true">
+                    <span class="vf-connector-line"></span>
+                    <span>Scoped task &harr; Verified diff</span>
+                    <span class="vf-connector-line"></span>
+                  </div>
+
+                  <div class="vf-node vf-node-base">
+                    <div class="vf-node-head">
+                      <span class="vf-node-title"><span class="ring-working" aria-hidden="true"></span>Satellite &middot; Worker</span>
+                      <span class="vf-tag mono">wt-01</span>
+                    </div>
+                    <div class="vf-checks mono tnum">
+                      <div><span class="text-live">&#10003;</span> Edit crates/tools/src/registry.rs <span class="text-live">+10</span> <span class="text-danger">-6</span></div>
+                      <div><span class="text-live">&#10003;</span> cargo test -p tasecode-tools <span class="text-live">14 passed &middot; 0.8s</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Binary mode</h3>
+                  <p>Pair a planner with a fast worktree executor.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#binary" aria-label="Read Binary mode guide">&rarr;</a>
+              </div>
+            </article>
           </div>
 
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>02</span>
-              <span>Multi-provider</span>
-            </div>
-            <h3>Provider-agnostic</h3>
-            <p>Use your existing coding CLI logins, ACP agents, local model servers, and 50+ OpenAI-compatible APIs with zero-token Auto routing.</p>
-            <a class="arch-cell-link" href="docs.html#providers">Read guide &rarr;</a>
+          <!-- Card 2: Parallel Voyages Visual -->
+          <div class="vf-card-wrap" data-stagger-index="1">
+            <article class="vf-card" data-tilt-card>
+              <div class="vf-stage">
+                <div class="vf-voyage-ui">
+                  <div class="vf-pipe mono">
+                    <span class="vf-pipe-item is-done"><span class="text-live" aria-hidden="true">&#10003;</span> Plan</span>
+                    <span class="vf-pipe-item is-active"><span class="dot dot-live" aria-hidden="true"></span> Build</span>
+                    <span class="vf-pipe-item">Verify</span>
+                    <span class="vf-pipe-item">Ship</span>
+                  </div>
+
+                  <div class="vf-captain-chip mono">
+                    <span class="dot dot-live" aria-hidden="true"></span>
+                    <span>Captain &middot; Stage 2 merged &middot; checks green</span>
+                  </div>
+
+                  <div class="vf-lanes mono">
+                    <div class="vf-lane">
+                      <span class="vf-lane-id">wt-auth</span>
+                      <span class="vf-lane-desc">OAuth refresh state</span>
+                      <span class="status-label is-live">verified</span>
+                    </div>
+                    <div class="vf-lane">
+                      <span class="vf-lane-id">wt-tests</span>
+                      <span class="vf-lane-desc">Retry jitter bounds</span>
+                      <span class="status-label is-active">building</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Long voyages</h3>
+                  <p>Multi-stage builds with checkpoints and verification gates.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#crew" aria-label="Read Long voyages guide">&rarr;</a>
+              </div>
+            </article>
           </div>
 
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>03</span>
-              <span>tase host</span>
-            </div>
-            <h3>Persistent bots &amp; Comms</h3>
-            <p>Durable local bots (<code class="mono">tase host</code>) stay alive across restarts with shared Comms channels, schedules, SQLite FTS5 memory, and a secret vault proxy.</p>
-            <a class="arch-cell-link" href="docs.html#bots">Read guide &rarr;</a>
+          <!-- Card 3: Comms & Persistent Bots Visual -->
+          <div class="vf-card-wrap" data-stagger-index="2">
+            <article class="vf-card" data-tilt-card>
+              <div class="vf-stage">
+                <div class="vf-comms-ui">
+                  <div class="vf-comms-head mono">
+                    <span class="vf-comms-chan">#release-ops</span>
+                    <span class="vf-vault-chip"><span class="dot dot-live" aria-hidden="true"></span>Vault proxy</span>
+                  </div>
+
+                  <div class="vf-msg">
+                    <div class="vf-msg-top">
+                      <span class="vf-msg-author"><span class="dot dot-warn" aria-hidden="true"></span>Release Bot</span>
+                      <span class="vf-msg-actions">
+                        <button type="button" class="vf-mini-btn" data-demo-action="reject">Deny</button>
+                        <button type="button" class="vf-mini-btn is-primary" data-demo-approve>Approve</button>
+                      </span>
+                    </div>
+                    <div class="vf-msg-body mono">POST /releases &middot; inject release_token on egress</div>
+                  </div>
+
+                  <div class="vf-msg">
+                    <div class="vf-msg-top">
+                      <span class="vf-msg-author"><span class="dot dot-live" aria-hidden="true"></span>Security Auditor</span>
+                      <span class="vf-tag mono">verified</span>
+                    </div>
+                    <div class="vf-msg-body mono">Checksums signed &middot; 0 raw secrets in context</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Persistent bots &amp; Comms</h3>
+                  <p>Durable local bots and shared channels across restarts.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#bots" aria-label="Read Persistent bots guide">&rarr;</a>
+              </div>
+            </article>
           </div>
 
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>04</span>
-              <span>Security</span>
-            </div>
-            <h3>Hardened by default</h3>
-            <p>Owner-only <code class="mono">0600</code> local storage, Linux Bubblewrap Git isolation, isolated Git worktrees per agent, and zero application telemetry.</p>
-            <a class="arch-cell-link" href="docs.html#privacy-security">Read guide &rarr;</a>
-          </div>
+          <!-- Card 4: Private Fleet & On-Device Voice Visual -->
+          <div class="vf-card-wrap" data-stagger-index="3">
+            <article class="vf-card" data-tilt-card>
+              <div class="vf-stage">
+                <div class="vf-fleet-ui">
+                  <div class="vf-route mono">
+                    <div class="vf-endpoint">
+                      <span class="vf-endpoint-label">Phone</span>
+                      <span class="vf-endpoint-sub">Android / iOS</span>
+                    </div>
 
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>05</span>
-              <span>Voice</span>
-            </div>
-            <h3>On-device voice</h3>
-            <p>Offline speech-to-text and read aloud with zero network sockets on desktop, plus native on-device dictation on mobile.</p>
-            <a class="arch-cell-link" href="docs.html#voice">Read guide &rarr;</a>
-          </div>
+                    <div class="vf-bridge" aria-label="Route hops">
+                      <span class="vf-bridge-line" aria-hidden="true"></span>
+                      <span class="vf-bridge-hops">LAN &middot; Direct &middot; E2E Relay</span>
+                      <span class="vf-bridge-line" aria-hidden="true"></span>
+                    </div>
 
-          <div class="arch-cell">
-            <div class="arch-cell-head mono">
-              <span>06</span>
-              <span>Sandbox</span>
-            </div>
-            <h3>Codemode &amp; browser</h3>
-            <p>Bounded Rust-native scripting sandbox for batching tool calls, fenced Computer Use (<code class="mono">Ctrl+Alt+Esc</code>), and isolated browser sessions.</p>
-            <a class="arch-cell-link" href="docs.html#codemode">Read guide &rarr;</a>
+                    <div class="vf-endpoint">
+                      <span class="vf-endpoint-label">tasedaemon</span>
+                      <span class="vf-endpoint-sub">Local host</span>
+                    </div>
+                  </div>
+
+                  <div class="vf-voice-strip">
+                    <div class="vf-waveform" aria-hidden="true">
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                      <span class="wf-bar"></span>
+                    </div>
+                    <span class="vf-voice-meta mono">0 network sockets &middot; 0600 storage</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Encrypted &amp; offline-first</h3>
+                  <p>Local-first storage, E2E fleet sync, and on-device voice.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#privacy-security" aria-label="Read Privacy and security guide">&rarr;</a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         BAND 5 — INSTALL & DOCUMENTATION BAND
+         02 / MOBILE COMPANION — SCROLL-PINNED 3D PHONE CHOREOGRAPHY
+         ============================================================ -->
+    <section id="mobile" class="mobile-chapter chapter-rule">
+      <div class="mobile-scroll-track" data-mobile-track>
+        <div class="mobile-sticky-stage" data-mobile-sticky>
+          <div class="container">
+            <div class="mobile-layout">
+              <div class="mobile-story">
+                <span class="chapter-index mono">02 / Mobile Companion</span>
+                <h2>Your sessions, away from the desk.</h2>
+                <p class="mobile-lead">
+                  Encrypted Android and iOS client paired directly to your local daemon.
+                </p>
+
+                <!-- Desktop: 4 interactive scroll-choreographed beats -->
+                <div class="mobile-rows" role="tablist" aria-label="Mobile companion screens" data-mobile-showcase>
+                  <button type="button" class="mobile-row is-active" role="tab" aria-selected="true" data-mobile-mode="projects" data-beat-index="0">
+                    <span class="mobile-row-rail" aria-hidden="true"><span class="mobile-row-fill"></span></span>
+                    <span class="mobile-row-num mono">01</span>
+                    <span class="mobile-row-body">
+                      <span class="mobile-row-title">Projects</span>
+                      <span class="mobile-row-desc">All workspaces and attention states across every paired computer.</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="drawer" data-beat-index="1">
+                    <span class="mobile-row-rail" aria-hidden="true"><span class="mobile-row-fill"></span></span>
+                    <span class="mobile-row-num mono">02</span>
+                    <span class="mobile-row-body">
+                      <span class="mobile-row-title">Navigation</span>
+                      <span class="mobile-row-desc">Slide-over drawer for machines, bots, files, schedules, and Comms.</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="chat" data-beat-index="2">
+                    <span class="mobile-row-rail" aria-hidden="true"><span class="mobile-row-fill"></span></span>
+                    <span class="mobile-row-num mono">03</span>
+                    <span class="mobile-row-body">
+                      <span class="mobile-row-title">Voice</span>
+                      <span class="mobile-row-desc">Full-screen session chat with on-device dictation and audio clips.</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mobile-row" role="tab" aria-selected="false" data-mobile-mode="comms" data-beat-index="3">
+                    <span class="mobile-row-rail" aria-hidden="true"><span class="mobile-row-fill"></span></span>
+                    <span class="mobile-row-num mono">04</span>
+                    <span class="mobile-row-body">
+                      <span class="mobile-row-title">Comms</span>
+                      <span class="mobile-row-desc">Direct channels with persistent local bots over encrypted routes.</span>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Mobile-only compact single-row switcher -->
+                <div class="mobile-compact-nav">
+                  <div class="underline-bar">
+                    <div class="underline-tabs" role="tablist" aria-label="Mobile companion screens" data-mobile-compact>
+                      <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-mobile-pill="projects">Projects</button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="drawer">Drawer</button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="chat">Voice</button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="comms">Comms</button>
+                    </div>
+                  </div>
+                  <p id="mobile-compact-desc" class="mobile-compact-desc">
+                    All workspaces and attention states across every paired computer.
+                  </p>
+                </div>
+              </div>
+
+              <!-- THE SINGLE 3D PIXEL PHONE ON THE PAGE -->
+              <div class="mobile-phone-col">
+                <div class="mobile-phone-stage">
+                  <div class="hw-phone hw-phone-3d" data-scroll-phone aria-label="tasecode mobile companion preview">
+                    <span class="hw-phone-back" aria-hidden="true"></span>
+                    <span class="hw-phone-mid" aria-hidden="true"></span>
+                    <span class="hw-phone-edge-l" aria-hidden="true"></span>
+                    <span class="hw-phone-edge-r" aria-hidden="true"></span>
+                    <span class="hw-phone-btn-power" aria-hidden="true"></span>
+                    <span class="hw-phone-btn-vol" aria-hidden="true"></span>
+                    <div class="hw-phone-bezel">
+                      <div class="hw-phone-screen">
+                        <div class="hw-phone-sheen" aria-hidden="true"></div>
+                        <div class="phone-statusbar tnum" aria-hidden="true">
+                          <span>9:41</span>
+                          <span class="phone-camera-dot"></span>
+                          <span class="phone-status-icons">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                            <svg width="14" height="11" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="2" width="18" height="10" rx="2.5"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M22 5.5v3" stroke-linecap="round"/></svg>
+                          </span>
+                        </div>
+
+                        <div class="phone-shot-stage">
+                          <div class="phone-shot-frame is-active" data-mobile-panel="projects">
+                            <img class="phone-shot shot-dark" src="assets/screens/mobile-projects-dark.webp" alt="tasecode mobile Projects home view in dark theme" width="640" height="1421" decoding="async">
+                            <img class="phone-shot shot-light" src="assets/screens/mobile-projects-light.webp" alt="tasecode mobile Projects home view in light theme" width="640" height="1421" decoding="async">
+                          </div>
+
+                          <div class="phone-shot-frame" data-mobile-panel="drawer">
+                            <img class="phone-shot shot-dark" src="assets/screens/mobile-drawer-dark.webp" alt="tasecode mobile slide-over navigation drawer in dark theme" width="640" height="1421" decoding="async">
+                            <img class="phone-shot shot-light" src="assets/screens/mobile-drawer-light.webp" alt="tasecode mobile slide-over navigation drawer in light theme" width="640" height="1421" decoding="async">
+                          </div>
+
+                          <div class="phone-shot-frame" data-mobile-panel="chat">
+                            <img class="phone-shot shot-dark" src="assets/screens/mobile-chat-dark.webp" alt="tasecode mobile voice-first chat and unified composer in dark theme" width="640" height="1421" decoding="async">
+                            <img class="phone-shot shot-light" src="assets/screens/mobile-chat-light.webp" alt="tasecode mobile voice-first chat and unified composer in light theme" width="640" height="1421" decoding="async">
+                          </div>
+
+                          <div class="phone-shot-frame" data-mobile-panel="comms">
+                            <img class="phone-shot shot-dark" src="assets/screens/mobile-comms-dark.webp" alt="tasecode mobile persistent bots and Comms channels in dark theme" width="640" height="1421" decoding="async">
+                            <img class="phone-shot shot-light" src="assets/screens/mobile-comms-light.webp" alt="tasecode mobile persistent bots and Comms channels in light theme" width="640" height="1421" decoding="async">
+                          </div>
+                        </div>
+
+                        <div class="phone-home-bar-wrap" aria-hidden="true">
+                          <span class="phone-home-bar"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mobile-swipe-ticks" aria-hidden="true">
+                  <span class="swipe-tick is-active" data-swipe-tick="projects"></span>
+                  <span class="swipe-tick" data-swipe-tick="drawer"></span>
+                  <span class="swipe-tick" data-swipe-tick="chat"></span>
+                  <span class="swipe-tick" data-swipe-tick="comms"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INSTALL & DOCUMENTATION FOOTER BAND
          ============================================================ -->
     <section id="download" class="install-band">
       <div class="container">
@@ -801,7 +760,7 @@
 tase app .</code></pre>
               </div>
               <p class="install-note">
-                Installs <code class="mono">tase</code> into <code class="mono">~/.local/bin</code> and starts <code class="mono">tasedaemon</code>. Pass <code class="mono">--no-voice</code> to skip the offline speech model.
+                Installs <code class="mono">tase</code> into <code class="mono">~/.local/bin</code> and starts <code class="mono">tasedaemon</code>.
               </p>
             </div>
 
@@ -815,7 +774,7 @@ tase app .</code></pre>
 tase app .</code></pre>
               </div>
               <p class="install-note">
-                Adds <code class="mono">tase</code> to your <code class="mono">PATH</code> and creates <code class="mono">~/Applications/Tasecode.app</code>.
+                Adds <code class="mono">tase</code> to <code class="mono">PATH</code> and installs <code class="mono">~/Applications/Tasecode.app</code>.
               </p>
             </div>
 
@@ -829,7 +788,7 @@ tase app .</code></pre>
 tase app .</code></pre>
               </div>
               <p class="install-note">
-                Installs to <code class="mono">%LOCALAPPDATA%\Programs\Tasecode</code> and creates a Start menu shortcut.
+                Installs into <code class="mono">%LOCALAPPDATA%\Programs\Tasecode</code> with Start menu entry.
               </p>
             </div>
 
@@ -850,7 +809,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
             </div>
 
             <p class="install-foot mono">
-              Run <code class="mono">tase</code> over SSH for the TUI, <code class="mono">tase doctor</code> to verify setup, or pair Android &amp; iOS to <code class="mono">tasedaemon</code> via QR.
+              Run <code class="mono">tase</code> over SSH, <code class="mono">tase doctor</code> to verify, or pair mobile via QR.
             </p>
           </div>
 
@@ -913,7 +872,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
         <span>tasecode &middot; MIT License</span>
       </div>
       <div class="footer-links">
-        <a href="#desktop">Workflow</a>
+        <a href="#features">Features</a>
         <a href="#mobile">Mobile</a>
         <a href="docs.html">Docs</a>
         <a href="docs.html#privacy-security">Privacy</a>

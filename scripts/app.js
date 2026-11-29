@@ -275,11 +275,11 @@
       binary: {
         title: "Deterministic tool registry",
         chip: "api-gateway · wt-01",
-        badge: "Binary · Orchestrate only",
+        badge: "Binary · Core ↔ Satellite",
         composerMode: "Binary · Core ↔ Satellite",
         placeholder: "Describe a task, or press Ctrl+M to pair models…",
         isVoyage: false,
-        caption: "Core plans and verifies while Satellite executes inside an isolated Git worktree, saving a restorable checkpoint on every turn."
+        caption: "Planner scopes the work while Satellite executes inside an isolated worktree."
       },
       voyage: {
         title: "OAuth refresh voyage",
@@ -288,16 +288,25 @@
         composerMode: "Voyage · Captain",
         placeholder: "Guide the Captain, or approve the next stage…",
         isVoyage: true,
-        caption: "Hand off multi-hour goals to a Captain across isolated worktrees with explicit verification checks and stage gates."
+        caption: "Multi-stage Captain builds across parallel worktrees with resumable stage gates."
       },
-      comms: {
-        title: "#release-ops",
-        chip: "tase host · direct LAN",
-        badge: "Comms · 2 bots active",
-        composerMode: "Comms · #release-ops",
-        placeholder: "Message teammates or @Release Bot in #release-ops…",
+      diffs: {
+        title: "Usage token diff review",
+        chip: "src/usage.rs · Checkpoint #3",
+        badge: "Review · +8 -2",
+        composerMode: "Review · Checkpoint #3",
+        placeholder: "Press Y to accept hunk, N to reject, or J / K to move…",
         isVoyage: false,
-        caption: "Coordinate persistent local bots, vaulted outbound approvals, and built-in terminals over your encrypted tasedaemon."
+        caption: "Inspect every code hunk with per-turn checkpoints and one-key restore."
+      },
+      terminal: {
+        title: "SSH terminal session",
+        chip: "tase · tasedaemon",
+        badge: "TUI · Keyboard-first",
+        composerMode: "Terminal · SSH direct",
+        placeholder: "Ask Auto, or run /binary, /voyage…",
+        isVoyage: false,
+        caption: "Keyboard-first terminal UI over SSH, attached to your live daemon."
       }
     };
 
@@ -311,11 +320,8 @@
       deskPanels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
       });
-      var matchedSide = false;
       sideJumps.forEach(function (row) {
-        var matches = row.getAttribute("data-stage-jump") === mode;
-        var active = matches && !matchedSide;
-        if (active) matchedSide = true;
+        var active = row.getAttribute("data-stage-jump") === mode;
         row.classList.toggle("is-active", active);
       });
       if (deskTitle) deskTitle.textContent = meta.title;
@@ -341,24 +347,56 @@
     });
   }
 
-  /* ---------- Mobile Companion Chapter (4 Real Retina Views) ---------- */
-  function initMobileSpotlight() {
-    var switcher = document.querySelector("[data-mobile-showcase]");
-    if (!switcher) return;
+  /* ---------- Scroll-Driven 3D Choreography & Mobile Companion ---------- */
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
 
-    var rows = switcher.querySelectorAll("[data-mobile-mode]");
-    var compactTabs = document.querySelectorAll("[data-mobile-pill]");
-    var panels = document.querySelectorAll("[data-mobile-panel]");
-    var compactDesc = document.getElementById("mobile-compact-desc");
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
 
+  function smoothstep(t) {
+    var x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+
+  function initScrollChoreography() {
+    var deskEl = document.querySelector("[data-scroll-desktop]");
+    var mobileTrack = document.querySelector("[data-mobile-track]");
+    var mobileSticky = document.querySelector("[data-mobile-sticky]");
+    var phoneEl = document.querySelector("[data-scroll-phone]");
+    var mobileSwitcher = document.querySelector("[data-mobile-showcase]");
+    var staggerGrid = document.querySelector("[data-stagger-grid]");
+    var tiltCards = document.querySelectorAll("[data-tilt-card]");
+
+    if (!deskEl && !mobileTrack && !staggerGrid) return;
+
+    var BEATS = ["projects", "drawer", "chat", "comms"];
     var MOBILE_DESC = {
-      projects: "Single-row header, hairline project list, attention summary, and instant All · Solo · Voyages filtering across paired computers.",
-      drawer: "No bottom tab bar stealing conversation space. Swipe or tap top-left for live machine status, Projects, Bots, Files, Schedules, Comms, and Settings.",
-      chat: "Full-height chat with verified tool output, inline questions, and a thumb-zone composer with on-device Speak dictation, Attach, and audio Clip.",
-      comms: "Message persistent local bots and shared channels hosted on your own machines over end-to-end encrypted routes."
+      projects: "All workspaces and attention states across every paired computer.",
+      drawer: "Slide-over drawer for machines, bots, files, schedules, and Comms.",
+      chat: "Full-screen session chat with on-device dictation and audio clips.",
+      comms: "Direct channels with persistent local bots over encrypted routes."
     };
 
+    var PHONE_KEYFRAMES = [
+      { p: 0.0, ry: -14, rx: 5, rz: -1.0, ty: 6, scale: 1.0, sheen: 20, sheenO: 0.1, shadowX: 22, shadowBlur: 78 },
+      { p: 1 / 3, ry: 12, rx: 3, rz: 0.8, ty: 0, scale: 1.0, sheen: 68, sheenO: 0.09, shadowX: -18, shadowBlur: 72 },
+      { p: 2 / 3, ry: -7, rx: 6, rz: -0.5, ty: -2, scale: 1.035, sheen: 36, sheenO: 0.11, shadowX: 12, shadowBlur: 84 },
+      { p: 1.0, ry: 0, rx: 0, rz: 0.0, ty: 0, scale: 1.0, sheen: 54, sheenO: 0.06, shadowX: 0, shadowBlur: 68 }
+    ];
+
+    var rows = mobileSwitcher ? mobileSwitcher.querySelectorAll("[data-mobile-mode]") : [];
+    var compactTabs = document.querySelectorAll("[data-mobile-pill]");
+    var panels = document.querySelectorAll("[data-mobile-panel]");
+    var swipeTicks = document.querySelectorAll("[data-swipe-tick]");
+    var compactDesc = document.getElementById("mobile-compact-desc");
+    var activeMobileMode = "projects";
+
     function activateMobile(mode) {
+      if (BEATS.indexOf(mode) === -1) mode = "projects";
+      activeMobileMode = mode;
       rows.forEach(function (row) {
         var active = row.getAttribute("data-mobile-mode") === mode;
         row.classList.toggle("is-active", active);
@@ -372,14 +410,48 @@
       panels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.getAttribute("data-mobile-panel") === mode);
       });
+      swipeTicks.forEach(function (tick) {
+        tick.classList.toggle("is-active", tick.getAttribute("data-swipe-tick") === mode);
+      });
       if (compactDesc && MOBILE_DESC[mode]) {
         compactDesc.textContent = MOBILE_DESC[mode];
       }
     }
 
+    var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var finePointerQuery = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+
+    function isReducedMotion() {
+      return Boolean(reducedQuery && reducedQuery.matches);
+    }
+
+    function isDesktopStickyMode() {
+      return window.innerWidth >= 900;
+    }
+
+    function getHeaderHeight() {
+      var val = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--header-h"));
+      return isNaN(val) ? 60 : val;
+    }
+
+    function scrollToBeat(index) {
+      var clampedIdx = clamp(index, 0, BEATS.length - 1);
+      if (!mobileTrack || !mobileSticky || !isDesktopStickyMode() || isReducedMotion()) {
+        activateMobile(BEATS[clampedIdx]);
+        return;
+      }
+      var trackTop = window.scrollY + mobileTrack.getBoundingClientRect().top;
+      var stickyRange = Math.max(1, mobileTrack.offsetHeight - mobileSticky.offsetHeight);
+      var pStop = clampedIdx / (BEATS.length - 1);
+      var targetY = Math.round(trackTop - getHeaderHeight() + pStop * stickyRange);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+
     rows.forEach(function (row) {
       row.addEventListener("click", function () {
-        activateMobile(row.getAttribute("data-mobile-mode"));
+        var idx = parseInt(row.getAttribute("data-beat-index"), 10);
+        if (!isNaN(idx)) scrollToBeat(idx);
+        else activateMobile(row.getAttribute("data-mobile-mode"));
       });
     });
 
@@ -388,6 +460,412 @@
         activateMobile(tab.getAttribute("data-mobile-pill"));
       });
     });
+
+    swipeTicks.forEach(function (tick) {
+      tick.addEventListener("click", function () {
+        activateMobile(tick.getAttribute("data-swipe-tick"));
+      });
+    });
+
+    /* Touch swipe left/right on phone for mobile screens */
+    if (phoneEl) {
+      var touchStartX = 0;
+      var touchStartY = 0;
+      phoneEl.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      phoneEl.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+          var curIdx = BEATS.indexOf(activeMobileMode);
+          if (curIdx === -1) curIdx = 0;
+          var nextIdx = dx < 0 ? (curIdx + 1) % BEATS.length : (curIdx - 1 + BEATS.length) % BEATS.length;
+          activateMobile(BEATS[nextIdx]);
+        },
+        { passive: true }
+      );
+    }
+
+    function samplePhoneKeyframes(p) {
+      var clamped = clamp(p, 0, 1);
+      for (var i = 0; i < PHONE_KEYFRAMES.length - 1; i++) {
+        var a = PHONE_KEYFRAMES[i];
+        var b = PHONE_KEYFRAMES[i + 1];
+        if (clamped >= a.p && clamped <= b.p) {
+          var local = (clamped - a.p) / (b.p - a.p);
+          var e = smoothstep(local);
+          return {
+            ry: mix(a.ry, b.ry, e),
+            rx: mix(a.rx, b.rx, e),
+            rz: mix(a.rz, b.rz, e),
+            ty: mix(a.ty, b.ty, e),
+            scale: mix(a.scale, b.scale, e),
+            sheen: mix(a.sheen, b.sheen, e),
+            sheenO: mix(a.sheenO, b.sheenO, e),
+            shadowX: mix(a.shadowX, b.shadowX, e),
+            shadowBlur: mix(a.shadowBlur, b.shadowBlur, e)
+          };
+        }
+      }
+      var last = PHONE_KEYFRAMES[PHONE_KEYFRAMES.length - 1];
+      return {
+        ry: last.ry,
+        rx: last.rx,
+        rz: last.rz,
+        ty: last.ty,
+        scale: last.scale,
+        sheen: last.sheen,
+        sheenO: last.sheenO,
+        shadowX: last.shadowX,
+        shadowBlur: last.shadowBlur
+      };
+    }
+
+    /* Animated state & targets for unified rAF lerp loop */
+    var deskPtr = { rx: 0, ry: 0, sheen: 0 };
+    var deskTarget = { rx: 8, ry: 0, scale: 0.96, ty: 8, depth: 1, sheenX: 16, sheenO: 0.058 };
+    var deskCur = { rx: 8, ry: 0, scale: 0.96, ty: 8, depth: 1, sheenX: 16, sheenO: 0.058 };
+
+    var phoneTarget = samplePhoneKeyframes(0);
+    var phoneCur = samplePhoneKeyframes(0);
+
+    var staggerWraps = staggerGrid ? staggerGrid.querySelectorAll("[data-stagger-index]") : [];
+    var cardStaggerTarget = [];
+    var cardStaggerCur = [];
+    for (var s = 0; s < staggerWraps.length; s++) {
+      cardStaggerTarget.push(0);
+      cardStaggerCur.push(0);
+    }
+
+    var tiltStates = [];
+    tiltCards.forEach(function (card) {
+      tiltStates.push({ el: card, rx: 0, ry: 0, trx: 0, try: 0 });
+    });
+
+    var rafId = 0;
+    var LERP = 0.13;
+
+    function applyDesktopVars() {
+      if (!deskEl) return;
+      deskEl.style.setProperty("--desk-rx", deskCur.rx.toFixed(3) + "deg");
+      deskEl.style.setProperty("--desk-ry", deskCur.ry.toFixed(3) + "deg");
+      deskEl.style.setProperty("--desk-scale", deskCur.scale.toFixed(4));
+      deskEl.style.setProperty("--desk-ty", deskCur.ty.toFixed(2) + "px");
+      deskEl.style.setProperty("--desk-depth", deskCur.depth.toFixed(3));
+      deskEl.style.setProperty("--sheen-x", deskCur.sheenX.toFixed(2) + "%");
+      deskEl.style.setProperty("--sheen-o", deskCur.sheenO.toFixed(4));
+    }
+
+    function applyPhoneVars() {
+      if (!phoneEl) return;
+      phoneEl.style.setProperty("--phone-ry", phoneCur.ry.toFixed(3) + "deg");
+      phoneEl.style.setProperty("--phone-rx", phoneCur.rx.toFixed(3) + "deg");
+      phoneEl.style.setProperty("--phone-rz", phoneCur.rz.toFixed(3) + "deg");
+      phoneEl.style.setProperty("--phone-ty", phoneCur.ty.toFixed(2) + "px");
+      phoneEl.style.setProperty("--phone-scale", phoneCur.scale.toFixed(4));
+      phoneEl.style.setProperty("--phone-sheen", phoneCur.sheen.toFixed(2) + "%");
+      phoneEl.style.setProperty("--phone-sheen-o", phoneCur.sheenO.toFixed(4));
+      phoneEl.style.setProperty("--shadow-x", phoneCur.shadowX.toFixed(2) + "px");
+      phoneEl.style.setProperty("--shadow-blur", phoneCur.shadowBlur.toFixed(2) + "px");
+
+      var edgeL = clamp(0.14 + (phoneCur.ry / 14) * 0.34, 0.06, 0.5);
+      var edgeR = clamp(0.14 - (phoneCur.ry / 14) * 0.34, 0.06, 0.5);
+      phoneEl.style.setProperty("--edge-l", edgeL.toFixed(3));
+      phoneEl.style.setProperty("--edge-r", edgeR.toFixed(3));
+    }
+
+    function applyCardVars() {
+      for (var i = 0; i < staggerWraps.length; i++) {
+        staggerWraps[i].style.setProperty("--card-y", cardStaggerCur[i].toFixed(2) + "px");
+      }
+      for (var j = 0; j < tiltStates.length; j++) {
+        var st = tiltStates[j];
+        st.el.style.setProperty("--card-rx", st.rx.toFixed(3) + "deg");
+        st.el.style.setProperty("--card-ry", st.ry.toFixed(3) + "deg");
+      }
+    }
+
+    function updateBeatRails(p) {
+      if (!rows.length) return;
+      var activeIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      if (BEATS[activeIdx] !== activeMobileMode) {
+        activateMobile(BEATS[activeIdx]);
+      }
+      rows.forEach(function (row, idx) {
+        var fill = 0;
+        if (idx === activeIdx) {
+          var segStart = idx * 0.25;
+          fill = clamp((p - segStart) / 0.25, 0.24, 1);
+        }
+        row.style.setProperty("--beat-progress", fill.toFixed(3));
+      });
+    }
+
+    function computeTargets(snapImmediate) {
+      if (isReducedMotion()) {
+        deskCur = { rx: 0, ry: 0, scale: 1, ty: 0, depth: 0, sheenX: 50, sheenO: 0.03 };
+        deskTarget = { rx: 0, ry: 0, scale: 1, ty: 0, depth: 0, sheenX: 50, sheenO: 0.03 };
+        phoneCur = { ry: 0, rx: 0, rz: 0, ty: 0, scale: 1, sheen: 50, sheenO: 0.05, shadowX: 0, shadowBlur: 68 };
+        phoneTarget = { ry: 0, rx: 0, rz: 0, ty: 0, scale: 1, sheen: 50, sheenO: 0.05, shadowX: 0, shadowBlur: 68 };
+        for (var r = 0; r < cardStaggerCur.length; r++) {
+          cardStaggerCur[r] = 0;
+          cardStaggerTarget[r] = 0;
+        }
+        tiltStates.forEach(function (st) {
+          st.rx = 0;
+          st.ry = 0;
+          st.trx = 0;
+          st.try = 0;
+        });
+        applyDesktopVars();
+        applyPhoneVars();
+        applyCardVars();
+        rows.forEach(function (row) {
+          var isAct = row.getAttribute("data-mobile-mode") === activeMobileMode;
+          row.style.setProperty("--beat-progress", isAct ? "1" : "0");
+        });
+        return;
+      }
+
+      /* 1. Hero Desktop unfold (0 to 420px scroll) */
+      if (deskEl) {
+        var dp = clamp(window.scrollY / 420, 0, 1);
+        var de = 1 - Math.pow(1 - dp, 2.2);
+        deskTarget.rx = mix(8, 0, de) + deskPtr.rx;
+        deskTarget.ry = deskPtr.ry;
+        deskTarget.scale = mix(0.96, 1.0, de);
+        deskTarget.ty = mix(8, 0, de);
+        deskTarget.depth = 1 - de;
+        deskTarget.sheenX = mix(16, 82, de) + deskPtr.sheen;
+        deskTarget.sheenO = mix(0.06, 0.032, de);
+      }
+
+      /* 2. Feature gallery subtle scroll vertical stagger on desktop */
+      if (staggerGrid && staggerWraps.length) {
+        if (isDesktopStickyMode()) {
+          var gRect = staggerGrid.getBoundingClientRect();
+          var vh = window.innerHeight || 900;
+          var centerProgress = clamp((vh * 0.92 - gRect.top) / (vh * 0.56), 0, 1);
+          var remain = 1 - smoothstep(centerProgress);
+          for (var i = 0; i < staggerWraps.length; i++) {
+            var isRightCol = i % 2 === 1;
+            var rowIdx = Math.floor(i / 2);
+            cardStaggerTarget[i] = remain * (isRightCol ? 18 + rowIdx * 6 : 6 + rowIdx * 4);
+          }
+        } else {
+          for (var m = 0; m < staggerWraps.length; m++) {
+            cardStaggerTarget[m] = 0;
+          }
+        }
+      }
+
+      /* 3. Mobile companion 3D phone choreography */
+      if (mobileTrack && phoneEl) {
+        if (isDesktopStickyMode() && mobileSticky) {
+          var rect = mobileTrack.getBoundingClientRect();
+          var stickyRange = Math.max(1, mobileTrack.offsetHeight - mobileSticky.offsetHeight);
+          var scrolled = getHeaderHeight() - rect.top;
+          var mp = clamp(scrolled / stickyRange, 0, 1);
+          phoneTarget = samplePhoneKeyframes(mp);
+          updateBeatRails(mp);
+        } else {
+          var pRect = phoneEl.getBoundingClientRect();
+          var viewH = window.innerHeight || 800;
+          var vp = clamp((viewH - pRect.top) / (viewH + pRect.height), 0, 1);
+          phoneTarget = {
+            ry: mix(-7, 7, vp),
+            rx: mix(5, -2, vp),
+            rz: 0,
+            ty: 0,
+            scale: 1,
+            sheen: mix(18, 82, vp),
+            sheenO: 0.085,
+            shadowX: mix(12, -12, vp),
+            shadowBlur: 64
+          };
+        }
+      }
+
+      if (snapImmediate) {
+        deskCur = {
+          rx: deskTarget.rx,
+          ry: deskTarget.ry,
+          scale: deskTarget.scale,
+          ty: deskTarget.ty,
+          depth: deskTarget.depth,
+          sheenX: deskTarget.sheenX,
+          sheenO: deskTarget.sheenO
+        };
+        phoneCur = {
+          ry: phoneTarget.ry,
+          rx: phoneTarget.rx,
+          rz: phoneTarget.rz,
+          ty: phoneTarget.ty,
+          scale: phoneTarget.scale,
+          sheen: phoneTarget.sheen,
+          sheenO: phoneTarget.sheenO,
+          shadowX: phoneTarget.shadowX,
+          shadowBlur: phoneTarget.shadowBlur
+        };
+        for (var k = 0; k < cardStaggerTarget.length; k++) {
+          cardStaggerCur[k] = cardStaggerTarget[k];
+        }
+        applyDesktopVars();
+        applyPhoneVars();
+        applyCardVars();
+      } else {
+        scheduleTick();
+      }
+    }
+
+    function stepLerp(cur, target, key, eps) {
+      var diff = target[key] - cur[key];
+      if (Math.abs(diff) <= eps) {
+        cur[key] = target[key];
+        return false;
+      }
+      cur[key] += diff * LERP;
+      return true;
+    }
+
+    function tick() {
+      rafId = 0;
+      if (isReducedMotion()) return;
+
+      var moving = false;
+
+      if (deskEl) {
+        moving = stepLerp(deskCur, deskTarget, "rx", 0.008) || moving;
+        moving = stepLerp(deskCur, deskTarget, "ry", 0.008) || moving;
+        moving = stepLerp(deskCur, deskTarget, "scale", 0.0003) || moving;
+        moving = stepLerp(deskCur, deskTarget, "ty", 0.02) || moving;
+        moving = stepLerp(deskCur, deskTarget, "depth", 0.002) || moving;
+        moving = stepLerp(deskCur, deskTarget, "sheenX", 0.05) || moving;
+        moving = stepLerp(deskCur, deskTarget, "sheenO", 0.0004) || moving;
+        applyDesktopVars();
+      }
+
+      if (phoneEl) {
+        moving = stepLerp(phoneCur, phoneTarget, "ry", 0.01) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "rx", 0.01) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "rz", 0.008) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "ty", 0.02) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "scale", 0.0003) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "sheen", 0.05) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "sheenO", 0.0005) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "shadowX", 0.04) || moving;
+        moving = stepLerp(phoneCur, phoneTarget, "shadowBlur", 0.06) || moving;
+        applyPhoneVars();
+      }
+
+      for (var i = 0; i < cardStaggerCur.length; i++) {
+        var diff = cardStaggerTarget[i] - cardStaggerCur[i];
+        if (Math.abs(diff) > 0.03) {
+          cardStaggerCur[i] += diff * LERP;
+          moving = true;
+        } else {
+          cardStaggerCur[i] = cardStaggerTarget[i];
+        }
+      }
+
+      for (var j = 0; j < tiltStates.length; j++) {
+        var st = tiltStates[j];
+        var drx = st.trx - st.rx;
+        var dry = st.try - st.ry;
+        if (Math.abs(drx) > 0.01) {
+          st.rx += drx * 0.16;
+          moving = true;
+        } else {
+          st.rx = st.trx;
+        }
+        if (Math.abs(dry) > 0.01) {
+          st.ry += dry * 0.16;
+          moving = true;
+        } else {
+          st.ry = st.try;
+        }
+      }
+      applyCardVars();
+
+      if (moving) {
+        scheduleTick();
+      }
+    }
+
+    function scheduleTick() {
+      if (!rafId && !isReducedMotion()) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    /* Subtle desktop pointer parallax on Hero Desktop & Feature Cards */
+    if (deskEl) {
+      deskEl.addEventListener("pointermove", function (e) {
+        if (isReducedMotion() || (finePointerQuery && !finePointerQuery.matches)) return;
+        var rect = deskEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        var ny = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        deskPtr.ry = nx * 2.1;
+        deskPtr.rx = -ny * 1.4;
+        deskPtr.sheen = nx * 12;
+        computeTargets(false);
+      });
+      deskEl.addEventListener("pointerleave", function () {
+        deskPtr.rx = 0;
+        deskPtr.ry = 0;
+        deskPtr.sheen = 0;
+        computeTargets(false);
+      });
+    }
+
+    tiltStates.forEach(function (st) {
+      st.el.addEventListener("pointermove", function (e) {
+        if (isReducedMotion() || !isDesktopStickyMode() || (finePointerQuery && !finePointerQuery.matches)) return;
+        var rect = st.el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        var ny = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        st.try = nx * 2.4;
+        st.trx = -ny * 2.1;
+        scheduleTick();
+      });
+      st.el.addEventListener("pointerleave", function () {
+        st.trx = 0;
+        st.try = 0;
+        scheduleTick();
+      });
+    });
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        computeTargets(false);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", function () {
+      computeTargets(true);
+    });
+
+    if (reducedQuery && typeof reducedQuery.addEventListener === "function") {
+      reducedQuery.addEventListener("change", function () {
+        computeTargets(true);
+      });
+    }
+
+    computeTargets(true);
   }
 
   /* ---------- Full-Text Search Index ---------- */
@@ -1067,7 +1545,7 @@
     initStaticCopyButtons();
     initTabGroups();
     initHeroStage();
-    initMobileSpotlight();
+    initScrollChoreography();
     initPalette();
     initDocsPage();
   });
