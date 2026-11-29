@@ -436,7 +436,7 @@ kbd,
 /* Understated Architectural Underline Tab Bar & Sticky Horizontal Track */
 .desktop-scroll-track {
   position: relative;
-  min-height: 290vh;
+  min-height: 235vh;
   margin-top: 32px;
 }
 
@@ -3366,21 +3366,19 @@ html[data-theme="light"] .wordmark-light {
 
 @media (max-width: 899px) {
   .hero {
-    padding: 44px 0 60px;
+    padding: 44px 0 24px;
   }
   .desktop-scroll-track {
-    min-height: auto;
+    min-height: 215vh;
     margin-top: 28px;
   }
   .desktop-sticky-stage {
-    position: static;
-    padding: 0;
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    padding: 4px 0 24px;
   }
   .desktop-stage {
     width: 100%;
-  }
-  .underline-tab[data-stage-mode].is-active .tab-rail-fill {
-    transform: scaleX(1);
   }
   .vf-grid {
     grid-template-columns: minmax(0, 1fr);

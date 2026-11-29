@@ -275,7 +275,7 @@
     var sideCrew = document.getElementById("hero-side-crew");
     var caption = document.getElementById("hero-stage-caption");
 
-    var STAGES = ["workspace", "voyages", "models", "themes"];
+    var STAGES = ["workspace", "voyages", "models"];
     var activeStage = "workspace";
     var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -283,8 +283,8 @@
       return Boolean(reducedQuery && reducedQuery.matches);
     }
 
-    function isDesktopStickyMode() {
-      return window.innerWidth >= 900;
+    function isDesktopStageSticky() {
+      return Boolean(desktopTrack && desktopSticky && !isReducedMotion());
     }
 
     function getHeaderHeight() {
@@ -301,9 +301,6 @@
       },
       models: {
         caption: "Switch between Single and Binary mode, choose any connected provider, and set reasoning effort."
-      },
-      themes: {
-        caption: "Sixteen built-in themes with instant live switching, keyboard-first settings, and custom layouts."
       }
     };
 
@@ -351,7 +348,8 @@
 
     function updateRails(p) {
       if (!tabs.length) return;
-      var activeIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      var seg = 1 / STAGES.length;
+      var activeIdx = Math.min(STAGES.length - 1, Math.floor(p * STAGES.length));
       if (STAGES[activeIdx] !== activeStage) {
         var prevIdx = STAGES.indexOf(activeStage);
         activateStage(STAGES[activeIdx], activeIdx - prevIdx);
@@ -359,8 +357,8 @@
       tabs.forEach(function (tab, idx) {
         var fill = 0;
         if (idx === activeIdx) {
-          var segStart = idx * 0.25;
-          fill = clamp((p - segStart) / 0.25, 0.24, 1);
+          var segStart = idx * seg;
+          fill = clamp((p - segStart) / seg, 0.24, 1);
         }
         tab.style.setProperty("--stage-progress", fill.toFixed(3));
       });
@@ -369,7 +367,7 @@
     function scrollToStage(index) {
       var clampedIdx = clamp(index, 0, STAGES.length - 1);
       var prevIdx = STAGES.indexOf(activeStage);
-      if (!desktopTrack || !desktopSticky || !isDesktopStickyMode() || isReducedMotion()) {
+      if (!isDesktopStageSticky()) {
         activateStage(STAGES[clampedIdx], clampedIdx - prevIdx);
         setStaticRails();
         return;
@@ -384,10 +382,10 @@
     function stepStage(delta) {
       var curIdx = STAGES.indexOf(activeStage);
       if (curIdx === -1) curIdx = 0;
-      var nextIdx = (curIdx + delta + STAGES.length) % STAGES.length;
-      if (desktopTrack && desktopSticky && isDesktopStickyMode() && !isReducedMotion()) {
+      if (isDesktopStageSticky()) {
         scrollToStage(clamp(curIdx + delta, 0, STAGES.length - 1));
       } else {
+        var nextIdx = (curIdx + delta + STAGES.length) % STAGES.length;
         activateStage(STAGES[nextIdx], delta);
         setStaticRails();
       }
@@ -769,12 +767,12 @@
         return;
       }
 
-      /* 1. Hero Desktop unfold + sticky horizontal stage choreography */
+      /* 1. Hero Desktop unfold + sticky horizontal stage choreography (desktop & mobile) */
       if (deskEl) {
         var dp = clamp(window.scrollY / 260, 0, 1);
         var de = 1 - Math.pow(1 - dp, 2.2);
         var dsp = 0;
-        if (desktopTrack && desktopSticky && isDesktopStickyMode()) {
+        if (desktopTrack && desktopSticky) {
           var dRect = desktopTrack.getBoundingClientRect();
           var dStickyRange = Math.max(1, desktopTrack.offsetHeight - desktopSticky.offsetHeight);
           var dScrolled = (getHeaderHeight() + 20) - dRect.top;
@@ -783,7 +781,7 @@
         } else if (heroStage) {
           heroStage.setStaticRails();
         }
-        var yawWave = isDesktopStickyMode() ? Math.sin(dsp * Math.PI * 2) * 1.8 * (1 - dsp * 0.35) : 0;
+        var yawWave = Math.sin(dsp * Math.PI * 2) * (isDesktopStickyMode() ? 1.8 : 1.1) * (1 - dsp * 0.35);
         deskTarget.rx = mix(8, 0, de) + deskPtr.rx;
         deskTarget.ry = yawWave + deskPtr.ry;
         deskTarget.scale = mix(0.96, 1.0, de);
