@@ -143,6 +143,10 @@
     try {
       window.localStorage.setItem("tase-theme", next);
     } catch (_) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", next === "light" ? "#ffffff" : "#0b0b0e");
+    }
     updateThemeButtons(next);
   }
 
@@ -160,6 +164,10 @@
 
   function initTheme() {
     var current = getTheme();
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", current === "light" ? "#ffffff" : "#0b0b0e");
+    }
     updateThemeButtons(current);
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -198,7 +206,7 @@
     });
   }
 
-  /* ---------- Tabs (Surface Switcher + TUI Views + Download Platforms) ---------- */
+  /* ---------- Tabs (Desktop Spotlight + Subviews + Download Platforms) ---------- */
   function initTabGroups() {
     document.querySelectorAll("[data-tab-group]").forEach(function (group) {
       var name = group.getAttribute("data-tab-group");
@@ -214,12 +222,6 @@
         panels.forEach(function (p) {
           p.classList.toggle("is-active", p.getAttribute("data-panel-key") === key);
         });
-        if (name === "tui-view") {
-          var modeLabel = document.getElementById("tui-mode-label");
-          if (modeLabel) {
-            modeLabel.textContent = key === "tui-crew" ? "Crew" : key === "tui-review" ? "Review" : "Solo";
-          }
-        }
       }
 
       tabs.forEach(function (tab) {
@@ -229,132 +231,199 @@
       });
     });
 
-    /* Interactive Desktop App Preview (Solo/Crew toggle, sidebar rows, Review panel) */
-    var workspace = document.getElementById("tapp-workspace");
-    var headerTitle = document.getElementById("tapp-header-title");
-    var composerMode = document.getElementById("tapp-composer-mode");
-    var appViews = document.querySelectorAll("[data-app-panel]");
-    var modeBtns = document.querySelectorAll("[data-app-mode]");
-    var sideRows = document.querySelectorAll("[data-app-view]");
-
-    var VIEW_META = {
-      solo: {
-        title: "Cache hit % in the usage popover looks too l…",
-        composer: "Solo · Auto",
-        mode: "solo"
-      },
-      binary: {
-        title: "Sort tool specs by name",
-        composer: "Binary · Core + Satellite",
-        mode: "solo"
-      },
-      crew: {
-        title: "OAuth token refresh and rate-limit backoff",
-        composer: "Crew · Captain",
-        mode: "crew"
-      },
-      bot: {
-        title: "Release Bot",
-        composer: "Bot · Durable Host",
-        mode: "solo"
-      }
-    };
-
-    function showAppView(key, clickedRow) {
-      var meta = VIEW_META[key] || VIEW_META.solo;
-      appViews.forEach(function (panel) {
-        panel.classList.toggle("is-active", panel.getAttribute("data-app-panel") === key);
-      });
-      if (headerTitle) headerTitle.textContent = meta.title;
-      if (composerMode) composerMode.textContent = meta.composer;
-      modeBtns.forEach(function (btn) {
-        var active = btn.getAttribute("data-app-mode") === meta.mode;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-      sideRows.forEach(function (row) {
-        var active = clickedRow ? row === clickedRow : row.getAttribute("data-app-view") === key;
-        row.classList.toggle("is-active", active);
-      });
-      if (workspace && key !== "solo") {
-        workspace.classList.remove("has-review");
-        document.querySelectorAll("[data-toggle-review]").forEach(function (b) {
-          b.classList.remove("is-open");
-          if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false");
-        });
-      }
-    }
-
-    modeBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var mode = btn.getAttribute("data-app-mode");
-        showAppView(mode === "crew" ? "crew" : "solo", null);
-      });
-    });
-
-    sideRows.forEach(function (row) {
-      row.addEventListener("click", function () {
-        showAppView(row.getAttribute("data-app-view"), row);
-      });
-    });
-
-    document.querySelectorAll("[data-toggle-review]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (!workspace) return;
-        showAppView("solo", null);
-        var open = workspace.classList.toggle("has-review");
-        document.querySelectorAll("[data-toggle-review]").forEach(function (b) {
-          b.classList.toggle("is-open", open);
-          if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(open));
-        });
-      });
-    });
-
-    /* Interactive demo Accept / Reject / Approve feedback inside preview */
+    /* Interactive demo Accept / Restore / Approve feedback inside previews */
     document.querySelectorAll("[data-demo-action]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var action = btn.getAttribute("data-demo-action");
-        var badge = document.querySelector(".tapp-review-badge");
         if (action === "accept") {
-          showToast("2 files accepted (preview)");
-          if (badge) badge.textContent = "0";
+          showToast("Checkpoint #6 accepted (preview)");
         } else {
-          showToast("Changes rejected (preview)");
-          if (badge) badge.textContent = "2";
+          showToast("Restored previous checkpoint (preview)");
         }
       });
     });
 
     document.querySelectorAll("[data-demo-approve]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        var orig = btn.getAttribute("data-orig-label") || btn.textContent;
+        btn.setAttribute("data-orig-label", orig);
         var approved = btn.textContent === "Approved";
-        btn.textContent = approved ? "Approve" : "Approved";
-        showToast(approved ? "Approval reset" : "Approved (preview)");
+        btn.textContent = approved ? orig : "Approved";
+        showToast(approved ? "Approval reset (preview)" : "Approved (preview)");
+      });
+    });
+  }
+
+  /* ---------- Hero Interactive Dual-Device Stage (Desktop + Mobile Sync) ---------- */
+  function initHeroDualStage() {
+    var switcher = document.querySelector("[data-hero-stage]");
+    if (!switcher) return;
+
+    var pills = switcher.querySelectorAll("[data-stage-mode]");
+    var deskPanels = document.querySelectorAll('[data-stage-panel="desktop"]');
+    var mobPanels = document.querySelectorAll('[data-stage-panel="mobile"]');
+    var sideJumps = document.querySelectorAll("[data-stage-jump]");
+    var deskTitle = document.getElementById("hero-desk-title");
+    var deskChip = document.getElementById("hero-desk-chip");
+    var deskBadge = document.getElementById("hero-desk-badge");
+    var deskMode = document.getElementById("hero-desk-composer-mode");
+    var deskPlaceholder = document.getElementById("hero-desk-placeholder");
+    var sideSolo = document.getElementById("hero-side-solo");
+    var sideCrew = document.getElementById("hero-side-crew");
+    var caption = document.getElementById("hero-stage-caption");
+
+    var STAGE_META = {
+      binary: {
+        title: "Deterministic tool registry",
+        chip: "api-gateway · wt-codex",
+        badge: "Binary · Orchestrate only",
+        composerMode: "Binary · Opus ↔ Codex",
+        placeholder: "Describe a task, or press Ctrl+M to pair models…",
+        isVoyage: false,
+        caption: "Desktop plans and reviews in Binary mode while Mobile mirrors live sessions and approvals over your encrypted daemon."
+      },
+      voyage: {
+        title: "OAuth refresh voyage",
+        chip: "api-gateway · crew-p1",
+        badge: "Voyage · Stage 2 of 3",
+        composerMode: "Voyage · Captain",
+        placeholder: "Guide the Captain, or approve the next stage…",
+        isVoyage: true,
+        caption: "Hand off multi-hour goals to a Captain on desktop, then track progress and approve worktree commands from your pocket."
+      },
+      voice: {
+        title: "Retry backoff voice note",
+        chip: "api-gateway · main",
+        badge: "Parakeet STT · Local",
+        composerMode: "Solo · On-device Voice",
+        placeholder: "Hold to speak on-device, or type a follow-up…",
+        isVoyage: false,
+        caption: "Speak naturally into the thumb-zone Mobile composer with on-device transcription while Desktop applies verified checkpoints."
+      },
+      comms: {
+        title: "#release-ops",
+        chip: "tase host · E2E LAN",
+        badge: "Comms · 2 bots active",
+        composerMode: "Comms · #release-ops",
+        placeholder: "Message teammates or @Release Bot in #release-ops…",
+        isVoyage: false,
+        caption: "Coordinate persistent bots, vaulted approvals, and teammates across Comms rooms and built-in terminals over tasedaemon."
+      }
+    };
+
+    function activateStage(mode) {
+      var meta = STAGE_META[mode] || STAGE_META.binary;
+      pills.forEach(function (pill) {
+        var active = pill.getAttribute("data-stage-mode") === mode;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-selected", String(active));
+      });
+      deskPanels.forEach(function (panel) {
+        panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
+      });
+      mobPanels.forEach(function (panel) {
+        panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
+      });
+      sideJumps.forEach(function (row) {
+        row.classList.toggle("is-active", row.getAttribute("data-stage-jump") === mode);
+      });
+      if (deskTitle) deskTitle.textContent = meta.title;
+      if (deskChip) deskChip.textContent = meta.chip;
+      if (deskBadge) deskBadge.textContent = meta.badge;
+      if (deskMode) deskMode.textContent = meta.composerMode;
+      if (deskPlaceholder) deskPlaceholder.textContent = meta.placeholder;
+      if (sideSolo) sideSolo.classList.toggle("is-active", !meta.isVoyage);
+      if (sideCrew) sideCrew.classList.toggle("is-active", meta.isVoyage);
+      if (caption) caption.textContent = meta.caption;
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        activateStage(pill.getAttribute("data-stage-mode"));
+      });
+    });
+
+    sideJumps.forEach(function (row) {
+      row.addEventListener("click", function () {
+        activateStage(row.getAttribute("data-stage-jump"));
+      });
+    });
+  }
+
+  /* ---------- Mobile Companion Spotlight (4 Real Retina Views) ---------- */
+  function initMobileSpotlight() {
+    var switcher = document.querySelector("[data-mobile-showcase]");
+    if (!switcher) return;
+
+    var cards = switcher.querySelectorAll("[data-mobile-mode]");
+    var pills = document.querySelectorAll("[data-mobile-pill]");
+    var panels = document.querySelectorAll("[data-mobile-panel]");
+
+    function activateMobile(mode) {
+      cards.forEach(function (card) {
+        var active = card.getAttribute("data-mobile-mode") === mode;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-selected", String(active));
+      });
+      pills.forEach(function (pill) {
+        var active = pill.getAttribute("data-mobile-pill") === mode;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle("is-active", panel.getAttribute("data-mobile-panel") === mode);
+      });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        activateMobile(card.getAttribute("data-mobile-mode"));
+      });
+    });
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        activateMobile(pill.getAttribute("data-mobile-pill"));
       });
     });
   }
 
   /* ---------- Subtle Scroll Reveal (class-only, strict CSP) ---------- */
   function initReveal() {
-    var nodes = document.querySelectorAll("[data-reveal]");
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
     if (!nodes.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     document.documentElement.classList.add("js-reveal");
+
+    function revealVisible() {
+      var vh = window.innerHeight || 900;
+      nodes.forEach(function (n) {
+        if (n.classList.contains("is-revealed")) return;
+        if (n.getBoundingClientRect().top <= vh * 1.05) {
+          n.classList.add("is-revealed");
+        }
+      });
+    }
+
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
             entry.target.classList.add("is-revealed");
             io.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
+      { rootMargin: "160px 0px 80px 0px", threshold: 0 }
     );
+
     nodes.forEach(function (n) {
       io.observe(n);
     });
+    revealVisible();
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    window.addEventListener("resize", revealVisible, { passive: true });
   }
 
   /* ---------- Full-Text Search Index ---------- */
@@ -1035,6 +1104,8 @@
     initMobileNav();
     initStaticCopyButtons();
     initTabGroups();
+    initHeroDualStage();
+    initMobileSpotlight();
     initPalette();
     initDocsPage();
     initReveal();

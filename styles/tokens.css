@@ -1,6 +1,5 @@
 /* Tase Design System — Canonical Tokens
- * Synchronized with DESIGN-PHILOSOPHY.md, tokens/tase-tokens.json,
- * and tasecode crates/desktop/kit/src/theme.rs.
+ * Obsidian dark + Porcelain light, paired with electric indigo accent.
  * Self-hosted fonts: zero external requests.
  */
 
@@ -24,66 +23,87 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Neutral graphite ladder */
-  --bg: #141417;
-  --surface: #101013;
-  --raised: #1d1d22;
-  --overlay: #1d1d22;
-  --sunken: #18181c;
-  --hover: #26262d;
-  --selected: rgba(124, 134, 255, 0.14);
+  /* Obsidian graphite ladder */
+  --bg: #0b0b0e;
+  --surface: #111116;
+  --raised: #17171d;
+  --overlay: #1a1a22;
+  --sunken: #131318;
+  --hover: #22222c;
+  --selected: rgba(124, 134, 255, 0.15);
 
   /* Edges */
-  --hairline: #2a2a31;
-  --border: #3a3a43;
+  --hairline: #23232c;
+  --hairline-soft: rgba(255, 255, 255, 0.08);
+  --border: #333340;
+  --border-bright: rgba(255, 255, 255, 0.16);
 
   /* Ink */
-  --text: #e9e9ee;
-  --muted: #9d9da8;
-  --faint: #6c6c77;
+  --text: #f3f3f7;
+  --text-strong: #ffffff;
+  --muted: #9e9eab;
+  --faint: #6c6c7a;
 
-  /* Single accent: indigo */
+  /* Single accent: electric indigo */
   --accent: #7c86ff;
-  --accent-hover: #959dff;
+  --accent-hover: #97a0ff;
   --accent-strong: #5d61f0;
   --accent-strong-hover: #6e72f5;
   --on-accent: #ffffff;
   --accent-soft: rgba(124, 134, 255, 0.14);
-  --accent-text: #8b93ff;
+  --accent-border: rgba(124, 134, 255, 0.34);
+  --accent-text: #959dff;
 
   /* Honest states */
   --live: #22c55e;
-  --live-text: #22c55e;
-  --live-soft: rgba(34, 197, 94, 0.12);
+  --live-text: #4ade80;
+  --live-soft: rgba(34, 197, 94, 0.14);
   --warn: #f59e0b;
-  --warn-text: #f59e0b;
-  --warn-soft: rgba(245, 158, 11, 0.10);
+  --warn-text: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.13);
   --danger: #ef4444;
   --danger-text: #f87171;
-  --danger-soft: rgba(239, 68, 68, 0.12);
+  --danger-soft: rgba(239, 68, 68, 0.14);
   --info: #38bdf8;
-  --info-soft: rgba(56, 189, 248, 0.12);
+  --info-soft: rgba(56, 189, 248, 0.13);
 
   /* Diff & syntax */
   --diff-add: rgba(34, 197, 94, 0.12);
-  --diff-add-gutter: rgba(34, 197, 94, 0.20);
+  --diff-add-gutter: rgba(34, 197, 94, 0.22);
   --diff-del: rgba(239, 68, 68, 0.12);
-  --diff-del-gutter: rgba(239, 68, 68, 0.20);
+  --diff-del-gutter: rgba(239, 68, 68, 0.22);
   --syn-kw: #c58af9;
   --syn-str: #72d9a6;
-  --syn-fn: #8b93ff;
+  --syn-fn: #959dff;
   --syn-num: #f2c06b;
-  --syn-com: #6c6c77;
+  --syn-com: #6c6c7a;
   --syn-type: #7adbe8;
 
-  /* Depth & chrome */
-  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%);
-  --bar-bg: rgba(16, 16, 19, 0.76);
-  --bar-solid: #101013;
-  --scrim: rgba(0, 0, 0, 0.52);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.16);
-  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24);
-  --ambient-glow: radial-gradient(ellipse 72% 320px at 50% 0%, rgba(124, 134, 255, 0.09) 0%, rgba(124, 134, 255, 0) 100%);
+  /* Depth, glass & studio chrome */
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 100%);
+  --specular: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  --bar-bg: rgba(11, 11, 14, 0.76);
+  --bar-solid: #0b0b0e;
+  --pill-glass: rgba(23, 23, 29, 0.78);
+  --scrim: rgba(0, 0, 0, 0.58);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-overlay: 0 12px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --ambient-glow: radial-gradient(ellipse 78% 420px at 50% -40px, rgba(124, 134, 255, 0.14) 0%, rgba(93, 97, 240, 0.04) 48%, rgba(11, 11, 14, 0) 100%);
+  --stage-halo: radial-gradient(ellipse 68% 58% at 50% 42%, rgba(124, 134, 255, 0.18) 0%, rgba(93, 97, 240, 0.05) 46%, rgba(11, 11, 14, 0) 76%);
+
+  /* Hardware framing */
+  --hw-desktop-shell: #141419;
+  --hw-desktop-border: rgba(255, 255, 255, 0.13);
+  --hw-desktop-ring: rgba(124, 134, 255, 0.14);
+  --hw-desktop-shadow: 0 42px 110px -24px rgba(0, 0, 0, 0.82), 0 16px 40px -12px rgba(0, 0, 0, 0.56);
+  --hw-phone-body: linear-gradient(155deg, #272731 0%, #14141a 46%, #0c0c10 100%);
+  --hw-phone-rim: rgba(255, 255, 255, 0.20);
+  --hw-phone-button: #2f2f3b;
+  --hw-phone-screen: #0f0f12;
+  --hw-phone-shot-top: #0f0f12;
+  --hw-phone-shot-bot: #141417;
+  --hw-phone-card: #16161d;
+  --hw-phone-shadow: 0 40px 92px -18px rgba(0, 0, 0, 0.90), 0 14px 32px -8px rgba(0, 0, 0, 0.65);
 
   /* Typography */
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -111,75 +131,104 @@
   --r-12: 12px;
   --r-14: 14px;
   --r-16: 16px;
+  --r-20: 20px;
   --r-full: 999px;
 
   /* Geometry */
   --header-h: 56px;
   --sidebar-w: 280px;
   --col-w: 740px;
-  --max-w: 1120px;
+  --max-w: 1160px;
 
   /* Motion */
   --t-state: 180ms;
-  --t-sheet: 260ms;
-  --t-exit: 140ms;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-sheet: 280ms;
+  --t-exit: 150ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
+  /* Porcelain light ladder */
   --bg: #ffffff;
-  --surface: #f7f7f8;
-  --raised: #f3f3f5;
+  --surface: #f5f5f7;
+  --raised: #f0f0f5;
   --overlay: #ffffff;
-  --sunken: #f6f6f8;
-  --hover: #e9e9ee;
+  --sunken: #f4f4f8;
+  --hover: #e8e8ef;
   --selected: rgba(79, 70, 229, 0.10);
 
-  --hairline: #e4e4ea;
-  --border: #d5d5dd;
+  /* Edges */
+  --hairline: #e4e4ec;
+  --hairline-soft: rgba(17, 17, 22, 0.08);
+  --border: #d1d1dc;
+  --border-bright: rgba(17, 17, 22, 0.14);
 
-  --text: #19191d;
-  --muted: #5f5f6b;
-  --faint: #8e8e99;
+  /* Ink */
+  --text: #15151a;
+  --text-strong: #09090c;
+  --muted: #565664;
+  --faint: #828292;
 
+  /* Single accent: crisp indigo */
   --accent: #4f46e5;
   --accent-hover: #4338ca;
   --accent-strong: #4338ca;
   --accent-strong-hover: #3730a3;
   --on-accent: #ffffff;
   --accent-soft: rgba(79, 70, 229, 0.10);
-  --accent-text: #4f46e5;
+  --accent-border: rgba(79, 70, 229, 0.28);
+  --accent-text: #4338ca;
 
-  --live: #15803d;
-  --live-text: #137333;
-  --live-soft: rgba(21, 128, 61, 0.10);
-  --warn: #b45309;
-  --warn-text: #a1460a;
-  --warn-soft: rgba(180, 83, 9, 0.10);
+  /* Honest states */
+  --live: #16a34a;
+  --live-text: #15803d;
+  --live-soft: rgba(22, 163, 74, 0.11);
+  --warn: #d97706;
+  --warn-text: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.11);
   --danger: #dc2626;
   --danger-text: #b91c1c;
-  --danger-soft: rgba(220, 38, 38, 0.08);
-  --info: #0369a1;
-  --info-soft: rgba(3, 105, 161, 0.10);
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --info: #0284c7;
+  --info-soft: rgba(2, 132, 199, 0.10);
 
-  --diff-add: rgba(34, 197, 94, 0.10);
-  --diff-add-gutter: rgba(34, 197, 94, 0.18);
-  --diff-del: rgba(239, 68, 68, 0.10);
-  --diff-del-gutter: rgba(239, 68, 68, 0.18);
+  /* Diff & syntax */
+  --diff-add: rgba(22, 163, 74, 0.10);
+  --diff-add-gutter: rgba(22, 163, 74, 0.18);
+  --diff-del: rgba(220, 38, 38, 0.09);
+  --diff-del-gutter: rgba(220, 38, 38, 0.18);
   --syn-kw: #7e22ce;
   --syn-str: #15803d;
   --syn-fn: #4338ca;
   --syn-num: #b45309;
-  --syn-com: #767683;
+  --syn-com: #747484;
   --syn-type: #0369a1;
 
-  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
-  --bar-bg: rgba(255, 255, 255, 0.78);
+  /* Depth, glass & studio chrome */
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+  --specular: linear-gradient(90deg, transparent 0%, rgba(79, 70, 229, 0.26) 50%, transparent 100%);
+  --bar-bg: rgba(255, 255, 255, 0.80);
   --bar-solid: #ffffff;
-  --scrim: rgba(25, 25, 29, 0.28);
-  --shadow-card: 0 1px 2px rgba(25, 25, 29, 0.06), 0 4px 12px rgba(25, 25, 29, 0.04);
-  --shadow-overlay: 0 8px 24px rgba(25, 25, 29, 0.12), 0 2px 6px rgba(25, 25, 29, 0.06);
-  --ambient-glow: radial-gradient(ellipse 72% 320px at 50% 0%, rgba(79, 70, 229, 0.065) 0%, rgba(79, 70, 229, 0) 100%);
+  --pill-glass: rgba(245, 245, 247, 0.86);
+  --scrim: rgba(17, 17, 22, 0.28);
+  --shadow-card: 0 1px 2px rgba(17, 17, 22, 0.05), 0 8px 24px rgba(17, 17, 22, 0.05);
+  --shadow-overlay: 0 14px 36px rgba(17, 17, 22, 0.14), 0 2px 8px rgba(17, 17, 22, 0.06);
+  --ambient-glow: radial-gradient(ellipse 78% 420px at 50% -40px, rgba(79, 70, 229, 0.08) 0%, rgba(79, 70, 229, 0.02) 48%, rgba(255, 255, 255, 0) 100%);
+  --stage-halo: radial-gradient(ellipse 68% 58% at 50% 42%, rgba(79, 70, 229, 0.11) 0%, rgba(79, 70, 229, 0.03) 46%, rgba(255, 255, 255, 0) 76%);
+
+  /* Hardware framing */
+  --hw-desktop-shell: #ffffff;
+  --hw-desktop-border: rgba(17, 17, 22, 0.13);
+  --hw-desktop-ring: rgba(79, 70, 229, 0.10);
+  --hw-desktop-shadow: 0 34px 88px -20px rgba(17, 17, 22, 0.18), 0 12px 30px -10px rgba(17, 17, 22, 0.10);
+  --hw-phone-body: linear-gradient(155deg, #2d2d36 0%, #191920 50%, #111116 100%);
+  --hw-phone-rim: rgba(255, 255, 255, 0.26);
+  --hw-phone-button: #363642;
+  --hw-phone-screen: #f7f7f8;
+  --hw-phone-shot-top: #f7f7f8;
+  --hw-phone-shot-bot: #ffffff;
+  --hw-phone-card: #f5f5f8;
+  --hw-phone-shadow: 0 34px 80px -14px rgba(17, 17, 22, 0.30), 0 14px 28px -8px rgba(17, 17, 22, 0.16);
 }

@@ -11,3 +11,6 @@
 
 /assets/icons/*
   Cache-Control: public, max-age=2592000
+
+/assets/screens/*
+  Cache-Control: public, max-age=2592000

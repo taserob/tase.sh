@@ -4,11 +4,12 @@ Lightweight, zero-dependency static website for **tasecode**, hosted on **GitHub
 
 ## Structure
 
-- `index.html` — Product overview, interactive Desktop (`tase app`) and Terminal UI (`tase`) preview, feature grid, and per-user install / GitHub download panel.
+- `index.html` — Product overview, interactive dual-device Desktop (`tase app`) + Mobile companion showcase, Desktop/TUI spotlight, Mobile spotlight, Private Encrypted Fleet bento, and per-user install / GitHub download panel.
 - `docs.html` — Searchable documentation hub with 14 guides, sidebar filter, `Ctrl+K` / `Cmd+K` search palette, on-page TOC scrollspy, and filterable CLI reference.
 - `404.html`, `CNAME`, `.nojekyll`, `robots.txt` — GitHub Pages configuration.
 - `assets/fonts/` — Self-hosted `Inter.woff2` and `JetBrainsMono.woff2` (with OFL licenses).
 - `assets/icons/` — Official `tasecode` SVG icons (`tasecode.svg`, `tasecode-flat.svg`, `tasecode-maskable.svg`).
+- `assets/screens/` — Self-hosted retina dark + light WebP captures of the Mobile companion app.
 
 ## Local Preview
 
