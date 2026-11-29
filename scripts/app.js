@@ -145,7 +145,7 @@
     } catch (_) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", next === "light" ? "#ffffff" : "#0b0b0e");
+      meta.setAttribute("content", next === "light" ? "#f8f7f4" : "#0a0a0b");
     }
     updateThemeButtons(next);
   }
@@ -166,7 +166,7 @@
     var current = getTheme();
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", current === "light" ? "#ffffff" : "#0b0b0e");
+      meta.setAttribute("content", current === "light" ? "#f8f7f4" : "#0a0a0b");
     }
     updateThemeButtons(current);
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
@@ -206,7 +206,7 @@
     });
   }
 
-  /* ---------- Tabs (Desktop Spotlight + Subviews + Download Platforms) ---------- */
+  /* ---------- Tabs (Workflow Chapter, Subviews, Install Platforms) ---------- */
   function initTabGroups() {
     document.querySelectorAll("[data-tab-group]").forEach(function (group) {
       var name = group.getAttribute("data-tab-group");
@@ -231,14 +231,14 @@
       });
     });
 
-    /* Interactive demo Accept / Restore / Approve feedback inside previews */
+    /* Interactive preview buttons inside desktop mockup */
     document.querySelectorAll("[data-demo-action]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var action = btn.getAttribute("data-demo-action");
         if (action === "accept") {
           showToast("Checkpoint #6 accepted (preview)");
         } else {
-          showToast("Restored previous checkpoint (preview)");
+          showToast("Action cancelled (preview)");
         }
       });
     });
@@ -254,14 +254,13 @@
     });
   }
 
-  /* ---------- Hero Interactive Dual-Device Stage (Desktop + Mobile Sync) ---------- */
-  function initHeroDualStage() {
+  /* ---------- Hero Desktop Workbench Stage ---------- */
+  function initHeroStage() {
     var switcher = document.querySelector("[data-hero-stage]");
     if (!switcher) return;
 
-    var pills = switcher.querySelectorAll("[data-stage-mode]");
+    var tabs = switcher.querySelectorAll("[data-stage-mode]");
     var deskPanels = document.querySelectorAll('[data-stage-panel="desktop"]');
-    var mobPanels = document.querySelectorAll('[data-stage-panel="mobile"]');
     var sideJumps = document.querySelectorAll("[data-stage-jump]");
     var deskTitle = document.getElementById("hero-desk-title");
     var deskChip = document.getElementById("hero-desk-chip");
@@ -275,12 +274,12 @@
     var STAGE_META = {
       binary: {
         title: "Deterministic tool registry",
-        chip: "api-gateway · wt-codex",
+        chip: "api-gateway · wt-01",
         badge: "Binary · Orchestrate only",
-        composerMode: "Binary · Opus ↔ Codex",
+        composerMode: "Binary · Core ↔ Satellite",
         placeholder: "Describe a task, or press Ctrl+M to pair models…",
         isVoyage: false,
-        caption: "Desktop plans and reviews in Binary mode while Mobile mirrors live sessions and approvals over your encrypted daemon."
+        caption: "Core plans and verifies while Satellite executes inside an isolated Git worktree, saving a restorable checkpoint on every turn."
       },
       voyage: {
         title: "OAuth refresh voyage",
@@ -289,43 +288,35 @@
         composerMode: "Voyage · Captain",
         placeholder: "Guide the Captain, or approve the next stage…",
         isVoyage: true,
-        caption: "Hand off multi-hour goals to a Captain on desktop, then track progress and approve worktree commands from your pocket."
-      },
-      voice: {
-        title: "Retry backoff voice note",
-        chip: "api-gateway · main",
-        badge: "Parakeet STT · Local",
-        composerMode: "Solo · On-device Voice",
-        placeholder: "Hold to speak on-device, or type a follow-up…",
-        isVoyage: false,
-        caption: "Speak naturally into the thumb-zone Mobile composer with on-device transcription while Desktop applies verified checkpoints."
+        caption: "Hand off multi-hour goals to a Captain across isolated worktrees with explicit verification checks and stage gates."
       },
       comms: {
         title: "#release-ops",
-        chip: "tase host · E2E LAN",
+        chip: "tase host · direct LAN",
         badge: "Comms · 2 bots active",
         composerMode: "Comms · #release-ops",
         placeholder: "Message teammates or @Release Bot in #release-ops…",
         isVoyage: false,
-        caption: "Coordinate persistent bots, vaulted approvals, and teammates across Comms rooms and built-in terminals over tasedaemon."
+        caption: "Coordinate persistent local bots, vaulted outbound approvals, and built-in terminals over your encrypted tasedaemon."
       }
     };
 
     function activateStage(mode) {
       var meta = STAGE_META[mode] || STAGE_META.binary;
-      pills.forEach(function (pill) {
-        var active = pill.getAttribute("data-stage-mode") === mode;
-        pill.classList.toggle("is-active", active);
-        pill.setAttribute("aria-selected", String(active));
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute("data-stage-mode") === mode;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
       });
       deskPanels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
       });
-      mobPanels.forEach(function (panel) {
-        panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
-      });
+      var matchedSide = false;
       sideJumps.forEach(function (row) {
-        row.classList.toggle("is-active", row.getAttribute("data-stage-jump") === mode);
+        var matches = row.getAttribute("data-stage-jump") === mode;
+        var active = matches && !matchedSide;
+        if (active) matchedSide = true;
+        row.classList.toggle("is-active", active);
       });
       if (deskTitle) deskTitle.textContent = meta.title;
       if (deskChip) deskChip.textContent = meta.chip;
@@ -337,9 +328,9 @@
       if (caption) caption.textContent = meta.caption;
     }
 
-    pills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        activateStage(pill.getAttribute("data-stage-mode"));
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        activateStage(tab.getAttribute("data-stage-mode"));
       });
     });
 
@@ -350,80 +341,53 @@
     });
   }
 
-  /* ---------- Mobile Companion Spotlight (4 Real Retina Views) ---------- */
+  /* ---------- Mobile Companion Chapter (4 Real Retina Views) ---------- */
   function initMobileSpotlight() {
     var switcher = document.querySelector("[data-mobile-showcase]");
     if (!switcher) return;
 
-    var cards = switcher.querySelectorAll("[data-mobile-mode]");
-    var pills = document.querySelectorAll("[data-mobile-pill]");
+    var rows = switcher.querySelectorAll("[data-mobile-mode]");
+    var compactTabs = document.querySelectorAll("[data-mobile-pill]");
     var panels = document.querySelectorAll("[data-mobile-panel]");
+    var compactDesc = document.getElementById("mobile-compact-desc");
+
+    var MOBILE_DESC = {
+      projects: "Single-row header, hairline project list, attention summary, and instant All · Solo · Voyages filtering across paired computers.",
+      drawer: "No bottom tab bar stealing conversation space. Swipe or tap top-left for live machine status, Projects, Bots, Files, Schedules, Comms, and Settings.",
+      chat: "Full-height chat with verified tool output, inline questions, and a thumb-zone composer with on-device Speak dictation, Attach, and audio Clip.",
+      comms: "Message persistent local bots and shared channels hosted on your own machines over end-to-end encrypted routes."
+    };
 
     function activateMobile(mode) {
-      cards.forEach(function (card) {
-        var active = card.getAttribute("data-mobile-mode") === mode;
-        card.classList.toggle("is-active", active);
-        card.setAttribute("aria-selected", String(active));
+      rows.forEach(function (row) {
+        var active = row.getAttribute("data-mobile-mode") === mode;
+        row.classList.toggle("is-active", active);
+        row.setAttribute("aria-selected", String(active));
       });
-      pills.forEach(function (pill) {
-        var active = pill.getAttribute("data-mobile-pill") === mode;
-        pill.classList.toggle("is-active", active);
-        pill.setAttribute("aria-selected", String(active));
+      compactTabs.forEach(function (tab) {
+        var active = tab.getAttribute("data-mobile-pill") === mode;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
       });
       panels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.getAttribute("data-mobile-panel") === mode);
       });
+      if (compactDesc && MOBILE_DESC[mode]) {
+        compactDesc.textContent = MOBILE_DESC[mode];
+      }
     }
 
-    cards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        activateMobile(card.getAttribute("data-mobile-mode"));
+    rows.forEach(function (row) {
+      row.addEventListener("click", function () {
+        activateMobile(row.getAttribute("data-mobile-mode"));
       });
     });
 
-    pills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        activateMobile(pill.getAttribute("data-mobile-pill"));
+    compactTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        activateMobile(tab.getAttribute("data-mobile-pill"));
       });
     });
-  }
-
-  /* ---------- Subtle Scroll Reveal (class-only, strict CSP) ---------- */
-  function initReveal() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-    if (!nodes.length || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    document.documentElement.classList.add("js-reveal");
-
-    function revealVisible() {
-      var vh = window.innerHeight || 900;
-      nodes.forEach(function (n) {
-        if (n.classList.contains("is-revealed")) return;
-        if (n.getBoundingClientRect().top <= vh * 1.05) {
-          n.classList.add("is-revealed");
-        }
-      });
-    }
-
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
-            entry.target.classList.add("is-revealed");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "160px 0px 80px 0px", threshold: 0 }
-    );
-
-    nodes.forEach(function (n) {
-      io.observe(n);
-    });
-    revealVisible();
-    window.addEventListener("scroll", revealVisible, { passive: true });
-    window.addEventListener("resize", revealVisible, { passive: true });
   }
 
   /* ---------- Full-Text Search Index ---------- */
@@ -495,7 +459,7 @@
     if (!query) {
       return SEARCH_INDEX.filter(function (item) {
         return item.isDocRoot;
-      }).slice(0, limit || 12);
+      }).slice(0, limit || 15);
     }
     var terms = query.split(/\s+/).filter(Boolean);
     var scored = [];
@@ -590,7 +554,7 @@
     if (!list) return;
     list.textContent = "";
 
-    var hits = searchDocs(query, 14);
+    var hits = searchDocs(query, 15);
     paletteState.results = hits.map(function (h) {
       return h.entry || h;
     });
@@ -600,7 +564,7 @@
       list.appendChild(
         el("div", {
           class: "palette-empty",
-          text: 'No documentation matched "' + query + '". Try "crew", "voice", "mcp", "binary", or "install".'
+          text: 'No documentation matched "' + query + '". Try "crew", "voice", "mcp", "binary", or "attribution".'
         })
       );
       return;
@@ -657,7 +621,6 @@
   }
 
   function initPalette() {
-    /* Inject shared palette DOM once so every page gets identical search */
     if (!document.getElementById("search-palette")) {
       var input = el("input", {
         id: "palette-input",
@@ -959,14 +922,16 @@
 
       document.title = doc.title + " — tasecode documentation";
 
-      /* Update sidebar highlight if tree view is active */
       navEl.querySelectorAll(".docs-nav-btn").forEach(function (btn) {
-        btn.setAttribute("aria-current", String(btn.getAttribute("data-doc-id") === doc.id));
+        var isCurrent = btn.getAttribute("data-doc-id") === doc.id;
+        btn.setAttribute("aria-current", String(isCurrent));
+        if (isCurrent && typeof btn.scrollIntoView === "function") {
+          btn.scrollIntoView({ block: "nearest" });
+        }
       });
 
       articleEl.textContent = "";
 
-      /* Breadcrumbs */
       articleEl.appendChild(
         el("div", { class: "docs-breadcrumbs" }, [
           el("a", { href: "docs.html", text: "Docs" }),
@@ -979,10 +944,10 @@
       articleEl.appendChild(el("p", { class: "docs-lead", text: doc.summary }));
 
       var metaBar = el("div", { class: "docs-meta-bar" }, [
-        el("span", { class: "tag-pill tnum", text: doc.readTime + " read" })
+        el("span", { class: "docs-meta-chip tnum", text: doc.readTime + " read" })
       ]);
       (doc.tags || []).slice(0, 5).forEach(function (tag) {
-        metaBar.appendChild(el("span", { class: "tag-pill mono", text: tag }));
+        metaBar.appendChild(el("span", { class: "docs-meta-chip mono", text: tag }));
       });
       articleEl.appendChild(metaBar);
 
@@ -1025,7 +990,6 @@
 
       articleEl.appendChild(body);
 
-      /* Previous / Next pager */
       var pager = el("nav", { class: "docs-pager", "aria-label": "Documentation pagination" });
       if (idx > 0) {
         var prevDoc = DOCS[idx - 1];
@@ -1047,7 +1011,6 @@
       }
       articleEl.appendChild(pager);
 
-      /* Scrollspy for right-hand TOC */
       if (scrollObserver) scrollObserver.disconnect();
       if ("IntersectionObserver" in window && tocEl && headingNodes.length) {
         scrollObserver = new IntersectionObserver(
@@ -1068,7 +1031,6 @@
         });
       }
 
-      /* Scroll to target section or top */
       if (sectionId) {
         var targetH = document.getElementById("sec-" + sectionId);
         if (targetH) {
@@ -1104,10 +1066,9 @@
     initMobileNav();
     initStaticCopyButtons();
     initTabGroups();
-    initHeroDualStage();
+    initHeroStage();
     initMobileSpotlight();
     initPalette();
     initDocsPage();
-    initReveal();
   });
 })();

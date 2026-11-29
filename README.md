@@ -4,8 +4,8 @@ Lightweight, zero-dependency static website for **tasecode**, hosted on **GitHub
 
 ## Structure
 
-- `index.html` — Product overview, interactive dual-device Desktop (`tase app`) + Mobile companion showcase, Desktop/TUI spotlight, Mobile spotlight, Private Encrypted Fleet bento, and per-user install / GitHub download panel.
-- `docs.html` — Searchable documentation hub with 14 guides, sidebar filter, `Ctrl+K` / `Cmd+K` search palette, on-page TOC scrollspy, and filterable CLI reference.
+- `index.html` — Editorial product overview, unobstructed Desktop (`tase app`) workbench preview, Surfaces hairline strip, Workflow chapter, single-phone Mobile companion showcase, Architecture & Trust ruled grid, and per-user install / links band.
+- `docs.html` — Searchable documentation hub with 15 guides (including full third-party attribution & notices), sidebar filter, `Ctrl+K` / `Cmd+K` search palette, on-page TOC scrollspy, and filterable CLI reference.
 - `404.html`, `CNAME`, `.nojekyll`, `robots.txt` — GitHub Pages configuration.
 - `assets/fonts/` — Self-hosted `Inter.woff2` and `JetBrainsMono.woff2` (with OFL licenses).
 - `assets/icons/` — Official `tasecode` SVG icons (`tasecode.svg`, `tasecode-flat.svg`, `tasecode-maskable.svg`).
@@ -45,7 +45,7 @@ Once DNS propagates, enable **Enforce HTTPS** in the repository's **Settings →
 
 ## When `github.com/taserob/tasecode` goes public
 
-Remove the `.repo-pill` (`Repo opening soon`) element in `index.html` under `#download`. All download and release URLs already point to `https://github.com/taserob/tasecode`.
+Remove the `.install-status` (`Repository opening soon`) element in `index.html` under `#download`. All download and release URLs already point to `https://github.com/taserob/tasecode`.
 
 ## Security Posture
 

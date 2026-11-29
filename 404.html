@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0a0b">
   <title>Page not found — tasecode</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <script src="scripts/theme-init.js"></script>
@@ -15,23 +16,28 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="24" height="24">
+        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="22" height="22">
         <span>tasecode</span>
       </a>
       <div class="header-actions">
         <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
-          <span class="search-label">Search docs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search</span>
           <kbd class="kbd mono">Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main class="error-center">
-    <div class="card error-card">
-      <span class="tag-pill mono">404</span>
+    <div class="error-panel">
+      <span class="error-code mono">404 / NOT FOUND</span>
       <h1>That page is not here.</h1>
-      <p>The link may have moved, or you can search the documentation directly with Ctrl K.</p>
+      <p>The link may have moved, or you can search all 15 guides directly with Ctrl K.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="index.html">Go home</a>
         <a class="btn btn-secondary" href="docs.html">Browse documentation</a>

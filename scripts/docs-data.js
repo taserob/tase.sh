@@ -909,6 +909,145 @@
           ]
         }
       ]
+    },
+    {
+      id: "attribution",
+      category: "Security and trust",
+      title: "Attribution and third-party notices",
+      summary: "Open-source libraries, speech models, typography, community themes, design inspirations, and locked dependency inventories.",
+      readTime: "6 min",
+      tags: ["attribution", "third-party", "licenses", "notices", "gpui", "codemode", "paseo", "opencode", "voice", "parakeet", "piper", "fonts", "themes"],
+      sections: [
+        {
+          id: "built-from-scratch",
+          title: "Built from scratch, grounded in open source",
+          blocks: [
+            {
+              type: "p",
+              text: "tasecode is built primarily from scratch in Rust, TypeScript, and React Native — including the multi-agent engine, Auto router, Binary orchestration, Crew and Voyage workflows, durable local bot host (`tase host`), shared `tasedaemon`, terminal UI, and mobile client. Where tasecode builds on, adapts, or takes design inspiration from open-source work, those upstream projects are credited here."
+            },
+            {
+              type: "callout",
+              tone: "info",
+              title: "Complete notices ship with every build",
+              text: "Full machine-generated dependency inventories, exact embedded asset hashes, and preserved upstream license texts ship with every release in `THIRD_PARTY.md`, `apps/gui/THIRD_PARTY.md`, `licenses/RUST-NOTICES.md`, `licenses/assets.json`, `licenses/upstream/sources.json`, and `apps/mobile/THIRD_PARTY.md`. Both `install.sh` and `install.ps1` verify `THIRD_PARTY.md` and `licenses/` before committing installed files."
+            }
+          ]
+        },
+        {
+          id: "desktop-rendering",
+          title: "Desktop UI and rendering",
+          blocks: [
+            {
+              type: "table",
+              headers: ["Component", "Upstream project", "License", "Usage in tasecode"],
+              rows: [
+                ["**GPUI** (`gpui-pre` 0.3.7)", "`zed-industries/zed` (Copyright 2022–2025 Zed Industries, Inc.)", "`Apache-2.0`", "Vendored and patched under `vendor/gpui-pre` via `[patch.crates-io]`. Patched for alpha-preserving text-run shaping cache (`src/text_system.rs`) and layout measure-closure cleanup (`src/taffy.rs`)."],
+                ["**GPUI wgpu renderer** (`gpui-pre-wgpu` 0.3.7)", "`zed-industries/zed` (`zed@1a28cff`, Copyright Zed Industries)", "`Apache-2.0`", "Vendored and patched under `vendor/gpui-pre-wgpu` for faster Vulkan-first warm start, single swapchain configure, and threaded render-pipeline creation."],
+                ["**GPUI Component & GPUI Base** (0.7.0)", "`longbridge/gpui-kit` (Copyright 2024–2026 Longbridge)", "`Apache-2.0`", "`gpui-base` vendored and patched under `vendor/gpui-base` for single-clock stream fade and retained-layout cleanup; `crates/desktop/kit/src/ui/chat_scroller.rs` is a modified port of `MessageScroller`."],
+                ["**wgpu-hal** (29.0.4)", "`gfx-rs/wgpu` (gfx-rs developers)", "`MIT OR Apache-2.0`", "Vendored and patched under `vendor/wgpu-hal` (`ALLOCATION_GRANULARITY = 1` in `src/vulkan/command.rs` to keep Vulkan command buffer pools lean)."],
+                ["**Ely GPUI Components**", "`ZacharyZhang-NY/Ely-GPUI-Components` (Copyright 2026 Ely GPUI Component contributors)", "`MIT` (dual `MIT OR Apache-2.0`)", "Adapted UI primitives for tool-call groups, rate-limit notices, empty/error states, shortcut lists, and the calendar heatmap. No Ely icons, fonts, or theme files are bundled."]
+              ]
+            }
+          ]
+        },
+        {
+          id: "engine-codemode-models",
+          title: "Engine, CodeMode, and model catalog data",
+          blocks: [
+            {
+              type: "table",
+              headers: ["Component", "Upstream project", "License", "Usage in tasecode"],
+              rows: [
+                ["**CodeMode** (`crates/engine/codemode`)", "`anomalyco/opencode` at commit `388406238bd5`", "`MIT`", "Rust port of `packages/codemode`, `packages/opencode/src/tool/code-mode.ts`, their model-visible descriptions and diagnostics, and ported tests in `crates/engine/codemode/tests/`. Upstream MIT text pinned in `licenses/upstream/anomalyco--opencode--LICENSE.txt`."],
+                ["**Built-in model catalog** (`models_dev.toml`)", "`anomalyco/models.dev` (Copyright 2025 models.dev)", "`MIT`", "Derived model metadata snapshot in `crates/engine/router/src/models_dev.toml`, refreshed with `tase models refresh-builtin`. Hand-sourced provider page facts live separately in `models_dev_overrides.toml`."]
+              ]
+            }
+          ]
+        },
+        {
+          id: "design-acknowledgments",
+          title: "Design and ergonomics acknowledgments",
+          blocks: [
+            {
+              type: "p",
+              text: "tasecode explicitly credits visual and ergonomic inspiration even when all implementation code, styling, and assets are written from scratch."
+            },
+            {
+              type: "table",
+              headers: ["Project", "Copyright & license", "Scope of acknowledgment"],
+              rows: [
+                ["**Paseo** (`getpaseo/paseo`)", "Copyright (c) 2025–present Mohamed Boudra (`Apache-2.0`)", "Desktop settings and onboarding layout, spacing, type sizes, radii, and short interface labels adapted from Paseo v0.15.3; mobile slide-over navigation drawer layout took visual inspiration from Paseo. No Paseo code, name, logo, or assets are used in desktop or mobile."],
+                ["**OpenCode** (`anomalyco/opencode`)", "`MIT`", "High-level UX inspiration for the mobile unified composer card ergonomics, alongside the MIT-licensed Rust port of CodeMode noted above. All `apps/mobile` code, styling, and assets are written from scratch; no upstream code or assets are used in `apps/mobile`."]
+              ]
+            }
+          ]
+        },
+        {
+          id: "offline-voice-speech",
+          title: "Offline voice and speech models",
+          blocks: [
+            {
+              type: "table",
+              headers: ["Component", "Upstream & copyright", "License", "Notes"],
+              rows: [
+                ["**transcribe.cpp** (0.4.1)", "The transcribe.cpp authors (2026)", "`MIT`", "Vendored and patched under `vendor/transcribe-cpp` and `vendor/transcribe-cpp-sys`; compiled via the `cc` crate with every change documented in `PATCHES.md`."],
+                ["**ggml**", "The ggml authors (2023–2026)", "`MIT`", "Core and CPU backend compiled inside `vendor/transcribe-cpp-sys`."],
+                ["**Silero VAD**", "Silero Team (2020–present)", "`MIT`", "Voice activity detection compiled inside `vendor/transcribe-cpp-sys`."],
+                ["**Parakeet TDT-CTC 110M** (`Q4_K_M` GGUF)", "Original model: `nvidia/parakeet-tdt_ctc-110m` (NVIDIA NeMo & Suno.ai); GGUF conversion: `handy-computer/parakeet-tdt_ctc-110m-gguf`", "`CC-BY-4.0`", "Downloaded and SHA-256 verified by installers at install time (not committed to the repository). Weights were repackaged to GGUF Q4_K_M, not retrained."],
+                ["**Piper TTS & Voices**", "`rhasspy/piper-voices` (`en_US-lessac-medium`)", "`MIT`", "Optional offline read-aloud voice downloaded and SHA-256 verified by installers on Linux."]
+              ]
+            }
+          ]
+        },
+        {
+          id: "typography-icons-themes",
+          title: "Typography, icons, and community theme palettes",
+          blocks: [
+            {
+              type: "list",
+              items: [
+                "**Inter** (`rsms/inter`, Copyright 2020 The Inter Project Authors) — `SIL OFL-1.1` (embedded in desktop, mobile, and self-hosted on `tase.sh`).",
+                "**JetBrains Mono** (`JetBrains/JetBrainsMono`, Copyright 2020 The JetBrains Mono Project Authors) — `SIL OFL-1.1` (embedded in desktop, mobile, and self-hosted on `tase.sh`).",
+                "**Lucide Icons & Feather-derived icons** — Lucide (`ISC`, Copyright 2026 Lucide Icons and Contributors) and Feather-derived icons (`MIT`, Copyright 2013–present Cole Bemis), sourced via `gpui-kit-assets` 0.7.0 on desktop and Lucide 1.43.0 on mobile."
+              ]
+            },
+            {
+              type: "p",
+              text: "Alongside the two original presets (`Tasecode Dark` and `Tasecode Light`), `crates/desktop/kit/src/themes.rs` embeds 14 community color palettes:"
+            },
+            {
+              type: "table",
+              headers: ["Built-in presets", "Upstream palette source", "License"],
+              rows: [
+                ["Catppuccin Mocha, Catppuccin Latte", "`catppuccin/palette`", "`MIT`"],
+                ["Ethereal, Hackerman, Matte Black, Osaka Jade", "`basecamp/omarchy`", "`MIT`"],
+                ["Everforest", "`sainnhe/everforest`", "`MIT`"],
+                ["Flexoki Light", "`kepano/flexoki`", "`MIT`"],
+                ["Gruvbox", "`morhetz/gruvbox` (author `morhetz`)", "`MIT/X11` (declared in README)"],
+                ["Kanagawa", "`rebelot/kanagawa.nvim`", "`MIT`"],
+                ["Nord", "`nordtheme/nord`", "`MIT`"],
+                ["Rosé Pine, Rosé Pine Dawn", "`rose-pine/palette`", "`MIT`"],
+                ["Tokyo Night", "`folke/tokyonight.nvim` (following `enkia`'s original)", "`Apache-2.0` / `MIT`"]
+              ]
+            }
+          ]
+        },
+        {
+          id: "dependency-inventories",
+          title: "Locked dependency inventories",
+          blocks: [
+            {
+              type: "table",
+              headers: ["Inventory", "Scope", "Verification & file"],
+              rows: [
+                ["**Rust workspace**", "1,077 locked external crates (including dev, build, non-host target dependencies, and the 6 vendored modified crates under `vendor/`)", "Full versions, checksums, SPDX expressions, and license texts in `licenses/RUST-NOTICES.md` (`scripts/third_party_notices.py --check`)."],
+                ["**Mobile app**", "479 locked npm packages (including React Native, Expo, and platform prebuilt build tools); zero GPL/AGPL-only packages", "Generated from `package-lock.json` via `npm run notices` in `apps/mobile/THIRD_PARTY.md`."]
+              ]
+            }
+          ]
+        }
+      ]
     }
   ];
 
