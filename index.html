@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.">
-  <meta property="og:title" content="tasecode — Local coding agents, built native.">
-  <meta property="og:description" content="Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.">
+  <meta name="description" content="One workspace for your coding agents across desktop, terminal, and phone — running on your own machines.">
+  <meta property="og:title" content="tasecode — Your coding agents, on your machines.">
+  <meta property="og:description" content="One workspace for your coding agents across desktop, terminal, and phone — running on your own machines.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tase.sh/">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0a0a0b">
-  <title>tasecode — Local coding agents, built native.</title>
+  <title>tasecode — Your coding agents, on your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
   <script src="scripts/theme-init.js"></script>
@@ -63,19 +63,20 @@
     <section class="hero">
       <div class="container">
         <div class="hero-masthead">
-          <div class="hero-headline-col">
-            <h1 class="hero-title">Local coding agents, built native.</h1>
+          <div class="hero-brand-col">
+            <img class="hero-wordmark" src="assets/brand/tase-wordmark.svg" alt="TASE" width="600" height="202">
+            <h1 class="hero-tagline">Your coding agents, on your machines.</h1>
           </div>
 
           <div class="hero-copy-col">
             <p class="hero-lead">
-              Native Rust desktop workbench, terminal UI, and encrypted mobile companion running on your hardware.
+              Desktop, terminal, and phone &mdash; connected through one local daemon.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#download">Download</a>
               <a class="btn btn-secondary" href="docs.html">Read the docs</a>
             </div>
-            <p class="hero-spec mono">Linux &middot; macOS &middot; Windows &middot; Android &amp; iOS &middot; MIT</p>
+            <p class="hero-spec mono">Linux &middot; macOS &middot; Windows &middot; Android &middot; iOS</p>
           </div>
         </div>
 
@@ -396,8 +397,8 @@
       <div class="container">
         <div class="chapter-head">
           <span class="chapter-index mono">01 / Features</span>
-          <h2>Every surface. Zero clutter.</h2>
-          <p>Desktop, terminal, local bots, and encrypted sync on one shared daemon.</p>
+          <h2>Inside the workbench.</h2>
+          <p>One local daemon keeps your sessions, bots, and diffs in sync.</p>
         </div>
 
         <div class="vf-grid" data-stagger-grid>
@@ -868,8 +869,8 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/icons/tasecode-flat.svg" alt="" width="18" height="18">
-        <span>tasecode &middot; MIT License</span>
+        <img class="footer-wordmark" src="assets/brand/tase-wordmark.svg" alt="TASE" width="600" height="202">
+        <span>&middot; MIT License</span>
       </div>
       <div class="footer-links">
         <a href="#features">Features</a>
