@@ -262,6 +262,8 @@
     var tabs = switcher.querySelectorAll("[data-stage-mode]");
     var deskPanels = document.querySelectorAll('[data-stage-panel="desktop"]');
     var sideJumps = document.querySelectorAll("[data-stage-jump]");
+    var heroTicks = document.querySelectorAll("[data-hero-tick]");
+    var deskEl = document.querySelector("[data-scroll-desktop]");
     var deskTitle = document.getElementById("hero-desk-title");
     var deskChip = document.getElementById("hero-desk-chip");
     var deskBadge = document.getElementById("hero-desk-badge");
@@ -270,6 +272,9 @@
     var sideSolo = document.getElementById("hero-side-solo");
     var sideCrew = document.getElementById("hero-side-crew");
     var caption = document.getElementById("hero-stage-caption");
+
+    var STAGES = ["binary", "voyage", "diffs", "terminal"];
+    var activeStage = "binary";
 
     var STAGE_META = {
       binary: {
@@ -310,7 +315,9 @@
       }
     };
 
-    function activateStage(mode) {
+    function activateStage(mode, dir) {
+      if (STAGES.indexOf(mode) === -1) mode = "binary";
+      activeStage = mode;
       var meta = STAGE_META[mode] || STAGE_META.binary;
       tabs.forEach(function (tab) {
         var active = tab.getAttribute("data-stage-mode") === mode;
@@ -318,11 +325,20 @@
         tab.setAttribute("aria-selected", String(active));
       });
       deskPanels.forEach(function (panel) {
-        panel.classList.toggle("is-active", panel.getAttribute("data-stage-key") === mode);
+        var active = panel.getAttribute("data-stage-key") === mode;
+        panel.classList.remove("is-slide-next", "is-slide-prev");
+        panel.classList.toggle("is-active", active);
+        if (active && dir) {
+          void panel.offsetWidth;
+          panel.classList.add(dir > 0 ? "is-slide-next" : "is-slide-prev");
+        }
       });
       sideJumps.forEach(function (row) {
         var active = row.getAttribute("data-stage-jump") === mode;
         row.classList.toggle("is-active", active);
+      });
+      heroTicks.forEach(function (tick) {
+        tick.classList.toggle("is-active", tick.getAttribute("data-hero-tick") === mode);
       });
       if (deskTitle) deskTitle.textContent = meta.title;
       if (deskChip) deskChip.textContent = meta.chip;
@@ -334,16 +350,85 @@
       if (caption) caption.textContent = meta.caption;
     }
 
+    function stepStage(delta) {
+      var curIdx = STAGES.indexOf(activeStage);
+      if (curIdx === -1) curIdx = 0;
+      var nextIdx = (curIdx + delta + STAGES.length) % STAGES.length;
+      activateStage(STAGES[nextIdx], delta);
+    }
+
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        activateStage(tab.getAttribute("data-stage-mode"));
+        var nextMode = tab.getAttribute("data-stage-mode");
+        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
+        activateStage(nextMode, dir);
       });
     });
 
     sideJumps.forEach(function (row) {
       row.addEventListener("click", function () {
-        activateStage(row.getAttribute("data-stage-jump"));
+        var nextMode = row.getAttribute("data-stage-jump");
+        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
+        activateStage(nextMode, dir);
       });
+    });
+
+    heroTicks.forEach(function (tick) {
+      tick.addEventListener("click", function () {
+        var nextMode = tick.getAttribute("data-hero-tick");
+        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
+        activateStage(nextMode, dir);
+      });
+    });
+
+    /* Horizontal touch swipe + trackpad wheel swipe on Desktop workbench */
+    if (deskEl) {
+      var touchStartX = 0;
+      var touchStartY = 0;
+      deskEl.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      deskEl.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+          stepStage(dx < 0 ? 1 : -1);
+        },
+        { passive: true }
+      );
+
+      var lastWheelAt = 0;
+      deskEl.addEventListener(
+        "wheel",
+        function (e) {
+          if (Math.abs(e.deltaX) < 28 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.35) return;
+          e.preventDefault();
+          var now = Date.now();
+          if (now - lastWheelAt < 420) return;
+          lastWheelAt = now;
+          stepStage(e.deltaX > 0 ? 1 : -1);
+        },
+        { passive: false }
+      );
+    }
+
+    switcher.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepStage(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepStage(-1);
+      }
     });
   }
 

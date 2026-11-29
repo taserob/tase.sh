@@ -860,6 +860,14 @@ kbd,
   animation: stage-fade 220ms var(--ease);
 }
 
+.stage-view.is-active.is-slide-next {
+  animation: stage-slide-next 240ms var(--ease);
+}
+
+.stage-view.is-active.is-slide-prev {
+  animation: stage-slide-prev 240ms var(--ease);
+}
+
 @keyframes stage-fade {
   from {
     opacity: 0;
@@ -868,6 +876,28 @@ kbd,
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes stage-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stage-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -1982,12 +2012,18 @@ kbd,
   color: var(--muted);
 }
 
+.desktop-swipe-ticks,
 .mobile-swipe-ticks {
   display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 18px;
+}
+
+.hw-desktop,
+.hw-phone-3d {
+  touch-action: pan-y;
 }
 
 .swipe-tick {
@@ -3276,6 +3312,7 @@ html[data-theme="light"] .wordmark-light {
   .mobile-compact-nav {
     display: block;
   }
+  .desktop-swipe-ticks,
   .mobile-swipe-ticks {
     display: flex;
   }
