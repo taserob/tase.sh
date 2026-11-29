@@ -6,13 +6,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="One workspace for your coding agents across desktop, terminal, and phone — running on your own machines.">
-  <meta property="og:title" content="tasecode — Your coding agents, on your machines.">
+  <meta property="og:title" content="tasecode — Your coding agents. Your machines.">
   <meta property="og:description" content="One workspace for your coding agents across desktop, terminal, and phone — running on your own machines.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tase.sh/">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0a0a0b">
-  <title>tasecode — Your coding agents, on your machines.</title>
+  <title>tasecode — Your coding agents. Your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
   <script src="scripts/theme-init.js"></script>
@@ -63,9 +63,11 @@
     <section class="hero">
       <div class="container">
         <div class="hero-masthead">
-          <div class="hero-brand-col">
-            <img class="hero-wordmark" src="assets/brand/tase-wordmark.svg" alt="TASE" width="600" height="202">
-            <h1 class="hero-tagline">Your coding agents, on your machines.</h1>
+          <div class="hero-headline-col">
+            <h1 class="hero-title">
+              <span class="hero-line">Your coding agents.</span>
+              <span class="hero-line">Your machines.</span>
+            </h1>
           </div>
 
           <div class="hero-copy-col">
@@ -868,10 +870,6 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <img class="footer-wordmark" src="assets/brand/tase-wordmark.svg" alt="TASE" width="600" height="202">
-        <span>&middot; MIT License</span>
-      </div>
       <div class="footer-links">
         <a href="#features">Features</a>
         <a href="#mobile">Mobile</a>
@@ -880,6 +878,10 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
         <a href="docs.html#attribution">Attribution</a>
         <a href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
         <a href="https://github.com/taserob/tasecode/releases" target="_blank" rel="noopener noreferrer">Releases &#8599;</a>
+      </div>
+      <div class="footer-signature">
+        <img class="footer-wordmark" src="assets/brand/tase-wordmark.svg" alt="TASE" width="600" height="202">
+        <span class="footer-license mono">MIT License</span>
       </div>
     </div>
   </footer>
