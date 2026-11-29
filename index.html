@@ -15,9 +15,9 @@
   <title>tasecode — Your coding agents. Your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
-  <script src="scripts/theme-init.js?v=20261129d"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=20261129d">
-  <link rel="stylesheet" href="styles/site.css?v=20261129d">
+  <script src="scripts/theme-init.js?v=20261129e"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261129e">
+  <link rel="stylesheet" href="styles/site.css?v=20261129e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,320 +81,75 @@
             <p class="hero-spec mono">Linux &middot; macOS &middot; Windows &middot; Android &middot; iOS</p>
           </div>
         </div>
+      </div>
 
-        <div id="desktop" class="desktop-stage">
-          <div class="underline-bar">
-            <div class="underline-tabs" role="tablist" aria-label="Desktop workbench views" data-hero-stage>
-              <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-stage-mode="binary">Binary</button>
-              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="voyage">Voyages</button>
-              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="diffs">Diffs</button>
-              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="terminal">Terminal</button>
-            </div>
-            <span class="underline-meta mono">tase app &middot; native GPUI</span>
-          </div>
+      <div id="desktop" class="desktop-scroll-track" data-desktop-track>
+        <div class="desktop-sticky-stage" data-desktop-sticky>
+          <div class="container">
+            <div class="desktop-stage">
+              <div class="underline-bar">
+                <div class="underline-tabs" role="tablist" aria-label="Desktop workbench views" data-hero-stage>
+                  <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-stage-mode="workspace" data-stage-index="0">
+                    <span>Workspace</span>
+                    <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                  </button>
+                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="voyages" data-stage-index="1">
+                    <span>Voyages</span>
+                    <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                  </button>
+                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="models" data-stage-index="2">
+                    <span>Binary &amp; Models</span>
+                    <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                  </button>
+                  <button type="button" class="underline-tab" role="tab" aria-selected="false" data-stage-mode="themes" data-stage-index="3">
+                    <span>Themes</span>
+                    <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                  </button>
+                </div>
+                <span class="underline-meta mono">tase app &middot; native GPUI</span>
+              </div>
 
-          <div class="stage-3d-desktop">
-            <div class="hw-desktop" data-scroll-desktop aria-label="tasecode desktop app preview">
-              <div class="hw-desktop-edge" aria-hidden="true"></div>
-              <div class="hw-sheen" aria-hidden="true"></div>
+              <div class="stage-3d-desktop">
+                <div class="hw-desktop" data-scroll-desktop aria-label="tasecode desktop app preview">
+                  <div class="hw-desktop-edge" aria-hidden="true"></div>
+                  <div class="hw-sheen" aria-hidden="true"></div>
 
-              <div class="tapp-shell">
-                <aside class="tapp-sidebar" aria-label="Desktop workspace sidebar">
-                  <div class="tapp-brand-row">
-                    <span class="hw-traffic" aria-hidden="true">
-                      <span class="hw-tl"></span>
-                      <span class="hw-tl"></span>
-                      <span class="hw-tl"></span>
-                    </span>
-                    <img src="assets/icons/tasecode-flat.svg" alt="" width="15" height="15">
-                    <span>tasecode</span>
-                  </div>
-
-                  <div class="tapp-mode-switch" role="presentation">
-                    <span id="hero-side-solo" class="tapp-mode-chip is-active">Solo</span>
-                    <span id="hero-side-crew" class="tapp-mode-chip">Voyage</span>
-                  </div>
-
-                  <div class="tapp-side-scroll">
-                    <div>
-                      <div class="tapp-sec-head">
-                        <span>Workspaces</span>
-                      </div>
-                      <div class="tapp-proj-label">
-                        <span>api-gateway</span>
-                        <span class="tapp-proj-branch mono">main</span>
-                      </div>
-                      <button type="button" class="tapp-row is-active" data-stage-jump="binary">
-                        <span class="status-slot"><span class="ring-working" aria-hidden="true"></span></span>
-                        <span class="tapp-row-body">
-                          <span class="tapp-row-title">Deterministic tool registry</span>
-                          <span class="tapp-row-meta">Binary &middot; wt-01</span>
-                        </span>
-                      </button>
-                      <button type="button" class="tapp-row" data-stage-jump="voyage">
-                        <span class="status-slot"><span class="dot dot-live" aria-hidden="true"></span></span>
-                        <span class="tapp-row-body">
-                          <span class="tapp-row-title">OAuth refresh voyage</span>
-                          <span class="tapp-row-meta">Captain &middot; Stage 2/3</span>
-                        </span>
-                      </button>
-                      <button type="button" class="tapp-row" data-stage-jump="diffs">
-                        <span class="status-slot"><span class="dot dot-warn" aria-hidden="true"></span></span>
-                        <span class="tapp-row-body">
-                          <span class="tapp-row-title">Usage token diff review</span>
-                          <span class="tapp-row-meta">Checkpoint #3 &middot; +8 -2</span>
-                        </span>
-                      </button>
-                      <button type="button" class="tapp-row" data-stage-jump="terminal">
-                        <span class="status-slot"><span class="dot dot-idle" aria-hidden="true"></span></span>
-                        <span class="tapp-row-body">
-                          <span class="tapp-row-title">SSH terminal session</span>
-                          <span class="tapp-row-meta">tase &middot; attached</span>
-                        </span>
-                      </button>
+                  <div class="desktop-shot-stage">
+                    <div class="desktop-shot-frame is-active" data-stage-panel="desktop" data-stage-key="workspace">
+                      <img class="desktop-shot shot-dark" src="assets/screens/desktop-workspace-dark.webp" alt="tasecode desktop coding workspace showing expanded tool calls, inline diffs, and per-turn checkpoint bar in dark theme" width="1280" height="800" decoding="async">
+                      <img class="desktop-shot shot-light" src="assets/screens/desktop-workspace-light.webp" alt="tasecode desktop coding workspace showing expanded tool calls, inline diffs, and per-turn checkpoint bar in light theme" width="1280" height="800" decoding="async">
                     </div>
 
-                    <div>
-                      <div class="tapp-sec-head">
-                        <span>Comms</span>
-                      </div>
-                      <div class="tapp-static-row">
-                        <span class="tapp-channel-glyph mono" aria-hidden="true">#</span>
-                        <span class="tapp-row-body">
-                          <span class="tapp-row-title">release-ops</span>
-                          <span class="tapp-row-meta">2 local bots &middot; E2E</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="tapp-side-footer mono">
-                    <span class="tapp-fleet-status">
-                      <span class="dot dot-live" aria-hidden="true"></span>
-                      <span>tasedaemon &middot; direct LAN</span>
-                    </span>
-                  </div>
-                </aside>
-
-                <div class="tapp-main">
-                  <div class="tapp-header">
-                    <div class="tapp-header-left">
-                      <span id="hero-desk-title" class="tapp-header-title">Deterministic tool registry</span>
-                      <span id="hero-desk-chip" class="tapp-folder-chip mono">api-gateway &middot; wt-01</span>
-                    </div>
-                    <div class="tapp-header-right tnum">
-                      <span id="hero-desk-badge" class="tapp-status-label">Binary &middot; Core &harr; Satellite</span>
-                      <span class="tapp-meter" title="Session usage window">
-                        <span class="tapp-meter-track"><span class="tapp-meter-fill"></span></span>
-                        <span class="mono">5h 28%</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="tapp-stage-body">
-                    <!-- Scene 1: Binary -->
-                    <div class="stage-view is-active" data-stage-panel="desktop" data-stage-key="binary">
-                      <div class="tapp-tool-row">
-                        <span class="tapp-tool-left">
-                          <span class="text-live" aria-hidden="true">&#10003;</span>
-                          <span class="tapp-tool-name">Core &middot; Planner</span>
-                          <span class="tapp-tool-arg">Read crates/tools/src/registry.rs &mdash; BTreeMap sort plan</span>
-                        </span>
-                        <span class="tapp-tool-tag mono">orchestrate</span>
-                      </div>
-
-                      <div class="tapp-block">
-                        <div class="tapp-block-head">
-                          <span class="tapp-tool-left">
-                            <span class="ring-working" aria-hidden="true"></span>
-                            <span class="tapp-tool-name">Satellite &middot; Worker</span>
-                            <span class="tapp-tool-arg">wt-01 &middot; isolated worktree</span>
-                          </span>
-                          <span class="mono tnum">2 files <span class="text-live">+28</span> <span class="text-danger">-6</span></span>
-                        </div>
-                        <div class="tapp-block-body mono">
-                          <div><span class="text-live">&#10003;</span> Edit crates/tools/src/registry.rs</div>
-                          <div><span class="text-live">&#10003;</span> Add tests/registry_order.rs</div>
-                          <div><span class="text-live">&#10003;</span> Shell cargo test -p tasecode-tools registry (14 passed &middot; 0.8s)</div>
-                        </div>
-                      </div>
-
-                      <div class="tapp-block">
-                        <div class="tapp-block-head">
-                          <span class="tapp-changes-left tnum">
-                            <span>Checkpoint #6</span>
-                            <span class="mono text-live">+28</span>
-                            <span class="mono text-danger">-6</span>
-                          </span>
-                          <span class="tapp-changes-actions">
-                            <button type="button" class="tapp-mini-btn" data-demo-action="reject">Restore</button>
-                            <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
-                          </span>
-                        </div>
-                        <div class="tapp-change-row tnum">
-                          <span><span class="tapp-flag-m">M</span>crates/tools/src/registry.rs</span>
-                          <span><span class="text-live">+10</span> <span class="text-danger">-6</span></span>
-                        </div>
-                        <div class="tapp-change-row tnum">
-                          <span><span class="tapp-flag-a">A</span>tests/registry_order.rs</span>
-                          <span class="text-live">+18</span>
-                        </div>
-                      </div>
+                    <div class="desktop-shot-frame" data-stage-panel="desktop" data-stage-key="voyages">
+                      <img class="desktop-shot shot-dark" src="assets/screens/desktop-voyages-dark.webp" alt="tasecode desktop Long Voyage showing live Crew map, parallel worktree lanes, and stage cost breakdown in dark theme" width="1280" height="800" decoding="async">
+                      <img class="desktop-shot shot-light" src="assets/screens/desktop-voyages-light.webp" alt="tasecode desktop Long Voyage showing live Crew map, parallel worktree lanes, and stage cost breakdown in light theme" width="1280" height="800" decoding="async">
                     </div>
 
-                    <!-- Scene 2: Voyages -->
-                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="voyage">
-                      <div class="stage-pipeline mono" aria-label="Voyage stage progress">
-                        <span class="pipe-step is-done"><span class="text-live" aria-hidden="true">&#10003;</span> Plan</span>
-                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
-                        <span class="pipe-step is-current"><span class="ring-working" aria-hidden="true"></span> Build</span>
-                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
-                        <span class="pipe-step">Verify</span>
-                        <span class="pipe-sep" aria-hidden="true">&rarr;</span>
-                        <span class="pipe-step">Ship</span>
-                      </div>
-
-                      <div class="tapp-block">
-                        <div class="tapp-block-head">
-                          <span class="tapp-tool-left">
-                            <span class="dot dot-live" aria-hidden="true"></span>
-                            <span class="tapp-tool-name">Captain update</span>
-                          </span>
-                          <span class="tapp-tool-tag mono tnum">Stage 2/3 &middot; Resumable</span>
-                        </div>
-                        <div class="tapp-block-body">
-                          <div>Stage 1 merged to <code class="mono">main</code>. Parallel worktrees running exponential backoff and retry suite before Auditor sign-off.</div>
-                        </div>
-                      </div>
-
-                      <div class="tapp-block">
-                        <div class="tapp-block-head">
-                          <span><strong>Parallel Worktrees</strong> <span class="text-muted-sm tnum">2 active lanes</span></span>
-                          <button type="button" class="tapp-mini-btn is-primary" data-demo-approve>Approve stage</button>
-                        </div>
-                        <div class="tapp-req-row">
-                          <span class="tapp-req-id">wt-1</span>
-                          <div>
-                            <div>Token refresh state machine</div>
-                            <span class="tapp-req-sub mono">cargo test -p api-gateway refresh_state</span>
-                          </div>
-                          <span class="status-label is-live">merged</span>
-                        </div>
-                        <div class="tapp-req-row">
-                          <span class="tapp-req-id">wt-2</span>
-                          <div>
-                            <div>Backoff jitter &amp; rate-limit headers</div>
-                            <span class="tapp-req-sub mono">crew-p1 &middot; 11/12 checks passed</span>
-                          </div>
-                          <span class="status-label is-active">building</span>
-                        </div>
-                        <div class="tapp-req-row">
-                          <span class="tapp-req-id">wt-3</span>
-                          <div>
-                            <div>Security audit &amp; clean merge</div>
-                            <span class="tapp-req-sub mono">auditor &middot; waiting on stage gate</span>
-                          </div>
-                          <span class="status-label">queued</span>
-                        </div>
-                      </div>
+                    <div class="desktop-shot-frame" data-stage-panel="desktop" data-stage-key="models">
+                      <img class="desktop-shot shot-dark" src="assets/screens/desktop-models-dark.webp" alt="tasecode desktop Single and Binary model switcher with multi-provider routing and effort ladder in dark theme" width="1280" height="800" decoding="async">
+                      <img class="desktop-shot shot-light" src="assets/screens/desktop-models-light.webp" alt="tasecode desktop Single and Binary model switcher with multi-provider routing and effort ladder in light theme" width="1280" height="800" decoding="async">
                     </div>
 
-                    <!-- Scene 3: Diffs -->
-                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="diffs">
-                      <div class="tapp-block">
-                        <div class="tapp-block-head tnum">
-                          <span class="tapp-changes-left">
-                            <span class="mono">src/usage.rs</span>
-                            <span class="mono text-live">+8</span>
-                            <span class="mono text-danger">-2</span>
-                            <span class="status-label">Checkpoint #3</span>
-                          </span>
-                          <span class="tapp-changes-actions">
-                            <button type="button" class="tapp-mini-btn" data-demo-action="reject">Restore</button>
-                            <button type="button" class="tapp-mini-btn is-primary" data-demo-action="accept">Accept all</button>
-                          </span>
-                        </div>
-                        <div class="review-body mono">
-                          <div class="tapp-diff-hunk">@@ -14,6 +19,9 @@ pub fn usage(v: &amp;Value) -&gt; Usage</div>
-                          <div class="tapp-diff-line"><span class="ln">14</span><span class="ln">19</span><span class="sg"> </span><span>    let n = |k: &amp;str| v[k].as_u64().unwrap_or(0);</span></div>
-                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">20</span><span class="sg">+</span><span>    let cached = n("cached_input_tokens");</span></div>
-                          <div class="tapp-diff-line del"><span class="ln">16</span><span class="ln"></span><span class="sg">-</span><span>    input: n("input_tokens"),</span></div>
-                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">22</span><span class="sg">+</span><span>    input: n("input_tokens").saturating_sub(cached),</span></div>
-                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">23</span><span class="sg">+</span><span>    output: n("output_tokens"),</span></div>
-                          <div class="tapp-diff-line add"><span class="ln"></span><span class="ln">24</span><span class="sg">+</span><span>    cache_read: cached,</span></div>
-                        </div>
-                        <div class="review-foot mono">
-                          <span>J K move</span>
-                          <span>Y accept</span>
-                          <span>N reject</span>
-                          <span>Esc close</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Scene 4: Terminal -->
-                    <div class="stage-view" data-stage-panel="desktop" data-stage-key="terminal">
-                      <div class="tapp-block tui-panel">
-                        <div class="tui-top tnum">
-                          <span class="tui-top-group">
-                            <span class="tui-brand">tase</span>
-                            <span class="tui-sep">&middot;</span>
-                            <span>attached to tasedaemon</span>
-                            <span class="tui-sep">&middot;</span>
-                            <span class="text-muted-sm">api-gateway main</span>
-                          </span>
-                          <span class="tui-top-group">
-                            <span class="dot dot-live" aria-hidden="true"></span>
-                            <span>SSH &middot; Auto</span>
-                          </span>
-                        </div>
-                        <div class="tui-body">
-                          <div class="tui-prompt-line"><span class="tui-prompt-glyph">&rsaquo;</span>Fix cached token double-counting in usage()</div>
-                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> read crates/usage/src/lib.rs</div>
-                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> edit crates/usage/src/lib.rs (<span class="text-live">+8</span> <span class="text-danger">-2</span>)</div>
-                          <div class="tui-tool-line"><span class="text-live">&#10003;</span> shell cargo test -p tasecode-usage --locked --offline (18 passed &middot; 0.5s)</div>
-                          <div class="tui-composer-box">
-                            <span>Ask Auto, or run /binary, /voyage&hellip;<span class="tui-caret" aria-hidden="true"></span></span>
-                            <span class="text-muted-sm">Enter</span>
-                          </div>
-                        </div>
-                        <div class="tui-hints">
-                          <span><strong>Ctrl+K</strong> commands &middot; <strong>Ctrl+M</strong> model &middot; <strong>Ctrl+R</strong> review &middot; <strong>/binary</strong></span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="tapp-composer-bar">
-                    <div class="tapp-composer">
-                      <div id="hero-desk-placeholder" class="tapp-composer-placeholder">Describe a task, or press Ctrl+M to pair models&hellip;</div>
-                      <div class="tapp-composer-foot">
-                        <span class="tapp-composer-left">
-                          <span id="hero-desk-composer-mode" class="tapp-composer-mode">Binary &middot; Core &harr; Satellite</span>
-                          <span class="mono tnum">wt-01</span>
-                        </span>
-                        <span class="tapp-composer-right">
-                          <span>On-device voice</span>
-                          <span class="tapp-send-btn" aria-hidden="true">&uarr;</span>
-                        </span>
-                      </div>
+                    <div class="desktop-shot-frame" data-stage-panel="desktop" data-stage-key="themes">
+                      <img class="desktop-shot shot-dark" src="assets/screens/desktop-themes-dark.webp" alt="tasecode desktop Appearance settings showing sixteen built-in themes in dark theme" width="1280" height="800" decoding="async">
+                      <img class="desktop-shot shot-light" src="assets/screens/desktop-themes-light.webp" alt="tasecode desktop Appearance settings showing sixteen built-in themes in light theme" width="1280" height="800" decoding="async">
                     </div>
                   </div>
                 </div>
               </div>
+
+              <div class="desktop-swipe-ticks" aria-hidden="true">
+                <span class="swipe-tick is-active" data-hero-tick="workspace"></span>
+                <span class="swipe-tick" data-hero-tick="voyages"></span>
+                <span class="swipe-tick" data-hero-tick="models"></span>
+                <span class="swipe-tick" data-hero-tick="themes"></span>
+              </div>
+
+              <p id="hero-stage-caption" class="stage-caption">
+                Expanded tool calls, inline diffs, and per-turn checkpoints with one-click Review and Accept.
+              </p>
             </div>
           </div>
-
-          <div class="desktop-swipe-ticks" aria-hidden="true">
-            <span class="swipe-tick is-active" data-hero-tick="binary"></span>
-            <span class="swipe-tick" data-hero-tick="voyage"></span>
-            <span class="swipe-tick" data-hero-tick="diffs"></span>
-            <span class="swipe-tick" data-hero-tick="terminal"></span>
-          </div>
-
-          <p id="hero-stage-caption" class="stage-caption">
-            Planner scopes the work while Satellite executes inside an isolated worktree.
-          </p>
         </div>
       </div>
     </section>
@@ -892,7 +647,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
     </div>
   </footer>
 
-  <script src="scripts/docs-data.js?v=20261129d" defer></script>
-  <script src="scripts/app.js?v=20261129d" defer></script>
+  <script src="scripts/docs-data.js?v=20261129e" defer></script>
+  <script src="scripts/app.js?v=20261129e" defer></script>
 </body>
 </html>

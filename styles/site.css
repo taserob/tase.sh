@@ -378,14 +378,15 @@ kbd,
  * HERO — ULTRA-TIGHT MASTHEAD + 3D SCROLL-DRIVEN DESKTOP UNFOLD
  * ============================================================ */
 .hero {
-  padding: 44px 0 68px;
+  padding: 44px 0 24px;
 }
 
 .hero-masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 720px;
 }
 
 .hero-title {
@@ -432,9 +433,22 @@ kbd,
   color: var(--faint);
 }
 
-/* Understated Architectural Underline Tab Bar */
-.desktop-stage {
+/* Understated Architectural Underline Tab Bar & Sticky Horizontal Track */
+.desktop-scroll-track {
+  position: relative;
+  min-height: 290vh;
   margin-top: 32px;
+}
+
+.desktop-sticky-stage {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  padding: 4px 0 28px;
+}
+
+.desktop-stage {
+  margin: 0 auto;
+  width: min(100%, calc((100vh - var(--header-h) - 132px) * 1.6));
 }
 
 .underline-bar {
@@ -488,6 +502,39 @@ kbd,
   border-bottom-color: var(--text-strong);
 }
 
+.underline-tab[data-stage-mode] {
+  --stage-progress: 0;
+  border-bottom-color: transparent;
+}
+
+.underline-tab[data-stage-mode].is-active {
+  border-bottom-color: transparent;
+}
+
+.tab-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.underline-tab[data-stage-mode].is-active .tab-rail {
+  background: var(--hairline-soft);
+}
+
+.tab-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-strong);
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--stage-progress));
+  will-change: transform;
+}
+
 .underline-meta {
   padding-bottom: 12px;
   font-size: 12px;
@@ -522,6 +569,45 @@ kbd,
   transform: translate3d(0, var(--desk-ty), 0) rotateX(var(--desk-rx)) rotateY(var(--desk-ry)) scale(var(--desk-scale));
   transform-origin: 50% 0%;
   will-change: transform;
+}
+
+.desktop-shot-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--hw-desktop-shell);
+  overflow: hidden;
+}
+
+.desktop-shot-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease);
+}
+
+.desktop-shot-frame.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.desktop-shot-frame.is-active.is-slide-next {
+  animation: stage-slide-next 280ms var(--ease);
+}
+
+.desktop-shot-frame.is-active.is-slide-prev {
+  animation: stage-slide-prev 280ms var(--ease);
+}
+
+.desktop-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Machined metallic top-edge highlight */
@@ -3272,11 +3358,6 @@ html[data-theme="light"] .wordmark-light {
 }
 
 @media (max-width: 980px) {
-  .hero-masthead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-  }
   .install-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
@@ -3284,6 +3365,23 @@ html[data-theme="light"] .wordmark-light {
 }
 
 @media (max-width: 899px) {
+  .hero {
+    padding: 44px 0 60px;
+  }
+  .desktop-scroll-track {
+    min-height: auto;
+    margin-top: 28px;
+  }
+  .desktop-sticky-stage {
+    position: static;
+    padding: 0;
+  }
+  .desktop-stage {
+    width: 100%;
+  }
+  .underline-tab[data-stage-mode].is-active .tab-rail-fill {
+    transform: scaleX(1);
+  }
   .vf-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3344,8 +3442,11 @@ html[data-theme="light"] .wordmark-light {
   .footer-wordmark {
     height: 15px;
   }
+  .desktop-scroll-track {
+    margin-top: 28px;
+  }
   .desktop-stage {
-    margin-top: 36px;
+    margin-top: 0;
   }
   .chapter {
     padding: 68px 0;
@@ -3526,5 +3627,18 @@ html[data-theme="light"] .wordmark-light {
   .vf-card-wrap,
   .vf-card {
     transform: none !important;
+  }
+  .desktop-scroll-track {
+    min-height: auto;
+  }
+  .desktop-sticky-stage {
+    position: static;
+    padding: 0;
+  }
+  .desktop-stage {
+    width: 100%;
+  }
+  .underline-tab[data-stage-mode].is-active .tab-rail-fill {
+    transform: scaleX(1);
   }
 }

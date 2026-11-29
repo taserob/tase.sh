@@ -264,6 +264,8 @@
     var sideJumps = document.querySelectorAll("[data-stage-jump]");
     var heroTicks = document.querySelectorAll("[data-hero-tick]");
     var deskEl = document.querySelector("[data-scroll-desktop]");
+    var desktopTrack = document.querySelector("[data-desktop-track]");
+    var desktopSticky = document.querySelector("[data-desktop-sticky]");
     var deskTitle = document.getElementById("hero-desk-title");
     var deskChip = document.getElementById("hero-desk-chip");
     var deskBadge = document.getElementById("hero-desk-badge");
@@ -273,52 +275,42 @@
     var sideCrew = document.getElementById("hero-side-crew");
     var caption = document.getElementById("hero-stage-caption");
 
-    var STAGES = ["binary", "voyage", "diffs", "terminal"];
-    var activeStage = "binary";
+    var STAGES = ["workspace", "voyages", "models", "themes"];
+    var activeStage = "workspace";
+    var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+    function isReducedMotion() {
+      return Boolean(reducedQuery && reducedQuery.matches);
+    }
+
+    function isDesktopStickyMode() {
+      return window.innerWidth >= 900;
+    }
+
+    function getHeaderHeight() {
+      var val = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--header-h"));
+      return isNaN(val) ? 60 : val;
+    }
 
     var STAGE_META = {
-      binary: {
-        title: "Deterministic tool registry",
-        chip: "api-gateway · wt-01",
-        badge: "Binary · Core ↔ Satellite",
-        composerMode: "Binary · Core ↔ Satellite",
-        placeholder: "Describe a task, or press Ctrl+M to pair models…",
-        isVoyage: false,
-        caption: "Planner scopes the work while Satellite executes inside an isolated worktree."
+      workspace: {
+        caption: "Expanded tool calls, inline diffs, and per-turn checkpoints with one-click Review and Accept."
       },
-      voyage: {
-        title: "OAuth refresh voyage",
-        chip: "api-gateway · crew-p1",
-        badge: "Voyage · Stage 2 of 3",
-        composerMode: "Voyage · Captain",
-        placeholder: "Guide the Captain, or approve the next stage…",
-        isVoyage: true,
-        caption: "Multi-stage Captain builds across parallel worktrees with resumable stage gates."
+      voyages: {
+        caption: "Multi-stage Voyages with a live Crew map, parallel worktrees, and per-stage cost tracking."
       },
-      diffs: {
-        title: "Usage token diff review",
-        chip: "src/usage.rs · Checkpoint #3",
-        badge: "Review · +8 -2",
-        composerMode: "Review · Checkpoint #3",
-        placeholder: "Press Y to accept hunk, N to reject, or J / K to move…",
-        isVoyage: false,
-        caption: "Inspect every code hunk with per-turn checkpoints and one-key restore."
+      models: {
+        caption: "Switch between Single and Binary mode, choose any connected provider, and set reasoning effort."
       },
-      terminal: {
-        title: "SSH terminal session",
-        chip: "tase · tasedaemon",
-        badge: "TUI · Keyboard-first",
-        composerMode: "Terminal · SSH direct",
-        placeholder: "Ask Auto, or run /binary, /voyage…",
-        isVoyage: false,
-        caption: "Keyboard-first terminal UI over SSH, attached to your live daemon."
+      themes: {
+        caption: "Sixteen built-in themes with instant live switching, keyboard-first settings, and custom layouts."
       }
     };
 
     function activateStage(mode, dir) {
-      if (STAGES.indexOf(mode) === -1) mode = "binary";
+      if (STAGES.indexOf(mode) === -1) mode = "workspace";
       activeStage = mode;
-      var meta = STAGE_META[mode] || STAGE_META.binary;
+      var meta = STAGE_META[mode] || STAGE_META.workspace;
       tabs.forEach(function (tab) {
         var active = tab.getAttribute("data-stage-mode") === mode;
         tab.classList.toggle("is-active", active);
@@ -340,44 +332,89 @@
       heroTicks.forEach(function (tick) {
         tick.classList.toggle("is-active", tick.getAttribute("data-hero-tick") === mode);
       });
-      if (deskTitle) deskTitle.textContent = meta.title;
-      if (deskChip) deskChip.textContent = meta.chip;
-      if (deskBadge) deskBadge.textContent = meta.badge;
-      if (deskMode) deskMode.textContent = meta.composerMode;
-      if (deskPlaceholder) deskPlaceholder.textContent = meta.placeholder;
-      if (sideSolo) sideSolo.classList.toggle("is-active", !meta.isVoyage);
-      if (sideCrew) sideCrew.classList.toggle("is-active", meta.isVoyage);
       if (caption) caption.textContent = meta.caption;
+
+      /* Keep active tab centered horizontally inside narrow overflow bar without jumping vertically */
+      var activeTab = switcher.querySelector('[data-stage-mode="' + mode + '"]');
+      if (activeTab && switcher.scrollWidth > switcher.clientWidth) {
+        var targetLeft = activeTab.offsetLeft - (switcher.clientWidth - activeTab.offsetWidth) / 2;
+        switcher.scrollTo({ left: Math.max(0, targetLeft), behavior: isReducedMotion() ? "auto" : "smooth" });
+      }
+    }
+
+    function setStaticRails() {
+      tabs.forEach(function (tab) {
+        var isAct = tab.getAttribute("data-stage-mode") === activeStage;
+        tab.style.setProperty("--stage-progress", isAct ? "1" : "0");
+      });
+    }
+
+    function updateRails(p) {
+      if (!tabs.length) return;
+      var activeIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      if (STAGES[activeIdx] !== activeStage) {
+        var prevIdx = STAGES.indexOf(activeStage);
+        activateStage(STAGES[activeIdx], activeIdx - prevIdx);
+      }
+      tabs.forEach(function (tab, idx) {
+        var fill = 0;
+        if (idx === activeIdx) {
+          var segStart = idx * 0.25;
+          fill = clamp((p - segStart) / 0.25, 0.24, 1);
+        }
+        tab.style.setProperty("--stage-progress", fill.toFixed(3));
+      });
+    }
+
+    function scrollToStage(index) {
+      var clampedIdx = clamp(index, 0, STAGES.length - 1);
+      var prevIdx = STAGES.indexOf(activeStage);
+      if (!desktopTrack || !desktopSticky || !isDesktopStickyMode() || isReducedMotion()) {
+        activateStage(STAGES[clampedIdx], clampedIdx - prevIdx);
+        setStaticRails();
+        return;
+      }
+      var trackTop = window.scrollY + desktopTrack.getBoundingClientRect().top;
+      var stickyRange = Math.max(1, desktopTrack.offsetHeight - desktopSticky.offsetHeight);
+      var pStop = clampedIdx / (STAGES.length - 1);
+      var targetY = Math.max(0, Math.round(trackTop - (getHeaderHeight() + 20) + pStop * stickyRange));
+      window.scrollTo({ top: targetY, behavior: "smooth" });
     }
 
     function stepStage(delta) {
       var curIdx = STAGES.indexOf(activeStage);
       if (curIdx === -1) curIdx = 0;
       var nextIdx = (curIdx + delta + STAGES.length) % STAGES.length;
-      activateStage(STAGES[nextIdx], delta);
+      if (desktopTrack && desktopSticky && isDesktopStickyMode() && !isReducedMotion()) {
+        scrollToStage(clamp(curIdx + delta, 0, STAGES.length - 1));
+      } else {
+        activateStage(STAGES[nextIdx], delta);
+        setStaticRails();
+      }
     }
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var nextMode = tab.getAttribute("data-stage-mode");
-        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
-        activateStage(nextMode, dir);
+        var idx = parseInt(tab.getAttribute("data-stage-index"), 10);
+        if (!isNaN(idx)) scrollToStage(idx);
+        else {
+          var nextMode = tab.getAttribute("data-stage-mode");
+          scrollToStage(STAGES.indexOf(nextMode));
+        }
       });
     });
 
     sideJumps.forEach(function (row) {
       row.addEventListener("click", function () {
         var nextMode = row.getAttribute("data-stage-jump");
-        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
-        activateStage(nextMode, dir);
+        scrollToStage(STAGES.indexOf(nextMode));
       });
     });
 
     heroTicks.forEach(function (tick) {
       tick.addEventListener("click", function () {
         var nextMode = tick.getAttribute("data-hero-tick");
-        var dir = STAGES.indexOf(nextMode) - STAGES.indexOf(activeStage);
-        activateStage(nextMode, dir);
+        scrollToStage(STAGES.indexOf(nextMode));
       });
     });
 
@@ -430,6 +467,13 @@
         stepStage(-1);
       }
     });
+
+    setStaticRails();
+
+    return {
+      updateRails: updateRails,
+      setStaticRails: setStaticRails
+    };
   }
 
   /* ---------- Scroll-Driven 3D Choreography & Mobile Companion ---------- */
@@ -446,8 +490,10 @@
     return x * x * (3 - 2 * x);
   }
 
-  function initScrollChoreography() {
+  function initScrollChoreography(heroStage) {
     var deskEl = document.querySelector("[data-scroll-desktop]");
+    var desktopTrack = document.querySelector("[data-desktop-track]");
+    var desktopSticky = document.querySelector("[data-desktop-sticky]");
     var mobileTrack = document.querySelector("[data-mobile-track]");
     var mobileSticky = document.querySelector("[data-mobile-sticky]");
     var phoneEl = document.querySelector("[data-scroll-phone]");
@@ -719,20 +765,32 @@
           var isAct = row.getAttribute("data-mobile-mode") === activeMobileMode;
           row.style.setProperty("--beat-progress", isAct ? "1" : "0");
         });
+        if (heroStage) heroStage.setStaticRails();
         return;
       }
 
-      /* 1. Hero Desktop unfold (0 to 420px scroll) */
+      /* 1. Hero Desktop unfold + sticky horizontal stage choreography */
       if (deskEl) {
-        var dp = clamp(window.scrollY / 420, 0, 1);
+        var dp = clamp(window.scrollY / 260, 0, 1);
         var de = 1 - Math.pow(1 - dp, 2.2);
+        var dsp = 0;
+        if (desktopTrack && desktopSticky && isDesktopStickyMode()) {
+          var dRect = desktopTrack.getBoundingClientRect();
+          var dStickyRange = Math.max(1, desktopTrack.offsetHeight - desktopSticky.offsetHeight);
+          var dScrolled = (getHeaderHeight() + 20) - dRect.top;
+          dsp = clamp(dScrolled / dStickyRange, 0, 1);
+          if (heroStage) heroStage.updateRails(dsp);
+        } else if (heroStage) {
+          heroStage.setStaticRails();
+        }
+        var yawWave = isDesktopStickyMode() ? Math.sin(dsp * Math.PI * 2) * 1.8 * (1 - dsp * 0.35) : 0;
         deskTarget.rx = mix(8, 0, de) + deskPtr.rx;
-        deskTarget.ry = deskPtr.ry;
+        deskTarget.ry = yawWave + deskPtr.ry;
         deskTarget.scale = mix(0.96, 1.0, de);
         deskTarget.ty = mix(8, 0, de);
         deskTarget.depth = 1 - de;
-        deskTarget.sheenX = mix(16, 82, de) + deskPtr.sheen;
-        deskTarget.sheenO = mix(0.06, 0.032, de);
+        deskTarget.sheenX = mix(16, 86, clamp(de * 0.35 + dsp * 0.65, 0, 1)) + deskPtr.sheen;
+        deskTarget.sheenO = mix(0.06, 0.036, de);
       }
 
       /* 2. Feature gallery subtle scroll vertical stagger on desktop */
@@ -1629,8 +1687,8 @@
     initMobileNav();
     initStaticCopyButtons();
     initTabGroups();
-    initHeroStage();
-    initScrollChoreography();
+    var heroStage = initHeroStage();
+    initScrollChoreography(heroStage);
     initPalette();
     initDocsPage();
   });
