@@ -517,13 +517,14 @@
     ];
 
     var rows = mobileSwitcher ? mobileSwitcher.querySelectorAll("[data-mobile-mode]") : [];
+    var compactSwitcher = document.querySelector("[data-mobile-compact]");
     var compactTabs = document.querySelectorAll("[data-mobile-pill]");
     var panels = document.querySelectorAll("[data-mobile-panel]");
     var swipeTicks = document.querySelectorAll("[data-swipe-tick]");
     var compactDesc = document.getElementById("mobile-compact-desc");
     var activeMobileMode = "projects";
 
-    function activateMobile(mode) {
+    function activateMobile(mode, dir) {
       if (BEATS.indexOf(mode) === -1) mode = "projects";
       activeMobileMode = mode;
       rows.forEach(function (row) {
@@ -537,13 +538,26 @@
         tab.setAttribute("aria-selected", String(active));
       });
       panels.forEach(function (panel) {
-        panel.classList.toggle("is-active", panel.getAttribute("data-mobile-panel") === mode);
+        var active = panel.getAttribute("data-mobile-panel") === mode;
+        panel.classList.remove("is-slide-next", "is-slide-prev");
+        panel.classList.toggle("is-active", active);
+        if (active && dir) {
+          void panel.offsetWidth;
+          panel.classList.add(dir > 0 ? "is-slide-next" : "is-slide-prev");
+        }
       });
       swipeTicks.forEach(function (tick) {
         tick.classList.toggle("is-active", tick.getAttribute("data-swipe-tick") === mode);
       });
       if (compactDesc && MOBILE_DESC[mode]) {
         compactDesc.textContent = MOBILE_DESC[mode];
+      }
+      if (compactSwitcher && compactSwitcher.scrollWidth > compactSwitcher.clientWidth) {
+        var activeCompact = compactSwitcher.querySelector('[data-mobile-pill="' + mode + '"]');
+        if (activeCompact) {
+          var targetLeft = activeCompact.offsetLeft - (compactSwitcher.clientWidth - activeCompact.offsetWidth) / 2;
+          compactSwitcher.scrollTo({ left: Math.max(0, targetLeft), behavior: isReducedMotion() ? "auto" : "smooth" });
+        }
       }
     }
 
@@ -558,21 +572,30 @@
       return window.innerWidth >= 900;
     }
 
+    function isMobileStageSticky() {
+      return Boolean(mobileTrack && mobileSticky && !isReducedMotion());
+    }
+
     function getHeaderHeight() {
       var val = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--header-h"));
       return isNaN(val) ? 60 : val;
     }
 
+    function getMobileStickyTop() {
+      return isDesktopStickyMode() ? getHeaderHeight() : getHeaderHeight() + 12;
+    }
+
     function scrollToBeat(index) {
       var clampedIdx = clamp(index, 0, BEATS.length - 1);
-      if (!mobileTrack || !mobileSticky || !isDesktopStickyMode() || isReducedMotion()) {
-        activateMobile(BEATS[clampedIdx]);
+      var prevIdx = BEATS.indexOf(activeMobileMode);
+      if (!isMobileStageSticky()) {
+        activateMobile(BEATS[clampedIdx], clampedIdx - prevIdx);
         return;
       }
       var trackTop = window.scrollY + mobileTrack.getBoundingClientRect().top;
       var stickyRange = Math.max(1, mobileTrack.offsetHeight - mobileSticky.offsetHeight);
       var pStop = clampedIdx / (BEATS.length - 1);
-      var targetY = Math.round(trackTop - getHeaderHeight() + pStop * stickyRange);
+      var targetY = Math.max(0, Math.round(trackTop - getMobileStickyTop() + pStop * stickyRange));
       window.scrollTo({ top: targetY, behavior: "smooth" });
     }
 
@@ -580,23 +603,25 @@
       row.addEventListener("click", function () {
         var idx = parseInt(row.getAttribute("data-beat-index"), 10);
         if (!isNaN(idx)) scrollToBeat(idx);
-        else activateMobile(row.getAttribute("data-mobile-mode"));
+        else scrollToBeat(BEATS.indexOf(row.getAttribute("data-mobile-mode")));
       });
     });
 
     compactTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        activateMobile(tab.getAttribute("data-mobile-pill"));
+        var idx = parseInt(tab.getAttribute("data-beat-index"), 10);
+        if (!isNaN(idx)) scrollToBeat(idx);
+        else scrollToBeat(BEATS.indexOf(tab.getAttribute("data-mobile-pill")));
       });
     });
 
     swipeTicks.forEach(function (tick) {
       tick.addEventListener("click", function () {
-        activateMobile(tick.getAttribute("data-swipe-tick"));
+        scrollToBeat(BEATS.indexOf(tick.getAttribute("data-swipe-tick")));
       });
     });
 
-    /* Touch swipe left/right on phone for mobile screens */
+    /* Touch swipe left/right on phone synced with sticky scroll track */
     if (phoneEl) {
       var touchStartX = 0;
       var touchStartY = 0;
@@ -618,8 +643,13 @@
           if (Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
           var curIdx = BEATS.indexOf(activeMobileMode);
           if (curIdx === -1) curIdx = 0;
-          var nextIdx = dx < 0 ? (curIdx + 1) % BEATS.length : (curIdx - 1 + BEATS.length) % BEATS.length;
-          activateMobile(BEATS[nextIdx]);
+          var delta = dx < 0 ? 1 : -1;
+          if (isMobileStageSticky()) {
+            scrollToBeat(clamp(curIdx + delta, 0, BEATS.length - 1));
+          } else {
+            var nextIdx = (curIdx + delta + BEATS.length) % BEATS.length;
+            activateMobile(BEATS[nextIdx], delta);
+          }
         },
         { passive: true }
       );
@@ -682,7 +712,7 @@
     });
 
     var rafId = 0;
-    var LERP = 0.13;
+    var LERP = 0.09;
 
     function applyDesktopVars() {
       if (!deskEl) return;
@@ -725,18 +755,27 @@
     }
 
     function updateBeatRails(p) {
-      if (!rows.length) return;
-      var activeIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      var seg = 1 / BEATS.length;
+      var activeIdx = Math.min(BEATS.length - 1, Math.floor(p * BEATS.length));
       if (BEATS[activeIdx] !== activeMobileMode) {
-        activateMobile(BEATS[activeIdx]);
+        var prevIdx = BEATS.indexOf(activeMobileMode);
+        activateMobile(BEATS[activeIdx], activeIdx - prevIdx);
       }
       rows.forEach(function (row, idx) {
         var fill = 0;
         if (idx === activeIdx) {
-          var segStart = idx * 0.25;
-          fill = clamp((p - segStart) / 0.25, 0.24, 1);
+          var segStart = idx * seg;
+          fill = clamp((p - segStart) / seg, 0.24, 1);
         }
         row.style.setProperty("--beat-progress", fill.toFixed(3));
+      });
+      compactTabs.forEach(function (tab, idx) {
+        var fill = 0;
+        if (idx === activeIdx) {
+          var segStart = idx * seg;
+          fill = clamp((p - segStart) / seg, 0.24, 1);
+        }
+        tab.style.setProperty("--stage-progress", fill.toFixed(3));
       });
     }
 
@@ -762,6 +801,10 @@
         rows.forEach(function (row) {
           var isAct = row.getAttribute("data-mobile-mode") === activeMobileMode;
           row.style.setProperty("--beat-progress", isAct ? "1" : "0");
+        });
+        compactTabs.forEach(function (tab) {
+          var isAct = tab.getAttribute("data-mobile-pill") === activeMobileMode;
+          tab.style.setProperty("--stage-progress", isAct ? "1" : "0");
         });
         if (heroStage) heroStage.setStaticRails();
         return;
@@ -810,30 +853,30 @@
         }
       }
 
-      /* 3. Mobile companion 3D phone choreography */
+      /* 3. Mobile companion 3D phone choreography (sticky on BOTH desktop & mobile) */
       if (mobileTrack && phoneEl) {
-        if (isDesktopStickyMode() && mobileSticky) {
+        if (mobileSticky) {
           var rect = mobileTrack.getBoundingClientRect();
           var stickyRange = Math.max(1, mobileTrack.offsetHeight - mobileSticky.offsetHeight);
-          var scrolled = getHeaderHeight() - rect.top;
+          var scrolled = getMobileStickyTop() - rect.top;
           var mp = clamp(scrolled / stickyRange, 0, 1);
-          phoneTarget = samplePhoneKeyframes(mp);
+          var kf = samplePhoneKeyframes(mp);
+          if (!isDesktopStickyMode()) {
+            phoneTarget = {
+              ry: kf.ry * 0.55,
+              rx: kf.rx * 0.6,
+              rz: 0,
+              ty: 0,
+              scale: 1,
+              sheen: kf.sheen,
+              sheenO: 0.085,
+              shadowX: kf.shadowX * 0.5,
+              shadowBlur: 56
+            };
+          } else {
+            phoneTarget = kf;
+          }
           updateBeatRails(mp);
-        } else {
-          var pRect = phoneEl.getBoundingClientRect();
-          var viewH = window.innerHeight || 800;
-          var vp = clamp((viewH - pRect.top) / (viewH + pRect.height), 0, 1);
-          phoneTarget = {
-            ry: mix(-7, 7, vp),
-            rx: mix(5, -2, vp),
-            rz: 0,
-            ty: 0,
-            scale: 1,
-            sheen: mix(18, 82, vp),
-            sheenO: 0.085,
-            shadowX: mix(12, -12, vp),
-            shadowBlur: 64
-          };
         }
       }
 
@@ -996,7 +1039,19 @@
       { passive: true }
     );
 
+    window.addEventListener(
+      "touchmove",
+      function () {
+        computeTargets(false);
+      },
+      { passive: true }
+    );
+
     window.addEventListener("resize", function () {
+      computeTargets(true);
+    });
+
+    window.addEventListener("orientationchange", function () {
       computeTargets(true);
     });
 

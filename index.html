@@ -15,9 +15,9 @@
   <title>tasecode — Your coding agents. Your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
-  <script src="scripts/theme-init.js?v=20261129f"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=20261129f">
-  <link rel="stylesheet" href="styles/site.css?v=20261129f">
+  <script src="scripts/theme-init.js?v=20261129g"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261129g">
+  <link rel="stylesheet" href="styles/site.css?v=20261129g">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -401,10 +401,22 @@
                 <div class="mobile-compact-nav">
                   <div class="underline-bar">
                     <div class="underline-tabs" role="tablist" aria-label="Mobile companion screens" data-mobile-compact>
-                      <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-mobile-pill="projects">Projects</button>
-                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="drawer">Drawer</button>
-                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="chat">Voice</button>
-                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="comms">Comms</button>
+                      <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-mobile-pill="projects" data-beat-index="0">
+                        <span>Projects</span>
+                        <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                      </button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="drawer" data-beat-index="1">
+                        <span>Drawer</span>
+                        <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                      </button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="chat" data-beat-index="2">
+                        <span>Voice</span>
+                        <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                      </button>
+                      <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mobile-pill="comms" data-beat-index="3">
+                        <span>Comms</span>
+                        <span class="tab-rail" aria-hidden="true"><span class="tab-rail-fill"></span></span>
+                      </button>
                     </div>
                   </div>
                   <p id="mobile-compact-desc" class="mobile-compact-desc">
@@ -637,7 +649,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
     </div>
   </footer>
 
-  <script src="scripts/docs-data.js?v=20261129f" defer></script>
-  <script src="scripts/app.js?v=20261129f" defer></script>
+  <script src="scripts/docs-data.js?v=20261129g" defer></script>
+  <script src="scripts/app.js?v=20261129g" defer></script>
 </body>
 </html>
