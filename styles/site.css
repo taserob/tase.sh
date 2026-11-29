@@ -398,12 +398,8 @@ kbd,
 }
 
 .hero-line {
-  display: block;
+  display: inline-block;
   white-space: nowrap;
-}
-
-html[data-theme="dark"] .footer-wordmark {
-  filter: invert(1);
 }
 
 .hero-copy-col {
@@ -2483,10 +2479,18 @@ html[data-theme="dark"] .footer-wordmark {
 }
 
 .footer-wordmark {
-  display: block;
-  height: 22px;
+  display: none;
+  height: 18px;
   width: auto;
-  opacity: 0.88;
+  opacity: 0.92;
+}
+
+html[data-theme="dark"] .wordmark-dark {
+  display: block;
+}
+
+html[data-theme="light"] .wordmark-light {
+  display: block;
 }
 
 .footer-license {
@@ -3299,6 +3303,9 @@ html[data-theme="dark"] .footer-wordmark {
     font-size: clamp(29px, 8.2vw, 38px);
     line-height: 1.08;
     letter-spacing: -0.036em;
+  }
+  .footer-wordmark {
+    height: 15px;
   }
   .desktop-stage {
     margin-top: 36px;
