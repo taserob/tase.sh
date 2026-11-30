@@ -485,14 +485,15 @@
           blocks: [
             {
               type: "p",
-              text: "Every persistent bot can manage durable SQLite trackers, scheduled follow-ups, memory, Linear/GitHub issues, SSRF-guarded website/RSS/JSON watches, and Desktop/Mobile notifications through the local `$TASECODE_SECRETS_URL` control proxy or the 26 bot toolkit MCP tools (`tase mcp` / `tase bot mcp <bot_id>`). Everything runs locally — bots never get email accounts or phone calling capabilities."
+              text: "Every persistent bot can manage durable SQLite trackers, native Tasks Hub automation, scheduled follow-ups, memory, Linear/GitHub issues (read and create), SSRF-guarded website/RSS/JSON watches, and Desktop/Mobile notifications through the local `$TASECODE_SECRETS_URL` control proxy or the 35 bot toolkit MCP tools (`tase mcp` / `tase bot mcp <bot_id>`). Everything runs locally — bots never get email accounts or phone calling capabilities."
             },
             {
               type: "list",
               items: [
                 "Structured persistent trackers: organize follow-ups, checklists, priorities, and due dates per bot (`tase bot trackers list|add|update|delete`).",
                 "Zero-token website, RSS, and JSON watches: poll HTTP/HTTPS endpoints with private-IP/DNS/redirect SSRF blocking, `ETag`/`Last-Modified` conditional requests, and normalized change detection — waking a bot with `<untrusted_web_content>` isolation only when content changes (`tase bot watches add|list|update|delete|check`).",
-                "Durable notifications: bots send owner notifications (`tase bot notifications send|list|ack`) surfaced directly in Desktop Inbox and Mobile alerts."
+                "Durable notifications: bots send owner notifications (`tase bot notifications send|list|ack`) surfaced directly in Desktop Inbox and Mobile alerts.",
+                "Scoped access keys, paired-machine grants & Linux headless sandboxes: issue protocol-bound access keys with persisted SQLite activity logs and instant revocation (`tase bot key create|list|activity|revoke`), grant per-machine actions across paired hosts with owner-only permission routing (`tase bot machine grant|revoke|list`), isolate each local bot in a `0700` workspace with Bubblewrap + seccomp-BPF + rlimits + configurable network policy (`tase bot sandbox`), and export/import bot workspaces without browser cookies or secrets (`tase bot export [--no-workspace]`)."
               ]
             },
             {
@@ -591,18 +592,41 @@
     {
       id: "issues-review-preview",
       category: "Workflows",
-      title: "Issues, review chapters, previews, and library",
-      summary: "Linear and GitHub issue intake, 3-line executive recaps, guided diff chapters, live loopback previews, trusted worktree hooks, and unified resource library.",
-      readTime: "7 min",
-      tags: ["issues", "linear", "github", "recap", "review", "chapters", "pr", "preview", "worktree.toml", "library", "terminal", "cli"],
+      title: "Tasks hub, issues, review chapters, and previews",
+      summary: "Linear-like Tasks & Automation Hub, Comms-to-GitHub issue creation, auto-triggered bot sessions with @mention Q&A, guided diff chapters, and live loopback previews.",
+      readTime: "8 min",
+      tags: ["tasks", "automation", "issues", "linear", "github", "comms", "mentions", "recap", "review", "chapters", "pr", "preview", "worktree.toml", "library", "terminal", "cli"],
       sections: [
+        {
+          id: "tasks-automation-hub",
+          title: "Native Tasks & Automation Hub (Comms to GitHub to Bot Session)",
+          blocks: [
+            {
+              type: "p",
+              text: "Track end-to-end automated engineering work from the dedicated **Tasks** hub across Desktop (Linear-style Board & List views with a Detail Inspector), Mobile (`Tasks` drawer tab), TUI (`/tasks`), and CLI (`tase tasks`). Tasks created from Comms conversations also stay visible in each room's **Work** tab with live GitHub issue links, priority badges, stakeholders, and `@mention` notification banners."
+            },
+            {
+              type: "list",
+              items: [
+                "Comms conversation intake with clarifying Q&A: `@mention` a bot inside a Comms room with coworkers and ask it to read the thread and create GitHub issues. The bot reads recent conversation context with speaker names, asks clarifying questions right in Comms when requirements or repository targets are ambiguous, then creates documented tasks and linked GitHub issues.",
+                "Automatic bot sessions: newly created tasks automatically trigger the assigned bot to spin up a tasecode session with the full GitHub issue, priority, labels, and stakeholder context.",
+                "Interactive session Q&A and `@mention` notifications: while starting or working on a task, a bot can pause to ask a clarifying question and `@mention` a specific owner or coworker (`tasks_ask` / `POST $TASECODE_SECRETS_URL/tasks/ask`). Notifications surface in both the Tasks Hub and Comms Work tab, and replying (`tase tasks answer <id> <reply>` or the inline Reply & Resume box) automatically resumes the bot session."
+              ]
+            },
+            {
+              type: "code",
+              lang: "sh",
+              code: "# Create a GitHub or Linear issue directly, or manage automated tasks from CLI\ntase issues create \"Fix OAuth refresh race\" --source github --label auth --label bug\ntase tasks create \"Fix OAuth refresh race\" --repo acme/api --priority high --github --auto-start\ntase tasks list --status needs_input\ntase tasks answer tsk_1 \"Use 15-minute access token TTL and singleflight refresh\""
+            }
+          ]
+        },
         {
           id: "issues-and-recaps",
           title: "Linear & GitHub issues intake and executive recaps",
           blocks: [
             {
               type: "p",
-              text: "Browse, filter by team or workflow state, comment on, and update status for **Linear** and **GitHub** (`gh`) issues from Desktop (`Folder menu -> Issues`) or Mobile (`IssuesSheet`), then launch a Solo chat or Voyage in one click with a structured prompt and suggested branch name."
+              text: "Browse, create, filter by team or workflow state, comment on, and update status for **Linear** and **GitHub** (`gh`) issues from Desktop (`Folder menu -> Issues`), Mobile (`IssuesSheet`), CLI (`tase issues create|list|show|comment|state`), or MCP (`issues_create`), then launch a Solo chat or Voyage in one click with a structured prompt and suggested branch name."
             },
             {
               type: "p",
@@ -616,11 +640,11 @@
           blocks: [
             {
               type: "p",
-              text: "Switch the Desktop Review panel between **Files** and risk-badged **Chapters** (`review.chapters`) to inspect logical change groups first, attach line-level inline diff comments directly back to the active agent (`review.send_comments`), and apply or discard changes cleanly."
+              text: "Switch the Desktop Review panel between **Files** and risk-badged **Chapters** (`review.chapters`) to inspect logical change groups first, attach line-level inline diff comments directly back to the active agent (`review.send_comments`), fold/unfold code blocks and imports directly in the file viewer (`[` / Fold All / Unfold All), and apply or discard changes cleanly."
             },
             {
               type: "p",
-              text: "On Mobile, `PrPanel` brings full end-of-turn git and PR flow over the encrypted daemon link: per-hunk Accept/Reject (`review.hunk_decision`), commit, push, create PR (`prCreate`), inspect CI checks (`prStatus`), run 1-tap CI failure diagnosis (`ciFix`), and merge (`prMerge`)."
+              text: "On Mobile, `PrPanel` brings full end-of-turn git and PR flow over the encrypted daemon link—per-hunk Accept/Reject (`review.hunk_decision`), commit, push, create PR (`prCreate`), inspect CI checks (`prStatus`), run 1-tap CI failure diagnosis (`ciFix`), and merge (`prMerge`)—alongside in-chat Model/Effort/Binary switching, Steer/Queue while busy, Rename/Compact/Undo/Close, conversation search, Quick Open file search, and checkpoint preview/restore."
             }
           ]
         },
