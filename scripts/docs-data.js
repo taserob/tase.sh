@@ -447,7 +447,7 @@
       title: "Persistent bots and group rooms",
       summary: "Durable local host (`tase host`), private DMs, owner-only group rooms, handoffs, threads, and approvals any time.",
       readTime: "7 min",
-      tags: ["bots", "host", "tase host", "tase bot", "tase group", "rooms", "handoffs", "threads", "approvals", "coalescing"],
+      tags: ["bots", "host", "tase host", "tase bot", "tase group", "rooms", "handoffs", "threads", "approvals", "coalescing", "trackers", "watches", "notifications", "toolkit"],
       sections: [
         {
           id: "durable-host",
@@ -474,18 +474,45 @@
                 "Approvals never time out: after 60 seconds without an answer, the waiting turn parks so the bot can work on other conversations; answering hours later or after a restart resumes it cleanly (`tase bot approve`, `tase bot deny --note`, `tase bot answer`).",
                 "Automatic usage-limit resume: a run paused by a provider quota limit with a known reset within 24 hours automatically resumes 30 seconds after reset (up to 3 times per run).",
                 "Coalescing (on by default): up to 8 messages (8 KiB) sent while a bot is busy combine into one prompt and one reply (`tase host settings --coalesce off` disables it).",
-                "Host chat commands: single-line `!stop`, `!retry`, `!status`, `!reset-session`, and `!help` are handled directly by the host and never consume model tokens."
+                "Host chat commands: single-line `!stop`, `!retry`, `!status`, `!schedules`, `!trackers`, `!watches`, `!notifications`, `!reset-session`, and `!help` are handled directly by the host and never consume model tokens."
               ]
             }
           ]
         },
         {
+          id: "bot-toolkit",
+          title: "Durable trackers, website watches, schedules, and notifications",
+          blocks: [
+            {
+              type: "p",
+              text: "Every persistent bot can manage durable SQLite trackers, scheduled follow-ups, memory, Linear/GitHub issues, SSRF-guarded website/RSS/JSON watches, and Desktop/Mobile notifications through the local `$TASECODE_SECRETS_URL` control proxy or the 26 bot toolkit MCP tools (`tase mcp` / `tase bot mcp <bot_id>`). Everything runs locally — bots never get email accounts or phone calling capabilities."
+            },
+            {
+              type: "list",
+              items: [
+                "Structured persistent trackers: organize follow-ups, checklists, priorities, and due dates per bot (`tase bot trackers list|add|update|delete`).",
+                "Zero-token website, RSS, and JSON watches: poll HTTP/HTTPS endpoints with private-IP/DNS/redirect SSRF blocking, `ETag`/`Last-Modified` conditional requests, and normalized change detection — waking a bot with `<untrusted_web_content>` isolation only when content changes (`tase bot watches add|list|update|delete|check`).",
+                "Durable notifications: bots send owner notifications (`tase bot notifications send|list|ack`) surfaced directly in Desktop Inbox and Mobile alerts."
+              ]
+            },
+            {
+              type: "code",
+              lang: "sh",
+              code: "# Add a persistent tracker item and a zero-token release watcher\ntase bot trackers add reviewer \"Audit auth token rotation\" --list release --priority high\ntase bot watches add reviewer --name Releases --url https://example.com/releases.xml \\\n  --kind rss --interval 600 --wake-bot --check-now\ntase bot notifications list --unread"
+            }
+          ]
+        },
+        {
           id: "group-rooms-handoffs",
-          title: "Private group rooms, handoffs, and reply threads",
+          title: "Private group rooms, compressed Comms media, and threads",
           blocks: [
             {
               type: "p",
               text: "Group rooms are strictly owner-only and hold up to 8 bots, with a 600-second working-time bound per reply (excluding approval waits) and optional spend caps. A room never sees any bot's private DM history, private memory, or secrets."
+            },
+            {
+              type: "p",
+              text: "Paired Comms channels work across Desktop, TUI, and Mobile with inline viewers for images, voice notes, and file attachments: uploads compress images and gzip/zlib-compress payloads under tight caps and verify SHA-256 checksums on download."
             },
             {
               type: "p",
@@ -575,7 +602,7 @@
           blocks: [
             {
               type: "p",
-              text: "Browse, filter, comment on, and update status for **Linear** and **GitHub** (`gh`) issues from Desktop (`Folder menu -> Issues`) or Mobile (`IssuesSheet`), then launch a Solo chat or Voyage in one click with a structured prompt and suggested branch name."
+              text: "Browse, filter by team or workflow state, comment on, and update status for **Linear** and **GitHub** (`gh`) issues from Desktop (`Folder menu -> Issues`) or Mobile (`IssuesSheet`), then launch a Solo chat or Voyage in one click with a structured prompt and suggested branch name."
             },
             {
               type: "p",
@@ -821,7 +848,7 @@
           blocks: [
             {
               type: "p",
-              text: "Connect Muse Code or any stdio MCP client to your local `tasecode` sessions, Auto router, delegation engine, and Voyage controls without sharing provider keys:"
+              text: "Connect Muse Code or any stdio MCP client to your local `tasecode` sessions, Auto router, delegation engine, Voyage controls, and (when `tase host` is running) all 26 persistent-bot toolkit tools (`schedule_*`, `tracker_*`, `watch_*`, `notify_*`, `memory_*`, `issues_*`) without sharing provider keys. Use `tase bot mcp <bot_id>` to pin all toolkit calls to a single bot:"
             },
             {
               type: "code",
@@ -888,10 +915,14 @@
                 ["`tase serve [--port N]`", "Ensure `tasedaemon` is running and print its private loopback API address"],
                 ["`tase call <method> [k=v ...]`", "Call any JSON-RPC method on the local daemon API"],
                 ["`tase status [--watch]`", "Show or stream live session activity as JSON lines"],
-                ["`tase mcp`", "Start the stdio MCP server bridging external clients to `tasedaemon`"],
+                ["`tase mcp`", "Start the stdio MCP server bridging `tasedaemon` and (when running) all 26 `tase host` bot toolkit tools"],
                 ["`tase host start|stop|status|routes|settings`", "Manage the durable persistent-bot host and global settings (`--coalesce`, `--mask-secrets-after`)"],
                 ["`tase host backup|restore`", "Create or restore a checksummed host snapshot (never includes raw secrets or logins)"],
                 ["`tase bot create|list|show|edit|send|history|watch`", "Create, configure, message, and observe persistent bots"],
+                ["`tase bot mcp <bot_id>`", "Start the stdio MCP server with toolkit calls pinned to one bot"],
+                ["`tase bot trackers list|add|update|delete`", "Manage persistent structured tracker lists and tasks for a bot"],
+                ["`tase bot watches list|add|update|delete|check`", "Manage SSRF-guarded zero-token website, RSS, and JSON watches"],
+                ["`tase bot notifications list|send|ack`", "Send, inspect, and acknowledge durable Desktop/Mobile bot notifications"],
                 ["`tase bot approve|deny|answer|resume|retry|cancel`", "Respond to parked approvals, questions, usage waits, or failed runs"],
                 ["`tase bot memory add|list|search|correct|forget|undo`", "Inspect and curate a bot's local FTS5 memory store"],
                 ["`tase bot evals list|show|trend|rerun|config`", "Inspect reply quality scores, trends, and review judge configuration"],

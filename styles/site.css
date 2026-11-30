@@ -1514,7 +1514,6 @@ kbd,
   min-height: 222px;
   padding: 20px 22px;
   background: var(--sunken);
-  border-bottom: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1522,6 +1521,8 @@ kbd,
 
 .vf-meta {
   padding: 16px 22px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1676,6 +1677,10 @@ kbd,
 }
 
 .vf-pipe-item {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
   background: var(--bg);
   padding: 8px 6px;
   display: inline-flex;
@@ -1683,6 +1688,18 @@ kbd,
   justify-content: center;
   gap: 6px;
   color: var(--faint);
+  cursor: pointer;
+  transition: background var(--t-state) var(--ease), color var(--t-state) var(--ease);
+}
+
+.vf-pipe-item:hover:not(.is-active) {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.vf-pipe-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .vf-pipe-item.is-done {
@@ -1694,6 +1711,10 @@ kbd,
   color: var(--text-strong);
   font-weight: 600;
   background: var(--selected);
+}
+
+.vf-pipe-badge:empty {
+  display: none;
 }
 
 .vf-captain-chip {
@@ -1708,6 +1729,19 @@ kbd,
   color: var(--text);
   width: fit-content;
   max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.vf-captain-chip .dot {
+  flex-shrink: 0;
+}
+
+.vf-captain-chip > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vf-lanes {

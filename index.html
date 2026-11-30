@@ -15,16 +15,16 @@
   <title>tasecode — Your coding agents. Your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
-  <script src="scripts/theme-init.js?v=20261129i"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=20261129i">
-  <link rel="stylesheet" href="styles/site.css?v=20261129i">
+  <script src="scripts/theme-init.js?v=20261130b"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261130b">
+  <link rel="stylesheet" href="styles/site.css?v=20261130b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="/">
         <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="22" height="22">
         <span>tasecode</span>
       </a>
@@ -160,6 +160,14 @@
           <!-- Card 1: Live Binary Split Visual -->
           <div class="vf-card-wrap" data-stagger-index="0">
             <article class="vf-card" data-tilt-card>
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Binary mode</h3>
+                  <p>Pair a planner with a fast worktree executor.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#binary" aria-label="Read Binary mode guide">&rarr;</a>
+              </div>
+
               <div class="vf-stage">
                 <div class="vf-binary-stack">
                   <div class="vf-node vf-node-elevated">
@@ -188,49 +196,12 @@
                   </div>
                 </div>
               </div>
-
-              <div class="vf-meta">
-                <div class="vf-meta-text">
-                  <h3>Binary mode</h3>
-                  <p>Pair a planner with a fast worktree executor.</p>
-                </div>
-                <a class="vf-link mono" href="docs.html#binary" aria-label="Read Binary mode guide">&rarr;</a>
-              </div>
             </article>
           </div>
 
           <!-- Card 2: Parallel Voyages Visual -->
           <div class="vf-card-wrap" data-stagger-index="1">
             <article class="vf-card" data-tilt-card>
-              <div class="vf-stage">
-                <div class="vf-voyage-ui">
-                  <div class="vf-pipe mono">
-                    <span class="vf-pipe-item is-done"><span class="text-live" aria-hidden="true">&#10003;</span> Plan</span>
-                    <span class="vf-pipe-item is-active"><span class="dot dot-live" aria-hidden="true"></span> Build</span>
-                    <span class="vf-pipe-item">Verify</span>
-                    <span class="vf-pipe-item">Ship</span>
-                  </div>
-
-                  <div class="vf-captain-chip mono">
-                    <span class="dot dot-live" aria-hidden="true"></span>
-                    <span>Captain &middot; Stage 2 merged &middot; checks green</span>
-                  </div>
-
-                  <div class="vf-lanes mono">
-                    <div class="vf-lane">
-                      <span class="vf-lane-id">wt-auth</span>
-                      <span class="vf-lane-desc">OAuth refresh state</span>
-                      <span class="status-label is-live">verified</span>
-                    </div>
-                    <div class="vf-lane">
-                      <span class="vf-lane-id">wt-tests</span>
-                      <span class="vf-lane-desc">Retry jitter bounds</span>
-                      <span class="status-label is-active">building</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               <div class="vf-meta">
                 <div class="vf-meta-text">
                   <h3>Long voyages</h3>
@@ -238,12 +209,61 @@
                 </div>
                 <a class="vf-link mono" href="docs.html#crew" aria-label="Read Long voyages guide">&rarr;</a>
               </div>
+
+              <div class="vf-stage">
+                <div class="vf-voyage-ui">
+                  <div class="vf-pipe mono" role="tablist" aria-label="Long voyage stages" data-voyage-demo>
+                    <button type="button" class="vf-pipe-item is-done" role="tab" aria-selected="false" data-voyage-stage="plan">
+                      <span class="vf-pipe-badge text-live" aria-hidden="true">&#10003;</span>
+                      <span>Plan</span>
+                    </button>
+                    <button type="button" class="vf-pipe-item is-active" role="tab" aria-selected="true" data-voyage-stage="build">
+                      <span class="vf-pipe-badge dot dot-live" aria-hidden="true"></span>
+                      <span>Build</span>
+                    </button>
+                    <button type="button" class="vf-pipe-item" role="tab" aria-selected="false" data-voyage-stage="verify">
+                      <span class="vf-pipe-badge" aria-hidden="true"></span>
+                      <span>Verify</span>
+                    </button>
+                    <button type="button" class="vf-pipe-item" role="tab" aria-selected="false" data-voyage-stage="ship">
+                      <span class="vf-pipe-badge" aria-hidden="true"></span>
+                      <span>Ship</span>
+                    </button>
+                  </div>
+
+                  <div class="vf-captain-chip mono" data-voyage-captain>
+                    <span class="dot dot-live" data-voyage-captain-dot aria-hidden="true"></span>
+                    <span data-voyage-captain-text>Captain &middot; Stage 2 merged &middot; checks green</span>
+                  </div>
+
+                  <div class="vf-lanes mono">
+                    <div class="vf-lane" data-voyage-lane="0">
+                      <span class="vf-lane-id" data-lane-id>wt-auth</span>
+                      <span class="vf-lane-desc" data-lane-desc>OAuth refresh state</span>
+                      <span class="status-label is-live" data-lane-status>verified</span>
+                    </div>
+                    <div class="vf-lane" data-voyage-lane="1">
+                      <span class="vf-lane-id" data-lane-id>wt-tests</span>
+                      <span class="vf-lane-desc" data-lane-desc>Retry jitter bounds</span>
+                      <span class="status-label is-active" data-lane-status>building</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
 
           <!-- Card 3: Comms & Persistent Bots Visual -->
           <div class="vf-card-wrap" data-stagger-index="2">
             <article class="vf-card" data-tilt-card>
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Persistent bots &amp; Comms</h3>
+                  <p>Durable local bots with trackers, zero-token web watches, 26 MCP tools, and compressed Comms.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#bots" aria-label="Read Persistent bots guide">&rarr;</a>
+              </div>
+
               <div class="vf-stage">
                 <div class="vf-comms-ui">
                   <div class="vf-comms-head mono">
@@ -267,17 +287,9 @@
                       <span class="vf-msg-author"><span class="dot dot-live" aria-hidden="true"></span>Security Auditor</span>
                       <span class="vf-tag mono">verified</span>
                     </div>
-                    <div class="vf-msg-body mono">Checksums signed &middot; 0 raw secrets in context</div>
+                    <div class="vf-msg-body mono">Gzip voice &amp; diff images SHA-256 verified &middot; 0 raw secrets</div>
                   </div>
                 </div>
-              </div>
-
-              <div class="vf-meta">
-                <div class="vf-meta-text">
-                  <h3>Persistent bots &amp; Comms</h3>
-                  <p>Durable local bots and shared channels across restarts.</p>
-                </div>
-                <a class="vf-link mono" href="docs.html#bots" aria-label="Read Persistent bots guide">&rarr;</a>
               </div>
             </article>
           </div>
@@ -285,6 +297,14 @@
           <!-- Card 4: Private Fleet & On-Device Voice Visual -->
           <div class="vf-card-wrap" data-stagger-index="3">
             <article class="vf-card" data-tilt-card>
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Encrypted &amp; offline-capable</h3>
+                  <p>Short CPace pairing codes, E2E fleet sync, and on-device voice.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#privacy-security" aria-label="Read Privacy and security guide">&rarr;</a>
+              </div>
+
               <div class="vf-stage">
                 <div class="vf-fleet-ui">
                   <div class="vf-route mono">
@@ -330,20 +350,20 @@
                   </div>
                 </div>
               </div>
-
-              <div class="vf-meta">
-                <div class="vf-meta-text">
-                  <h3>Encrypted &amp; offline-capable</h3>
-                  <p>Short CPace pairing codes, E2E fleet sync, and on-device voice.</p>
-                </div>
-                <a class="vf-link mono" href="docs.html#privacy-security" aria-label="Read Privacy and security guide">&rarr;</a>
-              </div>
             </article>
           </div>
 
           <!-- Card 5: Issues, Review & Live Preview Visual -->
           <div class="vf-card-wrap" data-stagger-index="4">
             <article class="vf-card" data-tilt-card>
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Issues, review &amp; live preview</h3>
+                  <p>Linear teams &amp; GitHub intake, inline diff comments, PR merge, and loopback previews.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#issues-review-preview" aria-label="Read Issues, review, and live preview guide">&rarr;</a>
+              </div>
+
               <div class="vf-stage">
                 <div class="vf-voyage-ui">
                   <div class="vf-lanes mono">
@@ -365,20 +385,20 @@
                   </div>
                 </div>
               </div>
-
-              <div class="vf-meta">
-                <div class="vf-meta-text">
-                  <h3>Issues, review &amp; live preview</h3>
-                  <p>Linear &amp; GitHub intake, inline diff comments, PR merge, and loopback previews.</p>
-                </div>
-                <a class="vf-link mono" href="docs.html#issues-review-preview" aria-label="Read Issues, review, and live preview guide">&rarr;</a>
-              </div>
             </article>
           </div>
 
           <!-- Card 6: Worktree Recipes, Library & SSH Bootstrap Visual -->
           <div class="vf-card-wrap" data-stagger-index="5">
             <article class="vf-card" data-tilt-card>
+              <div class="vf-meta">
+                <div class="vf-meta-text">
+                  <h3>Recipes, library &amp; SSH bootstrap</h3>
+                  <p>Trusted worktree hooks, pre-warmed reserve pool, and unified slash library.</p>
+                </div>
+                <a class="vf-link mono" href="docs.html#api-mcp" aria-label="Read Recipes, library, and SSH bootstrap guide">&rarr;</a>
+              </div>
+
               <div class="vf-stage">
                 <div class="vf-comms-ui">
                   <div class="vf-comms-head mono">
@@ -402,14 +422,6 @@
                     <div class="vf-msg-body mono">Prompts &middot; Skills &middot; MCP &middot; 12 CLIs &middot; Mobile PTY</div>
                   </div>
                 </div>
-              </div>
-
-              <div class="vf-meta">
-                <div class="vf-meta-text">
-                  <h3>Recipes, library &amp; SSH bootstrap</h3>
-                  <p>Trusted worktree hooks, pre-warmed reserve pool, and unified slash library.</p>
-                </div>
-                <a class="vf-link mono" href="docs.html#api-mcp" aria-label="Read Recipes, library, and SSH bootstrap guide">&rarr;</a>
               </div>
             </article>
           </div>
@@ -457,7 +469,7 @@
                     <span class="mobile-row-num mono">03</span>
                     <span class="mobile-row-body">
                       <span class="mobile-row-title">Voice</span>
-                      <span class="mobile-row-desc">Full-screen session chat with 3-line executive recaps and on-device dictation.</span>
+                      <span class="mobile-row-desc">Full-screen chat with 3-line recaps, unified composer, and compact voice recorder.</span>
                     </span>
                   </button>
 
@@ -466,7 +478,7 @@
                     <span class="mobile-row-num mono">04</span>
                     <span class="mobile-row-body">
                       <span class="mobile-row-title">Comms</span>
-                      <span class="mobile-row-desc">Direct channels with persistent local bots paired by QR or short CPace code.</span>
+                      <span class="mobile-row-desc">Direct &amp; peer channels with compressed media, voice notes, and CPace pairing.</span>
                     </span>
                   </button>
                 </div>
@@ -730,7 +742,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
     </div>
   </footer>
 
-  <script src="scripts/docs-data.js?v=20261129i" defer></script>
-  <script src="scripts/app.js?v=20261129i" defer></script>
+  <script src="scripts/docs-data.js?v=20261130b" defer></script>
+  <script src="scripts/app.js?v=20261130b" defer></script>
 </body>
 </html>

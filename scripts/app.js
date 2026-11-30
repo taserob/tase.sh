@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  if (
+    (window.location.protocol === "http:" || window.location.protocol === "https:") &&
+    window.location.pathname === "/index.html"
+  ) {
+    window.history.replaceState(null, "", "/" + window.location.search + window.location.hash);
+  }
+
   var DOCS = window.TASE_DOCS || [];
 
   /* ---------- Utilities ---------- */
@@ -250,6 +257,120 @@
         var approved = btn.textContent === "Approved";
         btn.textContent = approved ? orig : "Approved";
         showToast(approved ? "Approval reset (preview)" : "Approved (preview)");
+      });
+    });
+  }
+
+  /* ---------- Interactive Voyage Stage Switcher ---------- */
+  function initVoyageDemo() {
+    var root = document.querySelector("[data-voyage-demo]");
+    if (!root) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-voyage-stage]"));
+    var stageBox = root.closest(".vf-stage");
+    if (!stageBox || !tabs.length) return;
+
+    var captainText = stageBox.querySelector("[data-voyage-captain-text]");
+    var captainDot = stageBox.querySelector("[data-voyage-captain-dot]");
+    var lanes = stageBox.querySelectorAll("[data-voyage-lane]");
+
+    var ORDER = ["plan", "build", "verify", "ship"];
+    var STAGES = {
+      plan: {
+        captain: "Captain · Plan approved · 2 lanes scoped",
+        dot: "dot dot-live",
+        lanes: [
+          { id: "wt-auth", desc: "OAuth refresh state", status: "queued", cls: "status-label" },
+          { id: "wt-tests", desc: "Retry jitter bounds", status: "queued", cls: "status-label" }
+        ]
+      },
+      build: {
+        captain: "Captain · Stage 2 merged · checks green",
+        dot: "dot dot-live",
+        lanes: [
+          { id: "wt-auth", desc: "OAuth refresh state", status: "verified", cls: "status-label is-live" },
+          { id: "wt-tests", desc: "Retry jitter bounds", status: "building", cls: "status-label is-active" }
+        ]
+      },
+      verify: {
+        captain: "Captain · Tests + clippy verified",
+        dot: "dot dot-live",
+        lanes: [
+          { id: "wt-auth", desc: "OAuth refresh state", status: "passed", cls: "status-label is-live" },
+          { id: "wt-tests", desc: "Retry jitter bounds", status: "auditing", cls: "status-label is-active" }
+        ]
+      },
+      ship: {
+        captain: "Captain · Fast-forward ready · diff clean",
+        dot: "dot dot-live",
+        lanes: [
+          { id: "wt-auth", desc: "OAuth refresh state", status: "merged", cls: "status-label is-live" },
+          { id: "wt-tests", desc: "Retry jitter bounds", status: "merged", cls: "status-label is-live" }
+        ]
+      }
+    };
+
+    function activateStage(stage) {
+      var data = STAGES[stage];
+      if (!data) return;
+      var activeIdx = ORDER.indexOf(stage);
+      tabs.forEach(function (tab) {
+        var name = tab.getAttribute("data-voyage-stage");
+        var idx = ORDER.indexOf(name);
+        var isActive = name === stage;
+        var isDone = idx !== -1 && idx < activeIdx;
+        tab.classList.toggle("is-active", isActive);
+        tab.classList.toggle("is-done", isDone);
+        tab.setAttribute("aria-selected", String(isActive));
+        var badge = tab.querySelector(".vf-pipe-badge");
+        if (badge) {
+          if (isDone) {
+            badge.className = "vf-pipe-badge text-live";
+            badge.textContent = "\u2713";
+          } else if (isActive) {
+            badge.className = "vf-pipe-badge dot dot-live";
+            badge.textContent = "";
+          } else {
+            badge.className = "vf-pipe-badge";
+            badge.textContent = "";
+          }
+        }
+      });
+
+      if (captainText) captainText.textContent = data.captain;
+      if (captainDot) captainDot.className = data.dot;
+
+      lanes.forEach(function (lane, i) {
+        var row = data.lanes[i];
+        if (!row) return;
+        var idEl = lane.querySelector("[data-lane-id]");
+        var descEl = lane.querySelector("[data-lane-desc]");
+        var statusEl = lane.querySelector("[data-lane-status]");
+        if (idEl) idEl.textContent = row.id;
+        if (descEl) descEl.textContent = row.desc;
+        if (statusEl) {
+          statusEl.textContent = row.status;
+          statusEl.className = row.cls;
+        }
+      });
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        activateStage(tab.getAttribute("data-voyage-stage"));
+      });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          var nextIdx = idx;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = tabs.length - 1;
+          var nextTab = tabs[nextIdx];
+          activateStage(nextTab.getAttribute("data-voyage-stage"));
+          nextTab.focus();
+        }
       });
     });
   }
@@ -505,8 +626,8 @@
     var MOBILE_DESC = {
       projects: "Browse host folders, create or clone projects, and track Solo & Voyage state.",
       drawer: "Drawer for issues, live PTY terminal, hunk PR review, app previews, and library.",
-      chat: "Full-screen session chat with 3-line executive recaps and on-device dictation.",
-      comms: "Direct channels with persistent local bots paired by QR or short CPace code."
+      chat: "Full-screen chat with 3-line recaps, unified composer, and compact voice recorder.",
+      comms: "Direct & peer channels with compressed media, voice notes, and CPace pairing."
     };
 
     var PHONE_KEYFRAMES = [
@@ -1740,6 +1861,7 @@
     initMobileNav();
     initStaticCopyButtons();
     initTabGroups();
+    initVoyageDemo();
     var heroStage = initHeroStage();
     initScrollChoreography(heroStage);
     initPalette();

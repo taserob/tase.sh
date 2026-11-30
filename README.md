@@ -5,7 +5,7 @@ Lightweight, zero-dependency static website for **tasecode**, hosted on **GitHub
 ## Structure
 
 - `index.html` — Editorial product overview, unobstructed Desktop (`tase app`) workbench preview, Surfaces hairline strip, Workflow chapter, single-phone Mobile companion showcase, Architecture & Trust ruled grid, and per-user install / links band.
-- `docs.html` — Searchable documentation hub with 15 guides (including full third-party attribution & notices), sidebar filter, `Ctrl+K` / `Cmd+K` search palette, on-page TOC scrollspy, and filterable CLI reference.
+- `docs.html` — Searchable documentation hub with 16 guides (including full third-party attribution & notices), sidebar filter, `Ctrl+K` / `Cmd+K` search palette, on-page TOC scrollspy, and filterable CLI reference.
 - `404.html`, `CNAME`, `.nojekyll`, `robots.txt` — GitHub Pages configuration.
 - `assets/fonts/` — Self-hosted `Inter.woff2` and `JetBrainsMono.woff2` (with OFL licenses).
 - `assets/icons/` — Official `tasecode` SVG icons (`tasecode.svg`, `tasecode-flat.svg`, `tasecode-maskable.svg`).
@@ -52,3 +52,7 @@ Remove the `.install-status` (`Repository opening soon`) element in `index.html`
 - Zero third-party scripts, fonts, CDNs, cookies, or trackers (`connect-src 'none'`).
 - Zero inline `<script>` or inline `style="..."` attributes (`script-src 'self'; style-src 'self'`).
 - Safe DOM rendering throughout `scripts/app.js` (no `innerHTML` with dynamic strings).
+
+## Keeping in sync with `tasecode`
+
+Whenever user-facing features, workflows, CLI subcommands, shortcuts, or Mobile/Desktop screens change in `tasecode`, update `index.html`, `scripts/app.js`, `scripts/docs-data.js`, and `assets/screens/` here before considering the work finished. Bump `?v=` query strings in all HTML files when shipping CSS/JS changes.
