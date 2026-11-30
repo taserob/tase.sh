@@ -277,35 +277,35 @@
     var ORDER = ["plan", "build", "verify", "ship"];
     var STAGES = {
       plan: {
-        captain: "Captain · Plan approved · 2 lanes scoped",
+        captain: "Captain · Plan approved · budget cap $4.00",
         dot: "dot dot-live",
         lanes: [
-          { id: "wt-auth", desc: "OAuth refresh state", status: "queued", cls: "status-label" },
-          { id: "wt-tests", desc: "Retry jitter bounds", status: "queued", cls: "status-label" }
+          { id: "wt-spec", desc: "Scope auth + retry milestones", status: "approved", cls: "status-label is-live" },
+          { id: "wt-plan", desc: "Split 2 parallel git worktrees", status: "staged", cls: "status-label is-active" }
         ]
       },
       build: {
-        captain: "Captain · Stage 2 merged · checks green",
+        captain: "Captain · Stage 2 running · 2 worktrees active",
         dot: "dot dot-live",
         lanes: [
-          { id: "wt-auth", desc: "OAuth refresh state", status: "verified", cls: "status-label is-live" },
-          { id: "wt-tests", desc: "Retry jitter bounds", status: "building", cls: "status-label is-active" }
+          { id: "wt-auth", desc: "OAuth refresh token rotation", status: "verified", cls: "status-label is-live" },
+          { id: "wt-tests", desc: "Retry jitter & timeout tests", status: "building", cls: "status-label is-active" }
         ]
       },
       verify: {
-        captain: "Captain · Tests + clippy verified",
+        captain: "Captain · Auditor + Security gate running",
         dot: "dot dot-live",
         lanes: [
-          { id: "wt-auth", desc: "OAuth refresh state", status: "passed", cls: "status-label is-live" },
-          { id: "wt-tests", desc: "Retry jitter bounds", status: "auditing", cls: "status-label is-active" }
+          { id: "wt-audit", desc: "Unit + integration checks (48/48)", status: "passed", cls: "status-label is-live" },
+          { id: "wt-sec", desc: "Diff review & secret-leak scan", status: "auditing", cls: "status-label is-active" }
         ]
       },
       ship: {
-        captain: "Captain · Fast-forward ready · diff clean",
+        captain: "Captain · Checkpoint sealed · ready to merge",
         dot: "dot dot-live",
         lanes: [
-          { id: "wt-auth", desc: "OAuth refresh state", status: "merged", cls: "status-label is-live" },
-          { id: "wt-tests", desc: "Retry jitter bounds", status: "merged", cls: "status-label is-live" }
+          { id: "wt-auth", desc: "Fast-forwarded to main · +142 -18", status: "merged", cls: "status-label is-live" },
+          { id: "wt-tests", desc: "Worktrees pruned · PR ready", status: "shipped", cls: "status-label is-live" }
         ]
       }
     };

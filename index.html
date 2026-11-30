@@ -15,9 +15,9 @@
   <title>tasecode — Your coding agents. Your machines.</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
   <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
-  <script src="scripts/theme-init.js?v=20261130b"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=20261130b">
-  <link rel="stylesheet" href="styles/site.css?v=20261130b">
+  <script src="scripts/theme-init.js?v=20261130c"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261130c">
+  <link rel="stylesheet" href="styles/site.css?v=20261130c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -233,18 +233,18 @@
 
                   <div class="vf-captain-chip mono" data-voyage-captain>
                     <span class="dot dot-live" data-voyage-captain-dot aria-hidden="true"></span>
-                    <span data-voyage-captain-text>Captain &middot; Stage 2 merged &middot; checks green</span>
+                    <span data-voyage-captain-text>Captain &middot; Stage 2 running &middot; 2 worktrees active</span>
                   </div>
 
                   <div class="vf-lanes mono">
                     <div class="vf-lane" data-voyage-lane="0">
                       <span class="vf-lane-id" data-lane-id>wt-auth</span>
-                      <span class="vf-lane-desc" data-lane-desc>OAuth refresh state</span>
+                      <span class="vf-lane-desc" data-lane-desc>OAuth refresh token rotation</span>
                       <span class="status-label is-live" data-lane-status>verified</span>
                     </div>
                     <div class="vf-lane" data-voyage-lane="1">
                       <span class="vf-lane-id" data-lane-id>wt-tests</span>
-                      <span class="vf-lane-desc" data-lane-desc>Retry jitter bounds</span>
+                      <span class="vf-lane-desc" data-lane-desc>Retry jitter &amp; timeout tests</span>
                       <span class="status-label is-active" data-lane-status>building</span>
                     </div>
                   </div>
@@ -742,7 +742,7 @@ cargo build --locked --release -p tasecode-gui -p tasecode-cli -p tasecode-tui
     </div>
   </footer>
 
-  <script src="scripts/docs-data.js?v=20261130b" defer></script>
-  <script src="scripts/app.js?v=20261130b" defer></script>
+  <script src="scripts/docs-data.js?v=20261130c" defer></script>
+  <script src="scripts/app.js?v=20261130c" defer></script>
 </body>
 </html>

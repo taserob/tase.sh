@@ -1767,7 +1767,12 @@ kbd,
 .vf-lane-id {
   font-weight: 600;
   color: var(--text-strong);
-  min-width: 62px;
+  min-width: 68px;
+  flex-shrink: 0;
+}
+
+.vf-lane .status-label {
+  flex-shrink: 0;
 }
 
 .vf-lane-desc {
