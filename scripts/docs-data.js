@@ -562,6 +562,86 @@
       ]
     },
     {
+      id: "issues-review-preview",
+      category: "Workflows",
+      title: "Issues, review chapters, previews, and library",
+      summary: "Linear and GitHub issue intake, 3-line executive recaps, guided diff chapters, live loopback previews, trusted worktree hooks, and unified resource library.",
+      readTime: "7 min",
+      tags: ["issues", "linear", "github", "recap", "review", "chapters", "pr", "preview", "worktree.toml", "library", "terminal", "cli"],
+      sections: [
+        {
+          id: "issues-and-recaps",
+          title: "Linear & GitHub issues intake and executive recaps",
+          blocks: [
+            {
+              type: "p",
+              text: "Browse, filter, comment on, and update status for **Linear** and **GitHub** (`gh`) issues from Desktop (`Folder menu -> Issues`) or Mobile (`IssuesSheet`), then launch a Solo chat or Voyage in one click with a structured prompt and suggested branch name."
+            },
+            {
+              type: "p",
+              text: "Linear personal API keys are stored privately on the host at `<data dir>/integrations/linear.key` (mode `0600`) and are never echoed back in RPC replies. Every completed Voyage or Solo turn with edits, check results, or pending prompts surfaces a deterministic 3-line executive recap (`session.recap`) summarizing what changed, test counts, and the next user action without extra model calls."
+            }
+          ]
+        },
+        {
+          id: "review-chapters-and-prs",
+          title: "Guided review chapters, inline comments, and mobile PR merge",
+          blocks: [
+            {
+              type: "p",
+              text: "Switch the Desktop Review panel between **Files** and risk-badged **Chapters** (`review.chapters`) to inspect logical change groups first, attach line-level inline diff comments directly back to the active agent (`review.send_comments`), and apply or discard changes cleanly."
+            },
+            {
+              type: "p",
+              text: "On Mobile, `PrPanel` brings full end-of-turn git and PR flow over the encrypted daemon link: per-hunk Accept/Reject (`review.hunk_decision`), commit, push, create PR (`prCreate`), inspect CI checks (`prStatus`), run 1-tap CI failure diagnosis (`ciFix`), and merge (`prMerge`)."
+            }
+          ]
+        },
+        {
+          id: "loopback-app-previews",
+          title: "Live loopback dev-server app previews",
+          blocks: [
+            {
+              type: "p",
+              text: "tasecode automatically discovers loopback dev servers matching your project folder (or custom entries in `.tasecode/preview.toml`) and exposes them in Desktop `PreviewModal` and Mobile `PreviewSheet` over the end-to-end encrypted daemon channel (`preview.ports`, `preview.fetch`)."
+            },
+            {
+              type: "p",
+              text: "The proxy enforces strict SSRF guardrails: loopback-only targets, no non-loopback redirects or URL credentials, stripped `Set-Cookie` headers, and a 2 MiB response cap. Tap **Looks good** or **Needs fix** (`preview.feedback`) to send structured notes—plus an optional private PNG capture under `<data dir>/previews/`—directly to your agent."
+            }
+          ]
+        },
+        {
+          id: "worktree-recipes-pool",
+          title: "Trusted worktree recipes and pre-warmed reserve pool",
+          blocks: [
+            {
+              type: "p",
+              text: "Define `.tasecode/worktree.toml` setup and teardown scripts for new Voyage/isolation worktrees. Every recipe is hashed with SHA-256 and gated by an owner-only cryptographic trust store (`<data dir>/worktree_trust.json`, mode `0600`, `FileLock`) so modified scripts never execute silently (`worktree.recipe`, `worktree.trust`)."
+            },
+            {
+              type: "p",
+              text: "Keep a pre-warmed reserve slot at `.tasecode/worktree-pool/warm-0` (`worktree.pool` `status`, `warm`, `prune`) so isolated lanes start without waiting on dependency installation."
+            }
+          ]
+        },
+        {
+          id: "library-cli-terminal",
+          title: "Unified library, universal CLI roster, and Mobile PTY terminal",
+          blocks: [
+            {
+              type: "p",
+              text: "Open `/library` on Desktop (`LibraryModal`) or **Library** on Mobile (`LibrarySheet`) to search and insert saved prompts (`library.prompt.save`), inspect discovered project and user skills, verify configured MCP servers without exposing secret environment values, and view non-blocking `PATH` detection across 12 coding CLIs and ACP agents (`cli.detected`: Claude Code, Codex, OpenCode, Grok, Gemini CLI, GitHub Copilot, Cursor, Kimi CLI, Qwen Code, Antigravity, Amp, and Droid)."
+            },
+            {
+              type: "p",
+              text: "From Mobile, open a live per-project PTY shell (`TerminalSheet`) attached to `tasedaemon` so you can run interactive commands on your workstation right alongside agent turns."
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: "voice",
       category: "Tools and interfaces",
       title: "Offline voice mode",
@@ -765,11 +845,11 @@
         },
         {
           id: "remote-machines",
-          title: "End-to-end encrypted remote machines",
+          title: "End-to-end encrypted remote machines, CPace codes, and SSH bootstrap",
           blocks: [
             {
               type: "p",
-              text: "Remote access is off by default. Enable it on the owning machine in Settings -> Connectivity, generate a one-time pairing link (`tase daemon remote pair`), and add it on your client (`tase machines add`). Traffic is end-to-end encrypted to the owning daemon's pinned key; relays never see plaintext and no inbound firewall port is required."
+              text: "Remote access is off by default. Enable it on the owning machine in Settings -> Remote access, pair quickly using a short CPace PAKE code with SAS word verification (`tase pair` on Desktop/CLI or the Code tab in Mobile `PairForm`), generate a one-time QR/link (`tase pair --qr`), or bootstrap any SSH-reachable host in one command (`tase machine bootstrap <user@host>`). Traffic is end-to-end encrypted to the owning daemon's pinned key; relays never see plaintext and no inbound firewall port is required."
             }
           ]
         }
@@ -819,7 +899,10 @@
                 ["`tase group thread list|show|stop|start|send`", "Inspect, watch, or stop group handoff threads"],
                 ["`tase secret add|list|grant|revoke|unlock|lock`", "Manage the encrypted secret vault and per-bot host grants"],
                 ["`tase acp add|list|show|remove|test|env`", "Register and probe sandboxed Agent Client Protocol (ACP) agents"],
+                ["`tase pair [--code CODE | --qr | --link]`", "Pair devices with a short CPace PAKE code + SAS verification, or output a one-time QR/link"],
+                ["`tase machine bootstrap <user@host>`", "Connect over SSH, start `tasedaemon`, enable remote access, and pair the host in one command"],
                 ["`tase machines add|list|sessions|history|send|remove`", "Pair and interact with sessions on remote machines over encrypted channels"],
+                ["`tase update [check|status|channel|enable|disable]`", "Check cryptographically signed release channels (`stable` / `beta`) and configure auto-checks"],
                 ["`tase browser [--path X]`", "Detect installed Chromium/Firefox browsers and run CDP/BiDi checks"],
                 ["`tase privacy`", "Print the bundled offline privacy notice and network inventory to stdout"]
               ]
@@ -842,7 +925,8 @@
                 ["`Ctrl+Alt+Esc` / `Ctrl+Option+Esc`", "Global (Computer use)", "Emergency stop for active computer-use actions"],
                 ["`Ctrl+P` / `Alt+E`", "TUI", "Open model/Binary picker / cycle Effort level"],
                 ["`/crew`, `/voyage`, `/binary`, `/history`", "Composer", "Switch modes or inspect restorable turn checkpoints"],
-                ["`/codemode`, `/cadence`, `/folder`, `/privacy`", "Composer", "Adjust script mode, commit cadence, workspace folder, or view privacy notice"],
+                ["`/library`, `/worktrees`, `/folder`, `/privacy`", "Composer", "Open Prompts/Skills/MCP/CLIs library, manage worktrees, switch folder, or view privacy notice"],
+                ["`/codemode`, `/cadence`, `/review`, `/usage`", "Composer", "Adjust script mode, commit cadence, open Review, or inspect usage"] ,
                 ["`!stop`, `!retry`, `!status`, `!reset-session`, `!help`", "Bot DM / Room", "Host-handled chat commands (zero model tokens)"]
               ]
             }

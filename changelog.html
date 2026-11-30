@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Release changelog for tasecode across desktop, terminal, CLI, shared daemon, and Android/iOS mobile companion.">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Changelog — tasecode</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/tasecode-flat.svg">
+  <link rel="apple-touch-icon" href="assets/icons/tasecode-maskable.svg">
+  <script src="scripts/theme-init.js?v=20261129h"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261129h">
+  <link rel="stylesheet" href="styles/site.css?v=20261129h">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to changelog</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/icons/tasecode-flat.svg" alt="" width="22" height="22">
+        <span>tasecode</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-section">Changelog</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html#features">Features</a>
+        <a class="nav-link" href="index.html#mobile">Mobile</a>
+        <a class="nav-link" href="index.html#download">Install</a>
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="changelog.html" aria-current="page">Changelog</a>
+        <a class="nav-link" href="https://github.com/taserob/tasecode" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search</span>
+          <kbd class="kbd mono">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cl-main">
+    <section class="cl-hero">
+      <div class="container">
+        <div class="cl-hero-inner">
+          <span class="chapter-index mono">Release history</span>
+          <h1>Changelog</h1>
+          <p class="cl-lead">
+            Shipping notes for <code class="mono">tasecode</code> <code class="mono">0.1.0</code> across Desktop, Terminal, CLI, Mobile companion, and <code class="mono">tasedaemon</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl-body">
+      <div class="container">
+        <div class="cl-list">
+          <article id="competitive-parity" class="cl-entry">
+            <header class="cl-entry-head">
+              <div class="cl-entry-meta">
+                <span class="cl-date mono">2026-11-29</span>
+                <span class="cl-badge mono">0.1.0 &middot; feature parity</span>
+              </div>
+              <h2>Issues intake, review PRs, app previews, pairing codes, worktree recipes &amp; mobile terminal</h2>
+              <p class="cl-summary">
+                Full 1:1 workflow expansion across Desktop and Mobile over the encrypted local daemon channel, adding issue tracking, guided review, live app previews, short pairing codes, trusted worktree hooks, and unified resources.
+              </p>
+            </header>
+
+            <div class="cl-groups">
+              <div class="cl-group">
+                <h3>Desktop</h3>
+                <ul>
+                  <li><strong>Linear &amp; GitHub issues (<code class="mono">IssuesModal</code>):</strong> Connect Linear with a local <code class="mono">0600</code> API key or browse GitHub via <code class="mono">gh</code>, filter by team/state/assignee, comment or change status, and launch Solo or Voyage in one click with auto-suggested branches.</li>
+                  <li><strong>Executive Turn &amp; Voyage recaps:</strong> Compact 3-line summary strip for Voyages and Solo turns with file edits, check counts, or pending user prompts.</li>
+                  <li><strong>Guided review chapters &amp; inline comments:</strong> Switch Review between <code class="mono">Files</code> and risk-badged <code class="mono">Chapters</code>, and queue line-level diff comments directly back into the active agent.</li>
+                  <li><strong>Live loopback previews (<code class="mono">PreviewModal</code>):</strong> Auto-discover active localhost dev servers and send <code class="mono">Looks good</code> or <code class="mono">Needs fix</code> verdicts back to the conversation.</li>
+                  <li><strong>Unified Library (<code class="mono">/library</code>):</strong> Browse and manage saved prompts, discovered skills, configured MCP servers, and auto-detected CLIs in one modal.</li>
+                </ul>
+              </div>
+
+              <div class="cl-group">
+                <h3>Mobile</h3>
+                <ul>
+                  <li><strong>1:1 issues &amp; recap cards (<code class="mono">IssuesSheet</code>, <code class="mono">RecapCard</code>):</strong> Browse Linear/GitHub issues, update states, launch remote Solo or Voyage runs, and inspect 3-line executive recaps per conversation.</li>
+                  <li><strong>Hunk review &amp; PR workflow (<code class="mono">PrPanel</code>):</strong> Accept or reject individual diff hunks remotely (<code class="mono">review.hunk_decision</code>), inspect guided chapters, commit, push, open PRs, trigger 1-tap CI fix, and merge.</li>
+                  <li><strong>Loopback app previews (<code class="mono">PreviewSheet</code>):</strong> Render remote localhost dev servers through an SSRF-hardened loopback-only E2E proxy and send visual review verdicts.</li>
+                  <li><strong>Live PTY terminal &amp; Library (<code class="mono">TerminalSheet</code>, <code class="mono">LibrarySheet</code>):</strong> Interactive per-project shell attached to <code class="mono">tasedaemon</code> PTYs alongside full Prompts, Skills, MCP, and detected CLIs management.</li>
+                  <li><strong>Short pairing codes (<code class="mono">PairForm</code>):</strong> Pair machines with a short CPace PAKE code and SAS verification alongside QR scanning.</li>
+                </ul>
+              </div>
+
+              <div class="cl-group">
+                <h3>CLI &amp; Daemon</h3>
+                <ul>
+                  <li><strong>Pairing &amp; SSH bootstrap:</strong> Added <code class="mono">tase pair</code> (short PAKE codes + SAS) and <code class="mono">tase machine bootstrap &lt;user@host&gt;</code> for one-command remote setup.</li>
+                  <li><strong>Worktree recipes &amp; reserve pool:</strong> Declarative <code class="mono">.tasecode/worktree.toml</code> setup/teardown hooks gated by a SHA-256 trust store (<code class="mono">worktree_trust.json</code>, mode <code class="mono">0600</code>, <code class="mono">FileLock</code>) plus a pre-warmed reserve slot (<code class="mono">.tasecode/worktree-pool/warm-0</code>).</li>
+                  <li><strong>Universal CLI discovery:</strong> Fast, non-blocking <code class="mono">PATH</code> scan across 12 supported coding CLIs and ACP agents (<code class="mono">cli.detected</code>).</li>
+                  <li><strong>New JSON-RPC namespaces:</strong> Added <code class="mono">issues.*</code>, <code class="mono">session.recap</code>, <code class="mono">review.chapters</code>/<code class="mono">hunks</code>/<code class="mono">hunk_decision</code>/<code class="mono">send_comments</code>, <code class="mono">preview.*</code>, <code class="mono">worktree.recipe</code>/<code class="mono">trust</code>/<code class="mono">pool</code>, and <code class="mono">library.*</code>.</li>
+                </ul>
+              </div>
+
+              <div class="cl-group">
+                <h3>Security &amp; Packaging</h3>
+                <ul>
+                  <li>Loopback-only <code class="mono">preview.fetch</code> proxy blocks non-loopback hosts, URL credentials, and off-loopback redirects with a 2 MiB cap.</li>
+                  <li>Repository <code class="mono">worktree.toml</code> hooks require explicit cryptographic SHA-256 trust per folder before execution and refuse stale digests.</li>
+                  <li>Linear credentials and user prompt libraries stay owner-only (<code class="mono">0600</code>) and are never exposed over read-only MCP listings.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article id="project-lifecycle" class="cl-entry">
+            <header class="cl-entry-head">
+              <div class="cl-entry-meta">
+                <span class="cl-date mono">2026-11-29</span>
+                <span class="cl-badge mono">PR #240 &middot; PR #241</span>
+              </div>
+              <h2>1:1 project lifecycle &amp; cohesive navigation</h2>
+              <p class="cl-summary">
+                Unified Solo, Voyage, Schedules, and Comms navigation across Desktop and Mobile, with remote directory browsing and seamless project creation or cloning.
+              </p>
+            </header>
+
+            <div class="cl-groups">
+              <div class="cl-group">
+                <h3>Desktop &amp; Mobile</h3>
+                <ul>
+                  <li><strong>Cohesive navigation:</strong> Unified Solo / Voyage / Schedules / Comms destinations with a collapsed header place pill and quick-nav switcher on Desktop and matching filters on Mobile.</li>
+                  <li><strong>1:1 project creation &amp; cloning:</strong> Configure a default projects parent folder, browse host directories remotely from Mobile, and scaffold new or cloned subfolders directly inside the workbench.</li>
+                  <li><strong>Optional Git for Solo:</strong> Plain folders work immediately for Solo chats while Voyages clearly gate on Git availability before starting isolated lanes.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article id="signed-updates" class="cl-entry">
+            <header class="cl-entry-head">
+              <div class="cl-entry-meta">
+                <span class="cl-date mono">2026-11-29</span>
+                <span class="cl-badge mono">PR #238 &middot; PR #239</span>
+              </div>
+              <h2>Signed release channels &amp; Mobile studio refresh</h2>
+              <p class="cl-summary">
+                Cryptographically verified release notifications for desktop, CLI, and mobile alongside a cleaner mobile navigation studio and shared Comms rooms.
+              </p>
+            </header>
+
+            <div class="cl-groups">
+              <div class="cl-group">
+                <h3>Highlights</h3>
+                <ul>
+                  <li><strong>Signed release channels:</strong> Ed25519 SSHSIG verification for <code class="mono">stable</code> and <code class="mono">beta</code> channels via <code class="mono">tase update</code> and non-intrusive Desktop/Mobile update badges.</li>
+                  <li><strong>Mobile refresh:</strong> Slide-over left navigation drawer, compact studio header, on-device voice-to-text composer integration, and multi-bot Comms rooms.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article id="binary-hardening" class="cl-entry">
+            <header class="cl-entry-head">
+              <div class="cl-entry-meta">
+                <span class="cl-date mono">2026-11-28</span>
+                <span class="cl-badge mono">0.1.0 &middot; core hardening</span>
+              </div>
+              <h2>Cross-provider Binary orchestration, Voyage continuity &amp; service hardening</h2>
+              <p class="cl-summary">
+                Foundation hardening across the Core+Satellite router, long-running Voyages, persistent bot host, TUI, and GPU desktop renderer.
+              </p>
+            </header>
+
+            <div class="cl-groups">
+              <div class="cl-group">
+                <h3>Highlights</h3>
+                <ul>
+                  <li><strong>Unified Binary orchestration:</strong> Consistent Core + Satellite planning, model pickers, and context transfer across providers and ACP routes.</li>
+                  <li><strong>Voyage continuity:</strong> Live Captain milestone status banners surfaced on both Desktop and Mobile throughout long multi-stage runs.</li>
+                  <li><strong>Platform hardening:</strong> Stricter secret masking, SQLite host locking, Linux Bubblewrap Git isolation, TUI Unicode safety, and GPUI render performance improvements.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-signature">
+        <img class="footer-wordmark wordmark-dark" src="assets/brand/tase-wordmark-dark.svg" alt="TASE" width="54" height="18">
+        <img class="footer-wordmark wordmark-light" src="assets/brand/tase-wordmark-light.svg" alt="TASE" width="54" height="18">
+        <span class="footer-license mono">Changelog &middot; MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/docs-data.js?v=20261129h" defer></script>
+  <script src="scripts/app.js?v=20261129h" defer></script>
+</body>
+</html>

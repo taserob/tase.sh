@@ -503,10 +503,10 @@
 
     var BEATS = ["projects", "drawer", "chat", "comms"];
     var MOBILE_DESC = {
-      projects: "All workspaces and attention states across every paired computer.",
-      drawer: "Slide-over drawer for machines, bots, files, schedules, and Comms.",
-      chat: "Full-screen session chat with on-device dictation and audio clips.",
-      comms: "Direct channels with persistent local bots over encrypted routes."
+      projects: "Browse host folders, create or clone projects, and track Solo & Voyage state.",
+      drawer: "Drawer for issues, live PTY terminal, hunk PR review, app previews, and library.",
+      chat: "Full-screen session chat with 3-line executive recaps and on-device dictation.",
+      comms: "Direct channels with persistent local bots paired by QR or short CPace code."
     };
 
     var PHONE_KEYFRAMES = [

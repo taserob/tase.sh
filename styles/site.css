@@ -3358,6 +3358,158 @@ html[data-theme="light"] .wordmark-light {
 }
 
 /* ============================================================
+ * CHANGELOG PAGE (changelog.html)
+ * ============================================================ */
+.cl-main {
+  flex: 1;
+}
+
+.cl-hero {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cl-hero-inner {
+  max-width: 720px;
+}
+
+.cl-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--text-strong);
+}
+
+.cl-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.cl-lead code {
+  font-size: 13.5px;
+  padding: 1px 6px;
+  border-radius: var(--r-4);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+.cl-body {
+  padding: 52px 0 88px;
+}
+
+.cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: 820px;
+}
+
+.cl-entry {
+  min-width: 0;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cl-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cl-entry-head {
+  margin-bottom: 24px;
+}
+
+.cl-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cl-date {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cl-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--r-4);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+.cl-entry-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-strong);
+}
+
+.cl-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.cl-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.cl-group {
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: var(--r-8);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  overflow-wrap: break-word;
+}
+
+.cl-group h3 {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+.cl-group ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+.cl-group code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: var(--r-4);
+  background: var(--sunken);
+  border: 1px solid var(--hairline);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ============================================================
  * RESPONSIVE BREAKPOINTS
  * ============================================================ */
 @media (max-width: 1140px) {
@@ -3596,6 +3748,21 @@ html[data-theme="light"] .wordmark-light {
   }
   .docs-pager {
     grid-template-columns: 1fr;
+  }
+  .cl-hero {
+    padding: 44px 0 28px;
+  }
+  .cl-body {
+    padding: 36px 0 64px;
+  }
+  .cl-list {
+    gap: 40px;
+  }
+  .cl-entry {
+    padding-bottom: 36px;
+  }
+  .cl-group {
+    padding: 15px 16px;
   }
 }
 
