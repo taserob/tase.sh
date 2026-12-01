@@ -625,7 +625,7 @@
     var BEATS = ["projects", "drawer", "chat", "comms"];
     var MOBILE_DESC = {
       projects: "Browse host folders, create or clone projects, and track Solo & Voyage state.",
-      drawer: "Drawer for issues, live PTY terminal, hunk PR review, app previews, and library.",
+      drawer: "Drawer for Projects, Tasks, Bots, Files, Schedules, Comms, live PTY, and PR review.",
       chat: "Full-screen chat with 3-line recaps, unified composer, and compact voice recorder.",
       comms: "Direct & peer channels with compressed media, voice notes, and CPace pairing."
     };
